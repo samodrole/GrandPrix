@@ -1,0 +1,44 @@
+import { writable } from 'svelte/store'
+
+/** Current page: 'story' (scrolling dataviz) or 'dashboard' (rider network) */
+export const currentPage = writable('story')
+
+/** Active filter on the Cards view */
+export const cardFilter = writable('all')
+
+/** Year range filter — applied globally; timeline brush and views use this */
+export const yearMin = writable(null) // set on init to MIN_YEAR
+export const yearMax = writable(null) // set on init to CURRENT_YEAR
+
+/** Tooltip state */
+export const tooltip = writable({
+  visible: false,
+  x: 0,
+  y: 0,
+  html: '',
+  kind: '',
+  accent: '',
+  bounds: null, // { left, top, right, bottom } in client px (optional)
+  avoidSegments: null, // [{ x1,y1,x2,y2 }] in client px (optional)
+})
+
+/** Helper to show tooltip */
+export function showTooltip(html, event, opts = {}) {
+  const kind = opts.kind || opts.type || ''
+  const accent = opts.accent || ''
+  const x = Number.isFinite(opts.anchorX) ? opts.anchorX : (event?.clientX ?? 0)
+  const y = Number.isFinite(opts.anchorY) ? opts.anchorY : (event?.clientY ?? 0)
+  const bounds = opts.bounds || null
+  const avoidSegments = opts.avoidSegments || null
+  tooltip.set({ visible: true, x, y, html, kind, accent, bounds, avoidSegments })
+}
+
+/** Helper to hide tooltip */
+export function hideTooltip() {
+  tooltip.update(t => ({ ...t, visible: false }))
+}
+
+/** Move tooltip (on mousemove) */
+export function moveTooltip(event) {
+  tooltip.update(t => ({ ...t, x: event.clientX, y: event.clientY }))
+}

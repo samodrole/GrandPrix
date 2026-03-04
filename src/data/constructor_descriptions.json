@@ -1,0 +1,1286 @@
+{
+  "meta": {
+    "description": "Constructor histories and stories for MotoGP dataset (500cc Grand Prix, 1949–1991)",
+    "sources": [
+      "Wikipedia",
+      "motorsport publications",
+      "manufacturer archives"
+    ],
+    "notes": "Covers 92 constructors. Major factory teams have full histories; privateer specials and one-off entries have brief contextual notes."
+  },
+  "constructors": {
+    "AJS": {
+      "full_name": "A.J. Stevens & Co.",
+      "nationality": "British",
+      "active_gp": "1952–1966",
+      "story": "AJS holds the unique distinction of winning the very first 500cc World Championship. Their 'Porcupine' — formally the E90, nicknamed for its spiked cylinder head finning — was conceived during World War II and originally intended to be supercharged. When the FIM banned forced induction in 1946, the design was revised but retained its unusual parallel-twin layout. In 1949, Les Graham rode the Porcupine to the inaugural 500cc title by a single point over Gilera's Nello Pagani, making the Porcupine the only twin-cylinder motorcycle ever to win the premier class championship. Development continued but the Porcupine was progressively outclassed by the Italian four-cylinder machines and by Geoff Duke's Featherbed Norton. AJS revised the engine as the E95 in 1952 but results remained disappointing. The withdrawal of AMC founder Charlie Collier led to AJS leaving 500cc GP racing after 1954, never to return at works level. Only four E95 machines were ever built.",
+      "key_riders": [
+        {
+          "name": "Leslie Graham",
+          "wins": 2,
+          "seasons": 1,
+          "championships": 1
+        },
+        {
+          "name": "Bill Doran",
+          "wins": 1,
+          "seasons": 4,
+          "championships": 0
+        },
+        {
+          "name": "Jack Brett",
+          "wins": 1,
+          "seasons": 1,
+          "championships": 0
+        }
+      ],
+      "titles": 1
+    },
+    "Aermacchi": {
+      "full_name": "Aermacchi Harley-Davidson",
+      "nationality": "Italian",
+      "active_gp": "1960s–1970s",
+      "story": "Aermacchi was an Italian aircraft and motorcycle manufacturer based in Varese. Harley-Davidson acquired a 50% stake in 1960, creating Aermacchi Harley-Davidson. The partnership produced competitive two-stroke machines in the smaller classes. In the 500cc class they appeared occasionally, though their greatest success was in 250cc and 350cc competition. The arrangement ended in 1978 when Harley-Davidson sold its stake to Cagiva.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "BMW": {
+      "full_name": "Bayerische Motoren Werke",
+      "nationality": "German",
+      "active_gp": "1949–1974",
+      "story": "BMW's flat-twin Boxer engine, which had dominated pre-war European racing, found itself outclassed in the 500cc solo class after World War II by the new generation of Italian multi-cylinder machines. BMW's RS54 Rennsport engine became the weapon of choice for sidecar racers, winning multiple Sidecar World Championships. In 500cc solo competition, BMW appeared primarily through privateers and was never a front-running works entrant in the post-1949 championship era, though individual riders scored occasional points.",
+      "key_riders": [
+        {
+          "name": "Geoff Duke",
+          "wins": 1,
+          "seasons": 1,
+          "championships": 0
+        }
+      ],
+      "titles": 0
+    },
+    "BSA": {
+      "full_name": "Birmingham Small Arms Company",
+      "nationality": "British",
+      "active_gp": "1949–1971",
+      "story": "BSA was one of Britain's largest motorcycle manufacturers, famous for producing motorcycles for the British military and civilian market. They appeared in early 500cc Grand Prix competition primarily through privateers riding Gold Star and other BSA machines, but never mounted a serious factory GP campaign in the 500cc class. The company declined through the 1960s and early 1970s along with the rest of the British motorcycle industry.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "BSA-Norton": {
+      "full_name": "BSA-Norton Special",
+      "nationality": "British",
+      "active_gp": "1950s",
+      "story": "A privateer hybrid combining BSA components with Norton elements, typical of the resourceful British 'specials' builders of the era who combined the best available British components to create competitive machines.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Benelli": {
+      "full_name": "Benelli",
+      "nationality": "Italian",
+      "active_gp": "1967–1972",
+      "story": "Benelli, founded in Pesaro in 1911 by the six Benelli brothers, was one of Italy's oldest motorcycle manufacturers. The company produced racing machines from its earliest years, and its four-cylinder designs were competitive in the 250cc and 350cc classes. In the 500cc class they appeared occasionally. Benelli is best remembered in GP racing for its innovative four-cylinder machines and for being the marque ridden by Kel Carruthers to the 1969 250cc World Championship.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Bianchi": {
+      "full_name": "Bianchi",
+      "nationality": "Italian",
+      "active_gp": "1962–1970",
+      "story": "Bianchi, one of Italy's oldest vehicle manufacturers (founded 1897), produced motorcycles alongside bicycles and cars. Their racing motorcycles appeared in early Grand Prix competition, primarily in smaller classes, but the company never became a front-runner in the 500cc premier class.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Bitza": {
+      "full_name": "Bitza Special",
+      "nationality": "Unknown",
+      "active_gp": "1950s–1960s",
+      "story": "A 'Bitza' (British slang: 'bits of this, bits of that') was a privateer special assembled from components of various manufacturers. Common in the early GP era when dedicated racing machines were expensive and difficult to obtain.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Bultaco": {
+      "full_name": "Bultaco",
+      "nationality": "Spanish",
+      "active_gp": "1960s",
+      "story": "Founded in 1959 near Barcelona by Francisco Xavier Bultó, Bultaco became Spain's most successful motorcycle racing manufacturer, excelling in trials, motocross, and small-class Grand Prix racing. Their two-stroke machines occasionally appeared in 500cc competition, though the brand was primarily associated with the smaller classes and off-road competition.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "CKB": {
+      "full_name": "CKB Special",
+      "nationality": "Unknown",
+      "active_gp": "1950s–1960s",
+      "story": "A privateer special from the early championship era, built by a constructor identified by the initials CKB.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "CKEB": {
+      "full_name": "CKEB Special",
+      "nationality": "Unknown",
+      "active_gp": "1950s–1960s",
+      "story": "A privateer special, likely built from available components and named after its constructor.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "CRD": {
+      "full_name": "CRD Special",
+      "nationality": "Unknown",
+      "active_gp": "1950s–1960s",
+      "story": "A privateer special, one of many one-off machines that populated the early Grand Prix grids, often built by small workshops or individual mechanics.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "CZ": {
+      "full_name": "Česká Zbrojovka",
+      "nationality": "Czechoslovakian",
+      "active_gp": "1960s–1970s",
+      "story": "ČZ (Česká Zbrojovka, meaning Czech Arms Factory) was a Czechoslovakian manufacturer originally founded in 1919 in Strakonice to produce firearms. After World War II, under socialist governance, motorcycle production became a major focus. ČZ built two-stroke machines that became highly competitive in motocross (winning multiple world championships) and also appeared in road racing Grand Prix competition. The brand was administratively merged with Jawa after 1948 under Czechoslovakia's socialist planning system, though both marques continued operating separately. In Grand Prix motorcycle racing, ČZ machines were ridden predominantly by Eastern Bloc riders.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Cagiva": {
+      "full_name": "Cagiva",
+      "nationality": "Italian",
+      "active_gp": "1982–1991",
+      "story": "Cagiva entered 500cc Grand Prix racing in 1980, the first year of their motorcycle manufacturing existence, taking over the former Aermacchi Harley-Davidson factory in Varese. Their dogged pursuit of the 500cc championship over fourteen seasons — without ever winning the title — became one of racing's most admired stories of determination. Despite working with top riders including Randy Mamola, Ron Haslam, Eddie Lawson, and John Kocinski, Cagiva always seemed to just miss a championship. Their three GP victories came from Eddie Lawson at Budapest in 1992 and John Kocinski at two further events — three wins in fourteen seasons, but the passion that drove the effort was entirely genuine.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Clua": {
+      "full_name": "Clua",
+      "nationality": "Spanish",
+      "active_gp": "1950s",
+      "story": "A Spanish privateer or small manufacturer machine that appeared in early Grand Prix competition, reflecting the diverse national representation of constructors in the championship's early years.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Cowles-Matchless": {
+      "full_name": "Cowles-Matchless Special",
+      "nationality": "British",
+      "active_gp": "1950s–1960s",
+      "story": "A British privateer special using a Matchless engine in a custom chassis built by Cowles, typical of the resourceful British privateer constructors who combined established power units with bespoke frame designs.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Crescent": {
+      "full_name": "Crescent",
+      "nationality": "Swedish",
+      "active_gp": "1960s–1970s",
+      "story": "Crescent was a Swedish manufacturer whose two-stroke marine and motorcycle engines were occasionally adapted for Grand Prix use. The Crescent engine, like the König, originated in the boat racing world, and Swedish and Scandinavian riders used these machines in the 500cc class.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Cunningham-Suzuki": {
+      "full_name": "Cunningham-Suzuki Special",
+      "nationality": "Unknown",
+      "active_gp": "1970s",
+      "story": "A privateer special using a Suzuki engine, typical of the era when Suzuki's TR500 two-stroke engine became widely available for privateers seeking competitive power in a proven package.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "DKW": {
+      "full_name": "DKW (Dampf-Kraft-Wagen)",
+      "nationality": "German",
+      "active_gp": "1952–1953",
+      "story": "DKW (Dampf-Kraft-Wagen) was a pioneering German manufacturer and one of the world's first proponents of two-stroke engine technology in racing. Their pre-war supercharged inline-three 350cc racer was enormously influential — its operating principles informed the designs of virtually every two-stroke racing engine that followed, particularly after Walter Kaaden continued developing DKW technology at East Germany's MZ factory. In 500cc GP competition, DKW appeared primarily through privateer riders on pre-war derived machinery in the championship's earliest seasons.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Ducati": {
+      "full_name": "Ducati",
+      "nationality": "Italian",
+      "active_gp": "1950s–1960s (early era); MotoGP from 2003",
+      "story": "Ducati, founded in Bologna in 1926, began producing motorcycles after World War II and quickly established a reputation for engineering innovation, particularly with their desmodromic valve system. In the 500cc Grand Prix era, Ducati appeared primarily through privateers in the early years, their single-cylinder machines being competitive in smaller classes. Ducati did not achieve major 500cc success in the classic era, but their return to Grand Prix racing in MotoGP — winning their first title with Casey Stoner in 2007 — made them one of the sport's legendary marques.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Dunstall Norton": {
+      "full_name": "Dunstall Norton Special",
+      "nationality": "British",
+      "active_gp": "1960s–1970s",
+      "story": "Paul Dunstall was a renowned British motorcycle tuner and parts manufacturer who specialised in extracting performance from Norton twin-cylinder engines. Dunstall-prepared Nortons became popular among privateers in both road and track racing, known for their reliability and power.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Elf-ROC": {
+      "full_name": "Elf-ROC",
+      "nationality": "French",
+      "active_gp": "1980s",
+      "story": "Elf, the French petroleum company, sponsored an innovative experimental Grand Prix motorcycle project in the 1980s that challenged conventional design. The ELF machines featured unconventional chassis engineering including hub-centre steering and other radical approaches. The ROC connection refers to the French constructor who built some of the chassis. While never championship-winning, the Elf project was an important demonstration of alternative engineering thinking in GP racing.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "F.A.N.": {
+      "full_name": "F.A.N. Special",
+      "nationality": "Unknown",
+      "active_gp": "1950s",
+      "story": "A privateer or small-manufacturer entry in early Grand Prix competition, one of many independent constructors that made the 500cc class so diverse in its formative years.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "FAN": {
+      "full_name": "FAN Special",
+      "nationality": "Unknown",
+      "active_gp": "1950s",
+      "story": "A privateer entry, possibly related to or the same manufacturer as F.A.N., that appeared in early Grand Prix competition.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Frank Perris": {
+      "full_name": "Frank Perris Special",
+      "nationality": "British",
+      "active_gp": "1960s",
+      "story": "A machine built by or for British racer Frank Perris, who competed in Grand Prix motorcycle racing in the 1960s, typically riding standard production-based machines.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Gazelle": {
+      "full_name": "Gazelle Special",
+      "nationality": "Unknown",
+      "active_gp": "1950s",
+      "story": "A privateer special from the early Grand Prix era, one of many lesser-known constructors that filled out the grids in the championship's pioneering years.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Geoff Barry": {
+      "full_name": "Geoff Barry Special",
+      "nationality": "British",
+      "active_gp": "1960s–1970s",
+      "story": "A machine built by or for British privateer racer Geoff Barry, typical of the individual constructors who participated in Grand Prix racing with self-built or heavily modified machinery.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Gilera": {
+      "full_name": "Gilera",
+      "nationality": "Italian",
+      "active_gp": "1950–1967",
+      "story": "Founded by Giuseppe Gilera in 1909 near Milan, Gilera's 500cc success was built on the transverse four-cylinder engine whose lineage traced to the CNA Rondine acquired in 1936 — a design by engineers Piero Remor and Carlo Gianini. Post-war, with supercharging banned, Remor developed a new normally-aspirated 500cc four that debuted in 1948. Despite early handling problems — Nello Pagani reportedly called it 'unrideable' — the machine was progressively refined and Umberto Masetti gave Gilera their first 500cc World Championship in 1950 and again in 1952. The signing of Geoff Duke in 1953 transformed Gilera into a dynasty: Duke's riding skill combined with the four's raw power produced three consecutive championships (1953, 1954, 1955). Libero Liberati won a sixth title in 1957. At the end of that season, Gilera joined Moto Guzzi and Mondial in a joint withdrawal from Grand Prix racing citing unsustainable costs. A brief return in 1963 under Geoff Duke's 'Scuderia Duke' yielded one final GP victory for Gilera, at Assen, by John Hartle.",
+      "key_riders": [
+        {
+          "name": "Geoff Duke",
+          "wins": 14,
+          "seasons": 5,
+          "championships": 3
+        },
+        {
+          "name": "Umberto Masetti",
+          "wins": 5,
+          "seasons": 6,
+          "championships": 2
+        },
+        {
+          "name": "Libero Liberati",
+          "wins": 4,
+          "seasons": 7,
+          "championships": 1
+        },
+        {
+          "name": "Alfredo Milani",
+          "wins": 3,
+          "seasons": 11,
+          "championships": 0
+        },
+        {
+          "name": "Nello Pagani",
+          "wins": 2,
+          "seasons": 5,
+          "championships": 0
+        },
+        {
+          "name": "Reg Armstrong",
+          "wins": 2,
+          "seasons": 4,
+          "championships": 0
+        },
+        {
+          "name": "Giuseppe Colnago",
+          "wins": 1,
+          "seasons": 5,
+          "championships": 0
+        },
+        {
+          "name": "Pierre Monneret",
+          "wins": 1,
+          "seasons": 3,
+          "championships": 0
+        },
+        {
+          "name": "Bob McIntyre",
+          "wins": 1,
+          "seasons": 1,
+          "championships": 0
+        },
+        {
+          "name": "John Hartle",
+          "wins": 1,
+          "seasons": 1,
+          "championships": 0
+        }
+      ],
+      "titles": 4
+    },
+    "HM": {
+      "full_name": "HM Special",
+      "nationality": "Unknown",
+      "active_gp": "1950s–1960s",
+      "story": "A privateer special, likely named after its constructor's initials, one of many such machines that competed in early Grand Prix motorcycle racing.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "HRS": {
+      "full_name": "HRS Special",
+      "nationality": "Unknown",
+      "active_gp": "1950s–1960s",
+      "story": "A privateer special from the early Grand Prix era, built by an enthusiast constructor identified by the initials HRS.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Hannah-Paton": {
+      "full_name": "Hannah-Paton",
+      "nationality": "British/Italian",
+      "active_gp": "1960s",
+      "story": "British businessman Bill Hannah sponsored Giuseppe Pattoni's Paton racing effort in the mid-1960s, funding the development of the 500cc Paton BIC twin. The collaboration produced machines raced under various names including Hannah-Paton, reflecting the Anglo-Italian partnership that helped Paton compete at Grand Prix level.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Harley-Davidson": {
+      "full_name": "Harley-Davidson",
+      "nationality": "American",
+      "active_gp": "1975",
+      "story": "Harley-Davidson's presence in early 500cc World Championship racing was marginal, with the American manufacturer's machines primarily competing in the United States. Their KRTT racing models occasionally appeared in international competition, but the Milwaukee company never pursued the European Grand Prix circuit as a factory effort and their overhead-valve flat-twins were not competitive against the purpose-built European racers.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Henk De Vries": {
+      "full_name": "Henk De Vries Special",
+      "nationality": "Dutch",
+      "active_gp": "1960s–1970s",
+      "story": "A machine built by or associated with Dutch privateer constructor Henk De Vries, representative of the strong Dutch presence in early Grand Prix privateer racing.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Higley-Seeley": {
+      "full_name": "Higley-Seeley Special",
+      "nationality": "British",
+      "active_gp": "1960s–1970s",
+      "story": "A privateer special combining a Seeley chassis (designed by frame builder Colin Seeley) with components or modifications by Higley, typical of the modular approach taken by British privateers who valued Seeley's reputation for superior handling.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Honda": {
+      "full_name": "Honda Motor Co.",
+      "nationality": "Japanese",
+      "active_gp": "1964–1991",
+      "story": "Honda's 500cc Grand Prix campaign began in earnest in 1966 when the RC181 four-cylinder gave Mike Hailwood his most dramatic challenge to Giacomo Agostini and MV Agusta — Hailwood won the first race at Hockenheim, the first ever 500cc GP win for a Japanese manufacturer. The 1966 and 1967 seasons saw intense Honda vs MV battles, with Agostini ultimately prevailing both years. When the FIM restricted cylinders and gears in 1967, Honda withdrew in protest along with Suzuki and Yamaha. Honda returned to 500cc racing in 1979 with the technically ambitious NR500, a four-stroke with oval pistons intended to compete against two-strokes — the project failed to win races. In 1982 Honda pragmatically introduced the NS500, a compact V-triple two-stroke that Freddie Spencer rode to the 1983 championship. The later NSR500 V4 became the definitive 500cc machine: Spencer won again in 1985, Wayne Gardner in 1987, Eddie Lawson in 1989, and Mick Doohan dominated with five consecutive championships from 1994–98. Valentino Rossi claimed Honda's final 500cc title in 2001.",
+      "key_riders": [
+        {
+          "name": "Freddie Spencer",
+          "wins": 20,
+          "seasons": 7,
+          "championships": 2
+        },
+        {
+          "name": "Wayne Gardner",
+          "wins": 18,
+          "seasons": 9,
+          "championships": 1
+        },
+        {
+          "name": "Mike Hailwood",
+          "wins": 8,
+          "seasons": 2,
+          "championships": 0
+        },
+        {
+          "name": "Mick Doohan",
+          "wins": 4,
+          "seasons": 3,
+          "championships": 0
+        },
+        {
+          "name": "Randy Mamola",
+          "wins": 4,
+          "seasons": 2,
+          "championships": 0
+        },
+        {
+          "name": "Eddie Lawson",
+          "wins": 4,
+          "seasons": 1,
+          "championships": 1
+        },
+        {
+          "name": "Jim Redman",
+          "wins": 2,
+          "seasons": 1,
+          "championships": 0
+        },
+        {
+          "name": "Takazumi Katayama",
+          "wins": 1,
+          "seasons": 6,
+          "championships": 0
+        },
+        {
+          "name": "Pierfrancesco Chili",
+          "wins": 1,
+          "seasons": 4,
+          "championships": 0
+        }
+      ],
+      "titles": 4
+    },
+    "Horex": {
+      "full_name": "Horex",
+      "nationality": "German",
+      "active_gp": "1950s",
+      "story": "Horex was a West German motorcycle manufacturer from Bad Homburg, known for their quality single and twin-cylinder machines. Their Regina and Imperator models were competitive in domestic racing and the company made occasional forays into international competition in the early 1950s.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Hughes-Triumph": {
+      "full_name": "Hughes-Triumph Special",
+      "nationality": "British",
+      "active_gp": "1950s–1960s",
+      "story": "A British privateer special using Triumph twin-cylinder engine, typical of the constructors who combined the powerful and reliable Triumph parallel-twin with custom or modified chassis for racing.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Husqvarna": {
+      "full_name": "Husqvarna",
+      "nationality": "Swedish",
+      "active_gp": "1960s",
+      "story": "Founded in 1903 in Huskvarna, Sweden, Husqvarna built motorcycles alongside weapons and other products. Their racing efforts in the 1960s were primarily focused on motocross, where they were world-beaters. Their road racing appearance in the 500cc class was limited and peripheral.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Jawa": {
+      "full_name": "Jawa",
+      "nationality": "Czechoslovakian",
+      "active_gp": "1960s–1970s",
+      "story": "Jawa, founded in Prague in 1929 (the name derived from Janecek and Wanderer), was Czechoslovakia's premier motorcycle manufacturer and a major force in speedway racing worldwide. Their two-stroke road racing machines appeared in Grand Prix competition during the 1960s and 1970s, ridden primarily by Czech and Eastern Bloc riders. Jawa was administratively grouped with ČZ under socialist planning after 1948 but maintained its separate identity.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Jawa-CZ": {
+      "full_name": "Jawa-CZ",
+      "nationality": "Czechoslovakian",
+      "active_gp": "1960s–1970s",
+      "story": "A combined designation for the Jawa and ČZ marques, which were merged under Czechoslovakia's centralised socialist industrial planning after 1948. While operated under a common management umbrella, both brands retained distinct engineering identities. The Jawa-CZ designation was used in some official records to reflect this political and administrative reality.",
+      "key_riders": [
+        {
+          "name": "Frantisek Stastny",
+          "wins": 1,
+          "seasons": 1,
+          "championships": 0
+        }
+      ],
+      "titles": 0
+    },
+    "Kawasaki": {
+      "full_name": "Kawasaki Heavy Industries — Motorcycle Division",
+      "nationality": "Japanese",
+      "active_gp": "1969–1982",
+      "story": "Kawasaki's 500cc Grand Prix involvement was brief but memorable. The H1R — a racing version of their terrifyingly fast 500cc triple-cylinder road bike — debuted in 1969. Dave Simmonds gave Kawasaki their first 500cc GP win at Jarama that year when the dominant MV Agustas were absent. The H1R was notoriously difficult to handle, its power delivery brutal and its chassis inadequate for the top riders. Kawasaki withdrew their works effort in the early 1970s, though privateers continued racing H1R-derived machines. The KR500 square-four project in the early 1980s was technically promising but never won the championship, raced by Kork Ballington and others. Kawasaki's total of just two 500cc GP victories (Simmonds 1969, Mike Grant 1975 at the Isle of Man) reflects the limited scope of their premier-class commitment.",
+      "key_riders": [
+        {
+          "name": "Mick Grant",
+          "wins": 1,
+          "seasons": 2,
+          "championships": 0
+        }
+      ],
+      "titles": 0
+    },
+    "Kenny Blake": {
+      "full_name": "Kenny Blake Special",
+      "nationality": "Unknown",
+      "active_gp": "1970s",
+      "story": "A machine built by or for privateer constructor/racer Kenny Blake, one of the independent constructors who participated in Grand Prix racing during the transitional two-stroke era.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Kirby-Metisse": {
+      "full_name": "Kirby-Metisse Special",
+      "nationality": "British",
+      "active_gp": "1960s–1970s",
+      "story": "A British privateer special combining a Metisse chassis (built by the Rickman brothers) with components or preparation by Kirby. The Metisse (French for 'mongrel') was a celebrated British-built chassis known for its excellent handling, popular with privateers who fitted various British and later Japanese engines.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Kuhn-Seeley": {
+      "full_name": "Kuhn-Seeley Special",
+      "nationality": "British/Unknown",
+      "active_gp": "1960s–1970s",
+      "story": "A privateer special using a Seeley chassis, the highly regarded frame design created by British constructor Colin Seeley. The Kuhn prefix likely indicates the rider or sponsor associated with this particular machine.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "König": {
+      "full_name": "König Motorenbau",
+      "nationality": "German",
+      "active_gp": "1971–1973",
+      "story": "König Motorenbau of Berlin produced one of the most unlikely championship challenges in 500cc GP history. New Zealand mechanic Kim Newcombe arrived at König in 1969 and discovered a local German had unsuccessfully attempted to fit König's water-cooled flat-four 500cc outboard boat engine into a motorcycle. Newcombe took up the project, built his own chassis, and taught himself road racing to develop and ride the machine. In 1972, in his first ever Grand Prix at the Nürburgring, Newcombe finished third behind two works MV Agustas. In 1973 he led the 500cc World Championship mid-season. At a non-championship event at Silverstone on August 11, Newcombe had requested safety improvements at Stowe Corner — officials refused. On lap six, his brakes overheated and failed at exactly that corner. He died three days later, aged 29. Newcombe posthumously finished second in the 1973 500cc World Championship, behind Phil Read and ahead of Agostini. Following his death, Dieter König immediately ended the motorcycle programme.",
+      "key_riders": [
+        {
+          "name": "Kim Newcombe",
+          "wins": 1,
+          "seasons": 2,
+          "championships": 0
+        }
+      ],
+      "titles": 0
+    },
+    "Lancefield Norton": {
+      "full_name": "Lancefield Norton Special",
+      "nationality": "British",
+      "active_gp": "1960s–1970s",
+      "story": "Steve Lancefield was a respected British Norton tuner and frame builder whose modifications to Manx Norton engines and chassis produced some of the most competitive privateer machines of the late 1960s and 1970s. Lancefield Nortons were a popular choice for serious British privateers.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Librenti": {
+      "full_name": "Librenti Special",
+      "nationality": "Italian",
+      "active_gp": "1950s–1960s",
+      "story": "An Italian privateer or small-manufacturer entry, one of the many Italian constructors who participated in Grand Prix competition during the sport's golden Italian era.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Linto": {
+      "full_name": "Linto",
+      "nationality": "Italian",
+      "active_gp": "1968–1971",
+      "story": "The Linto was a resourceful Italian privateer creation: two Aermacchi Ala d'Oro 250cc single-cylinder four-stroke engines joined together to create a parallel-twin 500cc racer. Built by Lino Tonti — the designer who had earlier co-founded Paton — the Linto appeared in 500cc GP competition from 1968 following Honda's withdrawal, providing an alternative to MV Agusta's dominance in an era of thin grids. Jack Findlay achieved the Linto's best results, including a podium finish, before the machine was superseded by the new generation of Japanese two-strokes.",
+      "key_riders": [
+        {
+          "name": "Alberto Pagani",
+          "wins": 1,
+          "seasons": 3,
+          "championships": 0
+        }
+      ],
+      "titles": 0
+    },
+    "MV Agusta": {
+      "full_name": "MV Agusta (Meccanica Verghera Agusta)",
+      "nationality": "Italian",
+      "active_gp": "1950–1976",
+      "story": "MV Agusta was the most dominant manufacturer in 500cc Grand Prix motorcycle racing history, winning the premier class Riders' Championship every single year from 1956 to 1974 — nineteen consecutive seasons. Founded in 1945 by Count Domenico Agusta near Milan using Agusta helicopter profits, the racing programme was driven by the Count's fierce personal competitive spirit. Their first 500cc machine was designed by Piero Remor, whom Count Agusta had poached from Gilera in 1950 along with mechanic Arturo Magni. John Surtees won the first of four consecutive titles in 1956. When Gilera, Moto Guzzi, and Mondial all withdrew from racing after 1957, Count Agusta changed his mind about joining the withdrawal — a decision that turned MV's dominance from significant to absolute. The famous 500cc Three (1965–73) was Agostini's weapon for seven consecutive championships; the later 16-valve four gave Phil Read two final titles in 1973–74. By that point the two-stroke tide was unstoppable and Read's 1974 victory was MV's last. MV Agusta withdrew from 500cc racing at the end of 1976, having won 139 500cc Grand Prix races.",
+      "key_riders": [
+        {
+          "name": "Giacomo Agostini",
+          "wins": 63,
+          "seasons": 10,
+          "championships": 7
+        },
+        {
+          "name": "Mike Hailwood",
+          "wins": 27,
+          "seasons": 5,
+          "championships": 4
+        },
+        {
+          "name": "John Surtees",
+          "wins": 22,
+          "seasons": 5,
+          "championships": 4
+        },
+        {
+          "name": "Phil Read",
+          "wins": 9,
+          "seasons": 3,
+          "championships": 2
+        },
+        {
+          "name": "Gary Hocking",
+          "wins": 8,
+          "seasons": 2,
+          "championships": 1
+        },
+        {
+          "name": "Leslie Graham",
+          "wins": 2,
+          "seasons": 3,
+          "championships": 0
+        },
+        {
+          "name": "Umberto Masetti",
+          "wins": 1,
+          "seasons": 4,
+          "championships": 0
+        },
+        {
+          "name": "Remo Venturi",
+          "wins": 1,
+          "seasons": 4,
+          "championships": 0
+        },
+        {
+          "name": "John Hartle",
+          "wins": 1,
+          "seasons": 3,
+          "championships": 0
+        },
+        {
+          "name": "Dickie Dale",
+          "wins": 1,
+          "seasons": 1,
+          "championships": 0
+        },
+        {
+          "name": "Franco Bonera",
+          "wins": 1,
+          "seasons": 1,
+          "championships": 0
+        }
+      ],
+      "titles": 18
+    },
+    "MW Norton": {
+      "full_name": "MW Norton Special",
+      "nationality": "British",
+      "active_gp": "1960s–1970s",
+      "story": "A privateer special built around the Norton Manx engine by constructor identified as MW, typical of the many British privateer builders who created their own chassis for the proven Manx power unit.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Matchless": {
+      "full_name": "Matchless",
+      "nationality": "British",
+      "active_gp": "1952–1972",
+      "story": "Matchless, founded by the Collier brothers in 1899 and based in Plumstead, South London, operated under the Associated Motor Cycles (AMC) umbrella that also owned AJS and later Norton. Their G50 single-cylinder racing engine was one of the most successful over-the-counter privateer 500cc racers of the early 1960s. At works and semi-works level, Matchless achieved genuine 500cc GP success — Alan Shepherd, Benedicto Caldarella, and Phil Read each scored victories for the marque. When AMC collapsed financially in 1966–67, the racing programme ended. Colin Seeley purchased the G50 engine tooling and spares, keeping the design alive in privateer racing through the Seeley-Matchless for years afterward.",
+      "key_riders": [
+        {
+          "name": "Alan Shepherd",
+          "wins": 1,
+          "seasons": 5,
+          "championships": 0
+        },
+        {
+          "name": "Jorge Kissling",
+          "wins": 1,
+          "seasons": 2,
+          "championships": 0
+        },
+        {
+          "name": "Benedicto Caldarella",
+          "wins": 1,
+          "seasons": 2,
+          "championships": 0
+        },
+        {
+          "name": "Phil Read",
+          "wins": 1,
+          "seasons": 1,
+          "championships": 0
+        }
+      ],
+      "titles": 0
+    },
+    "Matchless-Metisse": {
+      "full_name": "Matchless-Metisse Special",
+      "nationality": "British",
+      "active_gp": "1960s–1970s",
+      "story": "A highly regarded privateer combination pairing the Matchless G50 engine with the Metisse chassis built by the Rickman brothers of Hampshire. The Rickman Metisse was celebrated for its handling and lightweight construction, and the Matchless-Metisse combination was competitive in international 500cc racing.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Metisse": {
+      "full_name": "Rickman Metisse",
+      "nationality": "British",
+      "active_gp": "1960s–1970s",
+      "story": "The Metisse (French for 'mongrel', reflecting its mixed heritage) was built by brothers Derek and Don Rickman of Hampshire. Originally created for motocross in 1959, the Rickman frame was characterised by excellent handling, light weight, and quality construction using nickel-plated Reynolds 531 tubing. Metisse frames were fitted with various engines including Matchless G50, Norton Manx, and later Japanese units, making them a popular choice for privateer road racers.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Monark": {
+      "full_name": "Monark",
+      "nationality": "Swedish",
+      "active_gp": "1950s–1960s",
+      "story": "Monark was a Swedish motorcycle manufacturer that produced two-stroke machines used in Grand Prix competition, primarily by Scandinavian riders. Sweden produced several manufacturers of two-stroke machines in this era, all of them relatively minor players in 500cc competition.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Morbidelli": {
+      "full_name": "Morbidelli",
+      "nationality": "Italian",
+      "active_gp": "1970s–1980s",
+      "story": "Morbidelli was an Italian woodworking machinery manufacturer whose owner, Giancarlo Morbidelli, was a passionate motorsport enthusiast who funded a Grand Prix motorcycle racing programme. The Morbidelli machines, engineered by Gianni Cavallaro, were primarily successful in the smaller classes (125cc and 250cc), winning multiple world championships in the mid-1970s. Their presence in the 500cc class was more limited.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Moto Guzzi": {
+      "full_name": "Moto Guzzi",
+      "nationality": "Italian",
+      "active_gp": "1949–1970",
+      "story": "Moto Guzzi, founded in 1921 in Mandello del Lario by Carlo Guzzi and Giorgio Parodi, competed in the 500cc class throughout the 1950s with a philosophy of lightweight engineering over raw power. In the 500cc class their most celebrated creation was the legendary V8 — the 'Otto Cilindri' — unveiled in 1955. Designed by chief engineer Giulio Cesare Carcano, it was a water-cooled 500cc eight-cylinder machine producing 79hp at 12,500rpm and reportedly reaching 178mph at the 1957 Belgian GP. The V8 was extraordinary but plagued by mechanical fragility: overheating, crankshaft failures, and handling problems meant it never won a 500cc World Championship Grand Prix despite often being the fastest machine on straights. Earlier, Guzzi's singles and twin-cylinder Bicilindrica had won three 500cc GPs. At the end of 1957 Moto Guzzi joined Gilera and Mondial in withdrawing from Grand Prix racing, citing costs the V8 project had made unsustainable.",
+      "key_riders": [
+        {
+          "name": "Fergus Anderson",
+          "wins": 2,
+          "seasons": 6,
+          "championships": 0
+        },
+        {
+          "name": "Bill Lomas",
+          "wins": 1,
+          "seasons": 2,
+          "championships": 0
+        }
+      ],
+      "titles": 0
+    },
+    "Moto Morini": {
+      "full_name": "Moto Morini",
+      "nationality": "Italian",
+      "active_gp": "1950s–1960s",
+      "story": "Moto Morini, founded in Bologna in 1937 by Alfonso Morini, produced racing motorcycles that were competitive in the 250cc and 350cc classes. Their single-cylinder machines were noted for their high engine speed and engineering refinement. Giacomo Agostini began his career on a Moto Morini before being signed by MV Agusta. In the 500cc class, Morini's presence was limited.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Munch": {
+      "full_name": "Münch Mammut",
+      "nationality": "German",
+      "active_gp": "1960s–1970s",
+      "story": "Friedel Münch was a German engineer who created the legendary Münch Mammut, a massively powerful motorcycle using the NSU Prinz car engine. While primarily known as a road machine, Münch machines appeared in some racing contexts.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Münch-URS": {
+      "full_name": "Münch-URS",
+      "nationality": "German",
+      "active_gp": "1960s–1970s",
+      "story": "The URS (Ulrich Ruhe Special) was a German four-cylinder racing motorcycle built by the Münch factory for engineer Helmut Fath. Following Fath's world sidecar title in 1968, the URS solo version appeared in 500cc competition. The URS four-cylinder engine was technically advanced for the privateer sector and appeared in various chassis including Seeley frames.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Norton": {
+      "full_name": "Norton Motors Ltd.",
+      "nationality": "British",
+      "active_gp": "1949–1991",
+      "story": "Norton, founded in Birmingham in 1898, built the definitive British 500cc racing motorcycle: the Manx Norton. Their double-overhead-cam single-cylinder engine, developed by racing manager Joe Craig from the 1930s, reached its peak pairing with the revolutionary Featherbed frame designed by Rex McCandless in 1950. Works rider Harold Daniell described the new chassis as 'riding on a featherbed' — the name stuck. The Featherbed Norton gave Geoff Duke both the 350cc and 500cc World Championships in 1951 and the 500cc alone in 1952, despite the single-cylinder being increasingly outpowered by Italian multi-cylinder machines. Norton's lasting 500cc contribution was making the Manx available to purchase by privateers — it remained the backbone of international privateer racing until the mid-1960s. The last Manx left the Bracebridge Street factory in January 1963. Godfrey Nash won the 1969 Yugoslav Grand Prix on a Norton Manx, the final GP victory for a single-cylinder motorcycle.",
+      "key_riders": [
+        {
+          "name": "Geoff Duke",
+          "wins": 7,
+          "seasons": 4,
+          "championships": 1
+        },
+        {
+          "name": "Ray Amm",
+          "wins": 2,
+          "seasons": 4,
+          "championships": 0
+        },
+        {
+          "name": "Mike Hailwood",
+          "wins": 2,
+          "seasons": 3,
+          "championships": 0
+        },
+        {
+          "name": "Reg Armstrong",
+          "wins": 2,
+          "seasons": 1,
+          "championships": 0
+        },
+        {
+          "name": "Jack Ahearn",
+          "wins": 1,
+          "seasons": 7,
+          "championships": 0
+        },
+        {
+          "name": "Godfrey Nash",
+          "wins": 1,
+          "seasons": 6,
+          "championships": 0
+        },
+        {
+          "name": "John Hartle",
+          "wins": 1,
+          "seasons": 5,
+          "championships": 0
+        },
+        {
+          "name": "Dick Creith",
+          "wins": 1,
+          "seasons": 5,
+          "championships": 0
+        },
+        {
+          "name": "Cromie McCandless",
+          "wins": 1,
+          "seasons": 4,
+          "championships": 0
+        },
+        {
+          "name": "Ken Kavanagh",
+          "wins": 1,
+          "seasons": 4,
+          "championships": 0
+        },
+        {
+          "name": "Harold Daniell",
+          "wins": 1,
+          "seasons": 2,
+          "championships": 0
+        }
+      ],
+      "titles": 3
+    },
+    "Norton Dunstall": {
+      "full_name": "Norton Dunstall Special",
+      "nationality": "British",
+      "active_gp": "1960s–1970s",
+      "story": "Paul Dunstall was one of Britain's foremost tuners and specialists in Norton twin-cylinder engines, offering performance parts and complete racing machines. Dunstall-modified Nortons were popular among privateer racers for their reliability and well-developed performance.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Norton-BSA": {
+      "full_name": "Norton-BSA Special",
+      "nationality": "British",
+      "active_gp": "1950s",
+      "story": "A British privateer hybrid combining elements from Norton and BSA motorcycles, typical of the resourceful specials-builders of the early Grand Prix era.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Oakley-Matchless": {
+      "full_name": "Oakley-Matchless Special",
+      "nationality": "British",
+      "active_gp": "1960s",
+      "story": "A privateer special using a Matchless engine, built by or associated with constructor Oakley, part of the British privateer tradition of combining proven power units with custom chassis.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Paton": {
+      "full_name": "Paton",
+      "nationality": "Italian",
+      "active_gp": "1965–1990",
+      "story": "Paton is one of motorcycle racing's most romantic stories: a tiny Milan workshop competing in the 500cc World Championship against factory teams for over forty years. Founded by Giuseppe 'Peppino' Pattoni — former chief mechanic of FB Mondial's GP team — after Mondial withdrew from racing in 1957, Paton was run from the back of a Milan car dealership after hours. Mike Hailwood rode a Paton in his TT debut in 1958. Pattoni progressed the design to 500cc, and Angelo Bergamonti won the 1967 Italian 500cc Championship on the BIC 500 twin — defeating Giacomo Agostini's factory MV Agusta. Billie Nelson finished a remarkable fourth in the 1969 500cc World Championship standings. Paton later developed two-stroke V-engines, competing into the early 2000s. President of Honda Racing Corporation Youichi Oguma personally sent Paton custom carburettors for their V-engine project — a unique tribute to a small constructor.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Petty-Norton": {
+      "full_name": "Petty-Norton Special",
+      "nationality": "British",
+      "active_gp": "1960s–1970s",
+      "story": "Ray Petty was a celebrated Norton engine tuner who worked on Norton Manx engines for decades, known for extracting exceptional reliability and performance. Petty-prepared Nortons were highly sought after by serious privateer racers.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Phoenix-JAP": {
+      "full_name": "Phoenix-JAP Special",
+      "nationality": "British",
+      "active_gp": "1950s",
+      "story": "A British privateer special using a J.A. Prestwich (JAP) engine in a Phoenix or custom chassis. JAP engines powered many British specials in the pre-war and early post-war eras.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Pike-BSA": {
+      "full_name": "Pike-BSA Special",
+      "nationality": "British",
+      "active_gp": "1950s",
+      "story": "A British privateer special using a BSA engine, named after its constructor Pike, one of the many independent builders who populated early Grand Prix grids.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Quaife Metisse": {
+      "full_name": "Quaife-Metisse Special",
+      "nationality": "British",
+      "active_gp": "1960s–1970s",
+      "story": "A privateer special pairing a Metisse (Rickman) chassis with a Quaife-prepared engine. Norman Quaife was a respected British engine specialist, and the combination of his tuning with the Rickman frame represented a considered approach to privateer racing.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "RD Norton": {
+      "full_name": "RD Norton Special",
+      "nationality": "British",
+      "active_gp": "1970s",
+      "story": "The RD Norton was a sophisticated British privateer project that fitted a Norton engine into a specially designed monocoque chassis. The machine was notably raced by Peter Williams, who won the Formula 750 class at the 1973 Isle of Man TT.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Rotax": {
+      "full_name": "Rotax",
+      "nationality": "Austrian",
+      "active_gp": "1980s",
+      "story": "Rotax, an Austrian engine manufacturer (subsidiary of Bombardier), produced two-stroke engines that were used in various GP classes. Their engines powered machines in the 500cc class through privateers and small constructors, though Rotax was primarily known for supplying competitive engines in smaller classes.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Rudge": {
+      "full_name": "Rudge-Whitworth",
+      "nationality": "British",
+      "active_gp": "1952–1963",
+      "story": "Rudge-Whitworth (or simply Rudge) was a British motorcycle manufacturer with a distinguished pre-war racing history, having won multiple Isle of Man TTs in the 1920s and 1930s. Their Python four-valve single-cylinder engine was highly influential. By the time the World Championship began in 1949, Rudge had ceased commercial motorcycle production (1939) but pre-war Rudge machinery occasionally appeared in the hands of privateers in the early championship.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Rudge-Whitworth": {
+      "full_name": "Rudge-Whitworth",
+      "nationality": "British",
+      "active_gp": "1949–early 1950s",
+      "story": "The full name for Rudge motorcycles. Rudge-Whitworth had an outstanding pre-war record, winning many Isle of Man TTs. Their four-valve single-cylinder racers were technically advanced for the 1930s and lived on in privateer use into the early championship years.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Sanvenero": {
+      "full_name": "Sanvenero",
+      "nationality": "Italian",
+      "active_gp": "1970s",
+      "story": "Sanvenero was an obscure Italian privateer constructor who produced a small number of 500cc racing machines. Their single victory — achieved at the 1972 Nations Grand Prix at Imola by Silvio Grassetti — remains one of the most unexpected results in 500cc championship history, coming against the backdrop of MV Agusta's near-total dominance.",
+      "key_riders": [
+        {
+          "name": "Michel Frutschi",
+          "wins": 1,
+          "seasons": 1,
+          "championships": 0
+        }
+      ],
+      "titles": 0
+    },
+    "Saunders-Norton": {
+      "full_name": "Saunders-Norton Special",
+      "nationality": "British",
+      "active_gp": "1960s–1970s",
+      "story": "A privateer special built around the Norton Manx engine by constructor Saunders, part of the long tradition of British privateer builders who created bespoke chassis for the proven Norton single.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Scott": {
+      "full_name": "Scott Motorcycle Company",
+      "nationality": "British",
+      "active_gp": "1971",
+      "story": "The Scott Motorcycle Company, founded in Bradford in 1909 by Alfred Angas Scott, was famous for pioneering two-stroke twin-cylinder engines in the pre-war era. Scott machines won the Isle of Man Senior TT in 1912 and 1913. By the 1949 championship era, Scott was a minor player kept alive by enthusiasts, with occasional GP appearances from privateers.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Seeley": {
+      "full_name": "Seeley Racing",
+      "nationality": "British",
+      "active_gp": "1966–1973",
+      "story": "Colin Seeley's 500cc contribution was built not around championship wins but around keeping privateer racing viable during the years when all major factories had withdrawn. A retired sidecar racer who won the 1964 Dutch TT, Seeley acquired the Matchless and AJS racing engine tooling when AMC closed in 1966–67 and began producing Seeley-framed machines. His Reynolds 531 tubular frames were acclaimed for their handling — Barry Sheene described a Seeley-Suzuki as the best-handling motorcycle he had ever ridden. John Cooper won major non-championship 500cc events on Seeley-Matchless machines; Brian Ball finished second in the 1968 Isle of Man Senior TT; Tommy Robb finished fourth in the 1970 500cc World Championship. In 1969, Seeley-framed machines filled four of the top ten places in the Isle of Man Senior TT. Seeley later adapted his chassis for Japanese engines, producing the Yamaha-powered 'Yamsel' and the Seeley-Suzuki, bridging the transition from British singles to Japanese two-strokes.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Seeley-Matchless": {
+      "full_name": "Seeley-Matchless Special",
+      "nationality": "British",
+      "active_gp": "1966–1967",
+      "story": "The original Seeley Racing product: a Seeley-designed Reynolds 531 tubular steel chassis fitted with the Matchless G50 single-cylinder racing engine. This combination was the definitive British privateer racing machine of the late 1960s, providing much better handling than the elderly G50's own chassis at a time when factory machines had largely disappeared from GP grids.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Selwyn Griffiths": {
+      "full_name": "Selwyn Griffiths Special",
+      "nationality": "British",
+      "active_gp": "1960s",
+      "story": "A machine built by or for Welsh privateer racer Selwyn Griffiths, one of the many self-sufficient privateer constructors who participated in Grand Prix motorcycle racing.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Shepherd": {
+      "full_name": "Shepherd Special",
+      "nationality": "British",
+      "active_gp": "1950s–1960s",
+      "story": "A privateer or small-manufacturer entry associated with constructor Shepherd, part of the diverse British privateer racing scene.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Stafford-Matchless": {
+      "full_name": "Stafford-Matchless Special",
+      "nationality": "British",
+      "active_gp": "1960s",
+      "story": "A privateer special pairing a Matchless G50 engine with a custom or modified chassis prepared by constructor Stafford.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Suzuki": {
+      "full_name": "Suzuki Motor Corporation",
+      "nationality": "Japanese",
+      "active_gp": "1960–1991",
+      "story": "Suzuki's 500cc story began modestly with the TR500 production racer in the early 1970s — a converted road engine that Jack Findlay rode to the first ever 500cc GP win for a two-stroke in 1971. The TR500 was also the basis for Barry Sheene's early British career. The game-changer was the RG500, a purpose-built square-four two-stroke designed by Makoto Hase, introduced in 1974. Sheene won back-to-back World Championships in 1976–77, becoming one of the sport's greatest personalities. The RG500 won seven consecutive Manufacturers' Championships. Marco Lucchinelli (1981) and Franco Uncini (1982) continued Suzuki's 500cc dominance. A new generation V-configuration RGV500 arrived in 1987, but struggled initially. Kevin Schwantz's wild riding style eventually brought Suzuki their final 500cc title in 1993.",
+      "key_riders": [
+        {
+          "name": "Barry Sheene",
+          "wins": 18,
+          "seasons": 8,
+          "championships": 2
+        },
+        {
+          "name": "Kevin Schwantz",
+          "wins": 18,
+          "seasons": 6,
+          "championships": 0
+        },
+        {
+          "name": "Marco Lucchinelli",
+          "wins": 6,
+          "seasons": 6,
+          "championships": 1
+        },
+        {
+          "name": "Franco Uncini",
+          "wins": 5,
+          "seasons": 7,
+          "championships": 1
+        },
+        {
+          "name": "Wil Hartog",
+          "wins": 5,
+          "seasons": 5,
+          "championships": 0
+        },
+        {
+          "name": "Randy Mamola",
+          "wins": 5,
+          "seasons": 5,
+          "championships": 0
+        },
+        {
+          "name": "Pat Hennen",
+          "wins": 3,
+          "seasons": 3,
+          "championships": 0
+        },
+        {
+          "name": "Jack Findlay",
+          "wins": 2,
+          "seasons": 7,
+          "championships": 0
+        },
+        {
+          "name": "John Newbold",
+          "wins": 2,
+          "seasons": 5,
+          "championships": 0
+        },
+        {
+          "name": "Virginio Ferrari",
+          "wins": 2,
+          "seasons": 4,
+          "championships": 0
+        },
+        {
+          "name": "John Williams",
+          "wins": 2,
+          "seasons": 1,
+          "championships": 0
+        },
+        {
+          "name": "Jack Middelburg",
+          "wins": 1,
+          "seasons": 3,
+          "championships": 0
+        },
+        {
+          "name": "Dennis Ireland",
+          "wins": 1,
+          "seasons": 2,
+          "championships": 0
+        }
+      ],
+      "titles": 4
+    },
+    "TWS Suzuki": {
+      "full_name": "TWS Suzuki Special",
+      "nationality": "Unknown",
+      "active_gp": "1970s–1980s",
+      "story": "A privateer or small team operation using Suzuki two-stroke engines, identified by the TWS prefix indicating the team or constructor.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Tickle Manx Norton": {
+      "full_name": "Tickle Manx Norton",
+      "nationality": "British",
+      "active_gp": "1970s",
+      "story": "John Tickle purchased the remaining Norton Manx spares and tooling from Colin Seeley in 1969 and continued producing Manx Norton machines well into the 1970s, keeping the famous single alive for privateers and classic racers. Tickle-built Nortons were the last gasp of the classic British single-cylinder era in Grand Prix racing.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Triton": {
+      "full_name": "Triton Special",
+      "nationality": "British",
+      "active_gp": "1950s–1960s",
+      "story": "The Triton was a beloved British hybrid: a Triumph parallel-twin engine in a Norton Featherbed frame. The combination was popular because it paired the Triumph twin's power with the Norton's legendary handling. Tritons appeared in racing as well as on roads, embodying the resourceful British tradition of building the best possible machine from available parts.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Triumph": {
+      "full_name": "Triumph Engineering Co.",
+      "nationality": "British",
+      "active_gp": "1949–1970",
+      "story": "Triumph, based in Meriden, Warwickshire, was one of Britain's most famous motorcycle manufacturers, renowned for their parallel-twin engines. While never a dedicated Grand Prix constructor, Triumph's engines powered many privateer specials. Their most famous GP connection was the 'Thruxton Bonneville' and various privateer machines. In 500cc solo GP competition, Triumph-engined specials appeared regularly in the 1950s and 1960s, though never as factory efforts.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Velocette": {
+      "full_name": "Velocette",
+      "nationality": "British",
+      "active_gp": "1949–1971",
+      "story": "Velocette, built by the Hall Green-based Goodman family, was one of Britain's most technically accomplished manufacturers, renowned for their single-cylinder overhead-cam KTT model. Their rider Freddie Frith won the very first 350cc World Championship in 1949. In the 500cc class, Velocette's KTT was competitive in the early years but the company lacked the resources to develop a proper 500cc works racer, and their competition presence faded quickly after the first championship seasons.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Vincent": {
+      "full_name": "Vincent HRD",
+      "nationality": "British",
+      "active_gp": "1949–1970",
+      "story": "Vincent was a British manufacturer from Stevenage, Hertfordshire, who built some of the fastest motorcycles in the world in the late 1940s and early 1950s. Their 998cc V-twin Black Shadow and Black Lightning were legendary for their speed on the road and at Bonneville, but their engine configuration made them unsuitable for 500cc class Grand Prix competition without significant modification. Vincent ceased motorcycle production in 1955.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Vincent HRD": {
+      "full_name": "Vincent HRD",
+      "nationality": "British",
+      "active_gp": "1966–1968",
+      "story": "The full designation for Vincent motorcycles, HRD referring to Howard Raymond Davies who sold the original company to Philip Vincent. Vincent HRD machines were among the fastest motorcycles of their era, and their V-twin engine was occasionally modified for 500cc class competition.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Vostok": {
+      "full_name": "Vostok",
+      "nationality": "Soviet",
+      "active_gp": "1960s",
+      "story": "Vostok was a Soviet Union motorcycle racing project, produced at a state factory and ridden primarily by Soviet riders in Grand Prix competition. The Vostok machines were two-stroke designs that reflected Soviet engineering of the era, and appeared primarily in the smaller classes though occasionally in 500cc events. Their participation was part of a broader Eastern Bloc engagement with international motorsport during the Cold War era.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Yamaha": {
+      "full_name": "Yamaha Motor Co.",
+      "nationality": "Japanese",
+      "active_gp": "1968–1991",
+      "story": "Yamaha first appeared in 500cc competition in the mid-1960s with four-cylinder machines, briefly challenging in the class before withdrawing with the other Japanese manufacturers in 1967. Their return in 1973 with the OW20 inline-four two-stroke changed the sport: Giacomo Agostini — poached from MV Agusta — gave Yamaha the 1975 500cc World Championship, the first title for a Japanese manufacturer and the first for a two-stroke engine in the premier class. Kenny Roberts then brought three consecutive titles from 1978–80, introducing an aggressive, sliding riding style copied by every subsequent generation. Eddie Lawson won three of his four championships on Yamahas (1984, 1986, 1988). Wayne Rainey dominated from 1990–92 before a racing accident at Misano in 1993 left him paralysed. The YZR500 — in its various OW-series evolutions — was arguably the most successful 500cc machine ever built.",
+      "key_riders": [
+        {
+          "name": "Eddie Lawson",
+          "wins": 27,
+          "seasons": 7,
+          "championships": 3
+        },
+        {
+          "name": "Kenny Roberts",
+          "wins": 22,
+          "seasons": 7,
+          "championships": 3
+        },
+        {
+          "name": "Wayne Rainey",
+          "wins": 18,
+          "seasons": 4,
+          "championships": 2
+        },
+        {
+          "name": "Giacomo Agostini",
+          "wins": 7,
+          "seasons": 4,
+          "championships": 1
+        },
+        {
+          "name": "Randy Mamola",
+          "wins": 4,
+          "seasons": 2,
+          "championships": 0
+        },
+        {
+          "name": "Johnny Cecotto",
+          "wins": 3,
+          "seasons": 5,
+          "championships": 0
+        },
+        {
+          "name": "Jarno Saarinen",
+          "wins": 2,
+          "seasons": 1,
+          "championships": 0
+        },
+        {
+          "name": "Christian Sarron",
+          "wins": 1,
+          "seasons": 8,
+          "championships": 0
+        },
+        {
+          "name": "Tom Herron",
+          "wins": 1,
+          "seasons": 3,
+          "championships": 0
+        },
+        {
+          "name": "Boet van Dulmen",
+          "wins": 1,
+          "seasons": 3,
+          "championships": 0
+        },
+        {
+          "name": "Barry Sheene",
+          "wins": 1,
+          "seasons": 3,
+          "championships": 0
+        },
+        {
+          "name": "Kevin Magee",
+          "wins": 1,
+          "seasons": 3,
+          "championships": 0
+        },
+        {
+          "name": "Hideo Kanaya",
+          "wins": 1,
+          "seasons": 2,
+          "championships": 0
+        },
+        {
+          "name": "Teuvo Lansivuori",
+          "wins": 1,
+          "seasons": 2,
+          "championships": 0
+        },
+        {
+          "name": "Phil Carpenter",
+          "wins": 1,
+          "seasons": 1,
+          "championships": 0
+        },
+        {
+          "name": "Edmund Czihak",
+          "wins": 1,
+          "seasons": 1,
+          "championships": 0
+        },
+        {
+          "name": "Jack Middelburg",
+          "wins": 1,
+          "seasons": 1,
+          "championships": 0
+        },
+        {
+          "name": "John Kocinski",
+          "wins": 1,
+          "seasons": 1,
+          "championships": 0
+        }
+      ],
+      "titles": 9
+    },
+    "B. Brolin": {
+      "full_name": "B. Brolin Special",
+      "nationality": "Swedish",
+      "active_gp": "1960s–1970s",
+      "story": "A Scandinavian privateer machine associated with constructor B. Brolin, reflecting the active Swedish and Scandinavian participation in Grand Prix motorcycle racing during the two-stroke era.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "B.W. Nielsen": {
+      "full_name": "B.W. Nielsen Special",
+      "nationality": "Scandinavian",
+      "active_gp": "1960s–1970s",
+      "story": "A privateer machine built or raced by B.W. Nielsen, likely a Scandinavian constructor given the name, participating in 500cc competition.",
+      "key_riders": [],
+      "titles": 0
+    }
+  }
+}

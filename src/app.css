@@ -1,0 +1,117 @@
+/* ═══════════════════════════════════════════════════════════════
+   MotoGP Constructor Database — Monochrome
+   Dark background · White/gray only
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* Palette — monochrome */
+  --neutral-dark:   #000000;
+  --primary-dark:   #e0e0e0;
+  --primary-light:  #ffffff;
+  --neutral-light:  #F6EEEE;
+
+  /* Backgrounds */
+  --bg:           var(--neutral-dark);
+  --bg2:          #0a0a0a;
+  --panel:        #0d0d0d;
+  --panel2:        #141414;
+  --grid-overlay: rgba(255, 255, 255, 0.06);
+
+  /* Borders & structure */
+  --border:       rgba(255, 255, 255, 0.1);
+  --border2:      rgba(255, 255, 255, 0.18);
+  --divider:      rgba(255, 255, 255, 0.2);
+
+  /* Accent — gray/white */
+  --accent:       var(--primary-dark);
+  --accent-dim:   rgba(255, 255, 255, 0.5);
+
+  /* Links / active — same as accent */
+  --cyan:         var(--primary-dark);
+  --cyan2:        #ffffff;
+  --cyan-dim:     rgba(255, 255, 255, 0.4);
+  --orange:       var(--primary-dark);
+  --orange2:      rgba(255, 255, 255, 0.7);
+  --orange-dim:   rgba(255, 255, 255, 0.35);
+
+  /* Text */
+  --text:         var(--neutral-light);
+  --text2:        rgba(246, 238, 238, 0.85);
+  --muted:        rgba(246, 238, 238, 0.55);
+  --muted2:       rgba(246, 238, 238, 0.75);
+
+  /* Status — monochrome */
+  --gold:         var(--primary-dark);
+  --gold-dim:     rgba(255, 255, 255, 0.35);
+  --green:        rgba(255, 255, 255, 0.7);
+  --red:          rgba(255, 255, 255, 0.6);
+
+  /* Typography — Cyberpunk Blue stack */
+  --font-display: 'Space Mono', 'Courier New', monospace;
+  --font-mono:    'Space Mono', 'Courier New', monospace;
+  --font-body:    'Inter', 'Segoe UI', system-ui, sans-serif;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { font-size: 16px; }
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+h1, h2, h3 { font-family: var(--font-display); }
+p, span   { font-family: var(--font-mono); }
+
+a { color: var(--cyan); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+::-webkit-scrollbar       { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+::selection {
+  background: rgba(255, 255, 255, 0.25);
+  color: var(--text);
+}
+
+/* Section header pattern: // LABEL ───── */
+.section-header-cyber {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  border-bottom: 1px solid var(--divider);
+  padding-bottom: 6px;
+  margin-bottom: 12px;
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 16px 0;
+}
+.divider-accent {
+  border: none;
+  border-top: 2px solid var(--accent);
+  margin: 16px 0;
+}
+
+.section       { display: none; }
+.section.active { display: block; }
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border-width: 0;
+}
