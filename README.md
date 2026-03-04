@@ -1,5 +1,7 @@
 # MotoGP // Constructor Database
 
+75 years of Grand Prix motorcycle racing told through the machines that won it.
+
 A cyberpunk-styled interactive data visualization dashboard for Grand Prix motorcycle racing constructor history (1949–2025).
 
 Built with **Svelte 4**, **Vite 5**, **D3.js v7**, and **Tabler Icons**.
