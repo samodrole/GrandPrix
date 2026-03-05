@@ -20,6 +20,7 @@ export const tooltip = writable({
   accent: '',
   bounds: null, // { left, top, right, bottom } in client px (optional)
   avoidSegments: null, // [{ x1,y1,x2,y2 }] in client px (optional)
+  avoidRects: null, // [{ left, top, right, bottom }] in client px (optional)
 })
 
 /** Helper to show tooltip */
@@ -30,7 +31,8 @@ export function showTooltip(html, event, opts = {}) {
   const y = Number.isFinite(opts.anchorY) ? opts.anchorY : (event?.clientY ?? 0)
   const bounds = opts.bounds || null
   const avoidSegments = opts.avoidSegments || null
-  tooltip.set({ visible: true, x, y, html, kind, accent, bounds, avoidSegments })
+  const avoidRects = opts.avoidRects || null
+  tooltip.set({ visible: true, x, y, html, kind, accent, bounds, avoidSegments, avoidRects })
 }
 
 /** Helper to hide tooltip */

@@ -14,7 +14,7 @@
 
   const rangeMin = $derived($yearMin ?? MIN_YEAR)
   const rangeMax = $derived($yearMax ?? CURRENT_YEAR)
-  /** Only manufacturers who competed in the selected year range */
+  /** Only constructors who competed in the selected year range */
   const constructors = $derived(getConstructorsForYearRange(rangeMin, rangeMax))
   const networkData = $derived(getNetworkForYearRange(rangeMin, rangeMax))
   const riders = $derived(networkData.riders)
@@ -27,6 +27,8 @@
   let simulation
   let zoomBehavior
   let zoomTransform = d3.zoomIdentity
+  /** Reactive zoom scale for UI readout (zoomTransform is not $state so template would not update) */
+  let zoomScaleDisplay = $state(0.65)
   let ctx
   let W = 900
   let H = 600
@@ -48,9 +50,10 @@
   // Filter sidepanel: closed by default; toggle via "Filtering options" or X
   let filterPanelOpen = $state(false)
 
-  // Manufacturers dropdown on canvas: open/close and click-outside to close
+  // Constructors dropdown on canvas: open/close and click-outside to close
   let manufacturerDropdownOpen = $state(false)
   let manufacturerDropdownEl = $state(null)
+  let constructorDropdownSearch = $state('')
   $effect(() => {
     if (!manufacturerDropdownOpen) return
     function onClick(e) {
@@ -58,6 +61,9 @@
     }
     const t = setTimeout(() => document.addEventListener('click', onClick), 0)
     return () => { clearTimeout(t); document.removeEventListener('click', onClick) }
+  })
+  $effect(() => {
+    if (!manufacturerDropdownOpen) constructorDropdownSearch = ''
   })
 
   // Legend modal: opened by "Legend" button; dismiss via ✕, backdrop, or Escape
@@ -99,19 +105,50 @@
   const dataMaxWins = $derived(Math.max(0, ...riderWinsList))
   const rangeMaxWins = $derived(Math.max(1, dataMaxWins))
 
-  // Max wins on any single rider–constructor link (for link thickness scale)
-  const maxLinkWins = $derived(riders.reduce((m, r) => {
-    const w = r.winsByConstructor && Object.keys(r.winsByConstructor).length
-      ? Math.max(0, ...Object.values(r.winsByConstructor))
-      : 0
-    return Math.max(m, w)
-  }, 0))
-  const linkWidthScale = $derived(
-    d3.scaleSqrt()
-      .domain([0, Math.max(1, maxLinkWins)])
-      .range([0.8, 6])
-      .clamp(true)
-  )
+  // Per-constructor line width scale: max value from the active link set.
+  // • No filter/selection: use all links; max wins per constructor over the full dataset (current year range).
+  // • Constructor selection (manufacturer dropdown): use only links whose constructor is in the selected set; max wins per selected constructor over those links.
+  // • Rider selection (double-click) or other filters: max per constructor over visible/passing links only.
+  const maxWinsByConstructor = $derived.by(() => {
+    let linksToUse = links
+    if (filterNodeId) {
+      linksToUse = links.filter((l) => {
+        const sid = typeof l.source === 'object' ? l.source.id : l.source
+        const tid = typeof l.target === 'object' ? l.target.id : l.target
+        return sid === filterNodeId || tid === filterNodeId
+      })
+    } else if (selectedManufacturerIds.length > 0) {
+      const set = new Set(selectedManufacturerIds)
+      linksToUse = links.filter((l) => {
+        const tid = typeof l.target === 'object' ? l.target.id : l.target
+        return set.has(tid)
+      })
+    } else if (hasAnyFilterApplied) {
+      linksToUse = links.filter((l) => linkPassesRiderFilter(l))
+    }
+    const m = {}
+    for (const l of linksToUse) {
+      const riderId = typeof l.source === 'object' ? l.source.id : l.source
+      const cid = typeof l.target === 'object' ? l.target.id : l.target
+      const rider = riders.find((r) => r.id === riderId)
+      const wins = rider ? (rider.winsByConstructor || {})[cid] ?? 0 : 0
+      m[cid] = Math.max(m[cid] ?? 0, wins)
+    }
+    return m
+  })
+  const linkWidthScaleByConstructor = $derived.by(() => {
+    const maxByCon = maxWinsByConstructor
+    const scales = {}
+    for (const c of constructors) {
+      const maxW = Math.max(1, maxByCon[c.id] ?? 0)
+      scales[c.id] = d3.scaleSqrt().domain([0, maxW]).range([0.8, 6]).clamp(true)
+    }
+    return scales
+  })
+  function getLinkWidth(wins, constructorId) {
+    const scale = linkWidthScaleByConstructor[constructorId]
+    return scale ? scale(wins) : (wins > 0 ? 6 : 0.8)
+  }
   const winsHistogram = $derived.by(() => {
     const max = Math.max(1, dataMaxWins)
     const bins = Array.from({ length: max + 1 }, () => 0)
@@ -294,8 +331,9 @@
     return new Set(links.filter((l) => riderFinishedIds.has(l.source)).map((l) => l.target))
   })
 
-  const constructorIdSet = $derived.by(() => {
-    const passing = constructors.filter(
+  /** Constructors that pass current filter options (champs/wins/races range, types, exclude zero finishes). Used for graph and for dropdown list. */
+  const constructorsPassingFilters = $derived.by(() =>
+    constructors.filter(
       (c) =>
         (c.champs ?? 0) >= constructorMinChampsVal && (c.champs ?? 0) <= constructorMaxChampsVal &&
         (c.wins ?? 0) >= constructorMinWinsVal && (c.wins ?? 0) <= constructorMaxWinsVal &&
@@ -304,8 +342,19 @@
           (c.types && c.types.length > 0 && c.types.some((t) => selectedConstructorTypes.includes(t)))) &&
         (!excludeRidersWithZeroFinishes || constructorIdsWithFinishedRider.has(c.id))
     )
+  )
+  const constructorIdSet = $derived.by(() => {
+    const passing = constructorsPassingFilters
     if (selectedManufacturerIdSet.size === 0) return new Set(passing.map((c) => c.id))
     return new Set(passing.filter((c) => selectedManufacturerIdSet.has(c.id)).map((c) => c.id))
+  })
+  /** Constructors passing filters, sorted A–Z for dropdown (filter options affect this list) */
+  const constructorsSortedByName = $derived([...constructorsPassingFilters].sort((a, b) => (a.name || '').localeCompare(b.name || '')))
+  /** Constructors filtered by dropdown search (list shown in dropdown) */
+  const constructorsFilteredBySearch = $derived.by(() => {
+    const q = constructorDropdownSearch.trim().toLowerCase()
+    if (!q) return constructorsSortedByName
+    return constructorsSortedByName.filter((c) => (c.name || '').toLowerCase().includes(q))
   })
 
   /** True when any graph filter is active (rider type, wins range, constructors, exclude zero finishes) */
@@ -423,7 +472,7 @@
     }))
     const riderNodes = riders.map(r => ({ ...r, type: 'rider' }))
     const allNodes = [...constructorNodes, ...riderNodes]
-    const edgeData = links.map(l => ({ source: l.source, target: l.target, lineStyle: l.lineStyle }))
+    const edgeData = links.map(l => ({ source: l.source, target: l.target, lineStyle: l.lineStyle, teamType: l.teamType }))
 
     const oldNodes = simulation.nodes()
     const oldPos = new Map(oldNodes.map((n) => [n.id, { x: n.x ?? 0, y: n.y ?? 0 }]))
@@ -464,6 +513,16 @@
   const CONSTRUCTOR_SCALE = 2.4
   /** Below this zoom scale (k), the sidepanel button radius scales with the node to keep ratio; above it, fixed size */
   const RIDERS_BUTTON_ZOOM_THRESHOLD = 1
+  /** Ride chicklet (win | champ.) size is tuned for this zoom; from here down to CHIP_ZOOM_SCALE_BELOW it stays fixed on screen; below that it scales with zoom */
+  const CHIP_ZOOM_ANCHOR = 1.5
+  const CHIP_ZOOM_SCALE_BELOW = 0.6
+  /** Constructor node titles and champ number only: fixed screen size from this zoom down to CHIP_ZOOM_SCALE_BELOW; below that they scale with zoom. Rider nodes unchanged. */
+  const LABEL_ZOOM_ANCHOR = 1.1
+  /** Constructor info button: fixed screen size from this zoom down to CONSTRUCTOR_BUTTON_SCALE_BELOW; below that it scales with zoom */
+  const CONSTRUCTOR_BUTTON_ZOOM_ANCHOR = 1.8
+  const CONSTRUCTOR_BUTTON_SCALE_BELOW = 0.6
+  /** Graph-space gap between constructor node edge and info button (scaled by getConstructorButtonScale) */
+  const CONSTRUCTOR_BUTTON_GAP_FROM_NODE = 6
   const DRAW_PALETTE = { pink: '#ff018f', gold: '#ffcc00', purple: '#2a0c62', dark: '#11012e' }
   const DRAW_WHITE = 'rgba(255,255,255,0.95)'
   const DRAW_WHITE_SOFT = 'rgba(255,255,255,0.55)'
@@ -651,6 +710,7 @@
     const nodes = simulation.nodes()
     const edgeData = simulation.force('link').links()
     const k = zoomTransform.k
+    const labelScale = k >= CHIP_ZOOM_SCALE_BELOW ? LABEL_ZOOM_ANCHOR / k : LABEL_ZOOM_ANCHOR / CHIP_ZOOM_SCALE_BELOW
     const panel2 = typeof document !== 'undefined'
       ? getComputedStyle(document.documentElement).getPropertyValue('--panel2').trim()
       : ''
@@ -689,16 +749,18 @@
         const constructorNode = src.type === 'constructor' ? src : tgt
         const conId = constructorNode.id
         const winsForLink = (riderNode.winsByConstructor || {})[conId] ?? 0
-        ctx.lineWidth = linkWidthScale(winsForLink) / k
+        ctx.lineWidth = getLinkWidth(winsForLink, conId) / k
         const x1 = src.x ?? 0
         const y1 = src.y ?? 0
         const x2 = tgt.x ?? 0
         const y2 = tgt.y ?? 0
         const lineStyle = d.lineStyle
-        if (lineStyle === 'dotted') ctx.setLineDash([4, 4])
+        const teamType = d.teamType || 'factory'
+        if (lineStyle === 'dotted' || lineStyle === 'dashed') ctx.setLineDash([4, 4])
         else ctx.setLineDash([])
+        const teamOpacity = teamType === 'factory' ? 1 : teamType === 'privateer' ? 0.55 : 0.8
         ctx.strokeStyle = highlight ? (constructorNode.color || DRAW_PALETTE.pink) : DRAW_LINK_OPACITY
-        ctx.globalAlpha = op
+        ctx.globalAlpha = op * teamOpacity
         ctx.beginPath()
         if (lineStyle === 'wavy') {
           const dx = x2 - x1
@@ -707,12 +769,13 @@
           const nx = -dy / len
           const ny = dx / len
           const waveAmplitude = 2
-          const wavePeriod = 10
+          const WAVY_LINK_WAVE_COUNT = 6
           const step = Math.min(0.02, 0.08 / Math.max(0.3, k))
           ctx.moveTo(x1, y1)
           for (let t = step; t < 1; t += step) {
-            const x = x1 + t * dx + Math.sin(t * Math.PI * (len / wavePeriod)) * waveAmplitude * nx
-            const y = y1 + t * dy + Math.sin(t * Math.PI * (len / wavePeriod)) * waveAmplitude * ny
+            const phase = t * WAVY_LINK_WAVE_COUNT * 2 * Math.PI
+            const x = x1 + t * dx + Math.sin(phase) * waveAmplitude * nx
+            const y = y1 + t * dy + Math.sin(phase) * waveAmplitude * ny
             ctx.lineTo(x, y)
           }
           ctx.lineTo(x2, y2)
@@ -782,12 +845,12 @@
           drawRoundedHexagon(ctx, x, y, r, 4)
           ctx.stroke()
         }
-        // Championship count in center
+        // Championship count in center (constructor only: fixed screen size from 1.1 down to 0.6, then scales)
         const conChamps = d.champs ?? 0
         if (conChamps > 0) {
           ctx.globalAlpha = op
           ctx.fillStyle = '#ffffff'
-          ctx.font = "9px 'Space Mono', monospace"
+          ctx.font = `${9 * labelScale}px 'Space Mono', monospace`
           ctx.textAlign = 'center'
           ctx.textBaseline = 'middle'
           ctx.fillText(String(conChamps), x, y)
@@ -845,7 +908,7 @@
     if (topNodeStyle) drawNode(topNodeStyle)
     ctx.globalAlpha = 1
 
-    // Labels — constructors full opacity; riders lower opacity unless hovered/selected (then 90%)
+    // Labels — constructors: resized from zoom 1.1 to 0.6 then scale; riders: fixed size
     const RIDER_LABEL_OPACITY = 0.4
     const RIDER_LABEL_OPACITY_HOVER = 0.9
     ctx.textAlign = 'center'
@@ -853,7 +916,9 @@
     const drawLabel = ({ d, op }) => {
       const x = d.x ?? 0
       const y = d.y ?? 0
-      const dy = d.type === 'constructor' ? -(Math.sqrt(d.wins) * CONSTRUCTOR_SCALE + 9) : -(Math.sqrt((d.champs || 0) + 1) * 4 + 8)
+      const dy = d.type === 'constructor'
+        ? -(Math.sqrt(d.wins) * CONSTRUCTOR_SCALE + 9 * labelScale)
+        : -(Math.sqrt((d.champs || 0) + 1) * 4 + 8)
       const isRider = d.type === 'rider'
       const isHoveredOrSelected = d.id === hoveredNodeId ||
         (filterNodeId && connectedToFilter && connectedToFilter.has(d.id)) ||
@@ -863,7 +928,7 @@
         : op
       ctx.globalAlpha = labelAlpha
       ctx.fillStyle = d.type === 'constructor' ? '#ffffff' : DRAW_WHITE
-      ctx.font = d.type === 'constructor' ? "10px 'Space Mono', monospace" : "8px 'Space Mono', monospace"
+      ctx.font = d.type === 'constructor' ? `${10 * labelScale}px 'Space Mono', monospace` : "8px 'Space Mono', monospace"
       ctx.fillText(d.label ?? '', x, y + dy)
     }
     const topLabelStyle = topRiderId ? nodeStyles.find((s) => s.d.id === topRiderId) : null
@@ -874,15 +939,20 @@
 
     // Single chip per link when rider is hovered or selected: wins and championships for this Rider<->Constructor link only (not totals)
     // Draw after links/nodes/labels so it sits above everything else.
+    // Size: fixed screen size from zoom CHIP_ZOOM_ANCHOR (1.5) down to CHIP_ZOOM_SCALE_BELOW (0.6); below 0.6 the chicklet scales with zoom.
     const selectedIsRider = filterNodeId && nodes.some((n) => n.type === 'rider' && n.id === filterNodeId)
     const riderHighlightId = hoveredIsRider ? hoveredNodeId : selectedIsRider ? filterNodeId : null
     if (riderHighlightId) {
       const riderNode = nodes.find((n) => n.type === 'rider' && n.id === riderHighlightId)
       if (riderNode) {
-        const padding = 10
-        const chipH = 10
-        const gapFromNode = 16
-        ctx.font = "9px 'Space Mono', monospace"
+        const chipScale = k >= CHIP_ZOOM_SCALE_BELOW
+          ? CHIP_ZOOM_ANCHOR / k
+          : CHIP_ZOOM_ANCHOR / CHIP_ZOOM_SCALE_BELOW
+        const padding = 10 * chipScale
+        const chipH = 10 * chipScale + 2 /* 1px top + 1px bottom padding */
+        const gapFromNode = 16 * chipScale
+        const fontPx = 9 * chipScale
+        ctx.font = `${fontPx}px 'Space Mono', monospace`
         ctx.textAlign = 'center'
         ctx.textBaseline = 'middle'
         for (const { d } of visibleLinks) {
@@ -917,13 +987,13 @@
           const boxTop = cy - chipH / 2
           ctx.fillStyle = 'rgba(20,20,28,0.92)'
           ctx.strokeStyle = 'rgba(255,255,255,0.4)'
-          ctx.lineWidth = 1
+          ctx.lineWidth = 1 * chipScale
           ctx.save()
           ctx.translate(cx, cy)
           ctx.rotate(angle)
           ctx.translate(-cx, -cy)
           ctx.beginPath()
-          roundRect(ctx, boxLeft, boxTop, chipW, chipH, 4)
+          roundRect(ctx, boxLeft, boxTop, chipW, chipH, 4 * chipScale)
           ctx.fill()
           ctx.stroke()
           ctx.fillStyle = 'rgba(255,255,255,0.95)'
@@ -937,33 +1007,35 @@
       const d = nodes.find(n => n.type === 'constructor' && n.id === hoveredConstructor.id)
       if (d) {
         const r = Math.max(getNodeRadius(d), getRacesRadius(d))
-        const bx = d.x - r - 12
+        const btnScale = getConstructorButtonScale()
+        const gapFromNode = CONSTRUCTOR_BUTTON_GAP_FROM_NODE * btnScale
+        const bx = d.x - r - gapFromNode
         const by = d.y
-        const btnRadius = getRidersButtonRadius(r)
+        const btnRadius = getConstructorButtonRadius()
         const scale = 0.9
         const rDraw = btnRadius * scale
 
-        // Info-hexagon button (hexagon with slight rounding, 2px corner radius) at 90% size
+        // Info-hexagon button (hexagon with slight rounding) at 90% size; size/gap fixed on screen from zoom 1.8 to 0.6, then scales
         ctx.save()
         ctx.fillStyle = d.color || DRAW_PALETTE.pink
         ctx.strokeStyle = strokeColorFallback
-        ctx.lineWidth = 1.5
-        drawRoundedHexagon(ctx, bx, by, rDraw, 2)
+        ctx.lineWidth = 1.5 * btnScale
+        drawRoundedHexagon(ctx, bx, by, rDraw, 2 * btnScale)
         ctx.fill()
         ctx.stroke()
 
         // Inner icon: smaller hexagon outline + "i" letter
         const innerR = rDraw * 0.6
         ctx.strokeStyle = 'rgba(255,255,255,0.9)'
-        ctx.lineWidth = 1
+        ctx.lineWidth = 1 * btnScale
         drawHexagon(ctx, bx, by, innerR)
         ctx.stroke()
 
         ctx.fillStyle = '#ffffff'
-        ctx.font = "7px 'Space Mono', monospace"
+        ctx.font = `${7 * btnScale}px 'Space Mono', monospace`
         ctx.textAlign = 'center'
         ctx.textBaseline = 'middle'
-        ctx.fillText('i', bx, by + 0.5)
+        ctx.fillText('i', bx, by + 0.5 * btnScale)
         ctx.restore()
       }
     }
@@ -1005,14 +1077,31 @@
     return Math.max(6, nodeR * 0.4)
   }
 
+  /** Constructor info button: fixed screen size from CONSTRUCTOR_BUTTON_ZOOM_ANCHOR (1.8) down to CONSTRUCTOR_BUTTON_SCALE_BELOW (0.6); below that scales with zoom. Returns graph-space radius. */
+  function getConstructorButtonRadius() {
+    const k = zoomTransform.k
+    const baseGraphR = 11
+    const screenRAtAnchor = baseGraphR * CONSTRUCTOR_BUTTON_ZOOM_ANCHOR
+    if (k >= CONSTRUCTOR_BUTTON_SCALE_BELOW) return screenRAtAnchor / k
+    return screenRAtAnchor / CONSTRUCTOR_BUTTON_SCALE_BELOW
+  }
+
+  /** Scale factor for constructor button (gap, stroke, font): same zoom logic as getConstructorButtonRadius. */
+  function getConstructorButtonScale() {
+    const k = zoomTransform.k
+    if (k >= CONSTRUCTOR_BUTTON_SCALE_BELOW) return CONSTRUCTOR_BUTTON_ZOOM_ANCHOR / k
+    return CONSTRUCTOR_BUTTON_ZOOM_ANCHOR / CONSTRUCTOR_BUTTON_SCALE_BELOW
+  }
+
   function isOverRidersButton(graphX, graphY) {
     if (!hoveredConstructor || !simulation) return false
     const d = simulation.nodes().find(n => n.type === 'constructor' && n.id === hoveredConstructor.id)
     if (!d) return false
     const r = Math.max(getNodeRadius(d), getRacesRadius(d))
-    const bx = d.x - r - 12
+    const gapFromNode = CONSTRUCTOR_BUTTON_GAP_FROM_NODE * getConstructorButtonScale()
+    const bx = d.x - r - gapFromNode
     const by = d.y
-    const btnRadius = getRidersButtonRadius(r)
+    const btnRadius = getConstructorButtonRadius()
     return Math.hypot(graphX - bx, graphY - by) <= btnRadius
   }
 
@@ -1050,7 +1139,7 @@
           const html =
             `<div class="tt-name">${node.label}</div>` +
             champChip +
-            `<div class="tt-section">` +
+            `<div class="tt-section tt-section-totals">` +
               `<div class="tt-section-title">Totals</div>` +
               `<div class="tt-kv">` +
                 `<div class="tt-k">Championships</div><div class="tt-v">${champs}</div>` +
@@ -1093,33 +1182,56 @@
               : `<div class="tt-row ${rowClass(cid)}"><span>${fmtManu(cid)}</span><span class="tt-v">${n}</span></div>`
           ).join('')
 
-          const constructorTitleWithIds = Object.entries(node.constructorTitleWith || {})
-            .filter(([, v]) => v === true)
-            .map(([cid]) => cid)
           const rodeForChampionConstructorIds = Object.entries(node.rodeForChampionConstructorByConstructor || {})
             .filter(([, v]) => v === true)
             .map(([cid]) => cid)
 
-          const titleWithRows = limitRows(constructorTitleWithIds.map((cid) => [cid, 1]), 7).map(([cid, n]) =>
-            cid === '__more__'
-              ? `<div class="tt-row"><span class="tt-k">+${n} more</span><span class="tt-v"></span></div>`
-              : `<div class="tt-row ${rowClass(cid)}"><span>${fmtManu(cid)}</span><span class="tt-v"></span></div>`
-          ).join('')
           const rodeChampRows = limitRows(rodeForChampionConstructorIds.map((cid) => [cid, 1]), 7).map(([cid, n]) =>
             cid === '__more__'
               ? `<div class="tt-row"><span class="tt-k">+${n} more</span><span class="tt-v"></span></div>`
               : `<div class="tt-row ${rowClass(cid)}"><span>${fmtManu(cid)}</span><span class="tt-v"></span></div>`
           ).join('')
 
+          const maxSegments = 8
+          const buildStackedBar = (entries, totalVal) => {
+            if (!totalVal || !entries.length) return `<div class="tt-stacked-bar tt-stacked-bar-empty"></div>`
+            const shown = entries.length <= maxSegments ? entries : [...entries.slice(0, maxSegments - 1), ['__other__', entries.slice(maxSegments - 1).reduce((s, [, v]) => s + v, 0)]]
+            let remainder = 100
+            const segments = shown.map(([cid, v], i) => {
+              const isLast = i === shown.length - 1
+              const pct = isLast ? remainder : (totalVal > 0 ? Math.round((v / totalVal) * 1000) / 10 : 0)
+              if (!isLast) remainder -= pct
+              const color = cid === '__other__' ? 'rgba(255,255,255,0.2)' : conColor(cid)
+              const title = cid === '__other__' ? `Other: ${v}` : `${conName(cid)}: ${v}`
+              return `<span class="tt-stacked-segment" style="width:${pct}%;background:${color}" title="${title.replace(/"/g, '&quot;')}"></span>`
+            }).join('')
+            return `<div class="tt-stacked-bar">${segments}</div>`
+          }
+
+          const champBar = buildStackedBar(titlesEntries, champs)
+          const winsBar = buildStackedBar(winsEntries, wins)
+          const racesBar = buildStackedBar(racesEntries, total)
+
           let html =
+            `<div class="tt-rider-section">` +
             `<div class="tt-name">${node.label}</div>` +
             champChip +
-            `<div class="tt-section">` +
+            `</div>` +
+            `<div class="tt-section tt-section-totals">` +
               `<div class="tt-section-title">Totals</div>` +
-              `<div class="tt-kv">` +
-                `<div class="tt-k">Championships</div><div class="tt-v">${champs}</div>` +
-                `<div class="tt-k">Wins</div><div class="tt-v">${wins}</div>` +
-                `<div class="tt-k">Races</div><div class="tt-v">${total}</div>` +
+              `<div class="tt-totals-rows">` +
+                `<div class="tt-total-row">` +
+                  `<div class="tt-total-kv"><span class="tt-k">Championships</span><span class="tt-v">${champs}</span></div>` +
+                  champBar +
+                `</div>` +
+                `<div class="tt-total-row">` +
+                  `<div class="tt-total-kv"><span class="tt-k">Wins</span><span class="tt-v">${wins}</span></div>` +
+                  winsBar +
+                `</div>` +
+                `<div class="tt-total-row">` +
+                  `<div class="tt-total-kv"><span class="tt-k">Races</span><span class="tt-v">${total}</span></div>` +
+                  racesBar +
+                `</div>` +
               `</div>` +
             `</div>`
 
@@ -1131,9 +1243,6 @@
           }
           if (titlesEntries.length) {
             html += `<div class="tt-section"><div class="tt-section-title">Titles by constructor</div><div class="tt-list">${titlesRows}</div></div>`
-          }
-          if (constructorTitleWithIds.length) {
-            html += `<div class="tt-section"><div class="tt-section-title">Constructor titles while riding</div><div class="tt-list">${titleWithRows}</div></div>`
           }
           if (rodeForChampionConstructorIds.length) {
             html += `<div class="tt-section"><div class="tt-section-title">Rode for champion constructor</div><div class="tt-list">${rodeChampRows}</div></div>`
@@ -1147,12 +1256,27 @@
         let anchorX = event.clientX
         let anchorY = event.clientY
         let avoidSegments = null
+        let avoidRects = null
         if (rect && node.x != null && node.y != null && canvasEl?.width && canvasEl?.height) {
           const [cx, cy] = zoomTransform.apply([node.x, node.y])
           const sx = rect.width / canvasEl.width
           const sy = rect.height / canvasEl.height
           anchorX = rect.left + cx * sx
           anchorY = rect.top + cy * sy
+
+          // Node bounding rect (in client px) so the tooltip never overlays the node
+          const nodeR = node.type === 'constructor'
+            ? Math.max(getNodeRadius(node), getRacesRadius(node))
+            : getNodeRadius(node)
+          const halfW = nodeR * zoomTransform.k * sx
+          const halfH = nodeR * zoomTransform.k * sy
+          const pad = 6
+          avoidRects = [{
+            left: anchorX - halfW - pad,
+            top: anchorY - halfH - pad,
+            right: anchorX + halfW + pad,
+            bottom: anchorY + halfH + pad,
+          }]
 
           // Connection segments (in client px) to help the tooltip avoid covering lines.
           // Limit count to keep it cheap on big constructors.
@@ -1180,9 +1304,10 @@
             // For constructor tooltip, add sidepanel button hexagon so tooltip never overlaps it
             if (node.type === 'constructor') {
               const r = Math.max(getNodeRadius(node), getRacesRadius(node))
-              const bx = node.x - r - 12
+              const gapFromNode = CONSTRUCTOR_BUTTON_GAP_FROM_NODE * getConstructorButtonScale()
+              const bx = node.x - r - gapFromNode
               const by = node.y
-              const btnRadius = getRidersButtonRadius(r)
+              const btnRadius = getConstructorButtonRadius()
               const verts = []
               for (let i = 0; i <= 6; i++) {
                 const a = -Math.PI / 2 + (i * Math.PI / 3)
@@ -1207,6 +1332,7 @@
           anchorY,
           bounds: rect ? { left: rect.left, top: rect.top, right: rect.right, bottom: rect.bottom } : null,
           avoidSegments,
+          avoidRects,
         })
         scheduleDraw()
       }
@@ -1321,6 +1447,30 @@
       simulation.nodes().forEach(n => { n.fx = null; n.fy = null })
       simulation.alpha(0.3).restart()
     }
+    scheduleDraw()
+  }
+
+  const ZOOM_MIN = 0.2
+  const ZOOM_MAX = 4
+  const ZOOM_STEP = 0.2
+
+  function zoomIn() {
+    if (!canvasEl || !zoomBehavior) return
+    const newK = Math.min(ZOOM_MAX, zoomTransform.k + ZOOM_STEP)
+    zoomScaleDisplay = newK
+    const [cx, cy] = zoomTransform.invert([W / 2, H / 2])
+    const newT = d3.zoomIdentity.translate(W / 2 - cx * newK, H / 2 - cy * newK).scale(newK)
+    d3.select(canvasEl).transition().duration(200).call(zoomBehavior.transform, newT)
+    scheduleDraw()
+  }
+
+  function zoomOut() {
+    if (!canvasEl || !zoomBehavior) return
+    const newK = Math.max(ZOOM_MIN, zoomTransform.k - ZOOM_STEP)
+    zoomScaleDisplay = newK
+    const [cx, cy] = zoomTransform.invert([W / 2, H / 2])
+    const newT = d3.zoomIdentity.translate(W / 2 - cx * newK, H / 2 - cy * newK).scale(newK)
+    d3.select(canvasEl).transition().duration(200).call(zoomBehavior.transform, newT)
     scheduleDraw()
   }
 
@@ -1465,7 +1615,7 @@
     }))
     const riderNodes = riders.map(r => ({ ...r, type: 'rider' }))
     const allNodes = [...constructorNodes, ...riderNodes]
-    const edgeData = links.map(l => ({ source: l.source, target: l.target, lineStyle: l.lineStyle }))
+    const edgeData = links.map(l => ({ source: l.source, target: l.target, lineStyle: l.lineStyle, teamType: l.teamType }))
 
     zoomBehavior = d3.zoom().scaleExtent([0.2, 4])
       .filter((event) => {
@@ -1480,6 +1630,7 @@
       })
       .on('zoom', (e) => {
         zoomTransform = e.transform
+        zoomScaleDisplay = e.transform.k
         scheduleDraw()
       })
     d3.select(canvasEl).call(zoomBehavior)
@@ -1490,6 +1641,7 @@
       .scale(initialScale)
     d3.select(canvasEl).call(zoomBehavior.transform, initialTransform)
     zoomTransform = initialTransform
+    zoomScaleDisplay = initialScale
 
     simulation = d3.forceSimulation(allNodes)
       .velocityDecay(0.62)
@@ -1791,18 +1943,31 @@
         onclick={() => manufacturerDropdownOpen = !manufacturerDropdownOpen}
         aria-expanded={manufacturerDropdownOpen}
         aria-haspopup="listbox"
-        aria-label="Filter by manufacturer">
+        aria-label="Filter by constructor">
         {#if selectedManufacturerIds.length === 0}
-          Manufacturers
+          Constructors
         {:else if selectedManufacturerIds.length === 1}
           {constructors.find(c => c.id === selectedManufacturerIds[0])?.name ?? '1 selected'}
         {:else}
-          {selectedManufacturerIds.length} manufacturers
+          {selectedManufacturerIds.length} constructors
         {/if}
         <svg class="net-manufacturer-dropdown-chevron" xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
       </button>
       {#if manufacturerDropdownOpen}
         <div class="net-manufacturer-dropdown-panel" role="listbox">
+          <div class="net-constructor-dropdown-search-wrap">
+            <input
+              type="search"
+              class="net-constructor-dropdown-search-input"
+              placeholder="Search constructors…"
+              aria-label="Search constructors"
+              bind:value={constructorDropdownSearch}
+              onkeydown={(e) => e.stopPropagation()}
+              onclick={(e) => e.stopPropagation()} />
+            {#if constructorDropdownSearch}
+              <button type="button" class="net-constructor-dropdown-search-clear" onclick={() => constructorDropdownSearch = ''} aria-label="Clear search">×</button>
+            {/if}
+          </div>
           <div class="net-manufacturer-dropdown-actions">
             {#if selectedManufacturerIds.length > 0}
               <button type="button" class="net-manufacturer-clear" onclick={clearManufacturerSelection}>
@@ -1813,7 +1978,7 @@
             {/if}
           </div>
           <div class="net-manufacturer-dropdown-list">
-            {#each constructors as c (c.id)}
+            {#each constructorsFilteredBySearch as c (c.id)}
               <label class="net-panel-option net-manufacturer-option">
                 <input
                   type="checkbox"
@@ -1822,6 +1987,8 @@
                 />
                 <span>{c.name}</span>
               </label>
+            {:else}
+              <span class="net-manufacturer-dropdown-empty">No constructors match</span>
             {/each}
           </div>
         </div>
@@ -1858,6 +2025,30 @@
     </button>
   </div>
 
+  <div class="net-chart-bottom-right">
+    <span class="net-zoom-readout" aria-hidden="true">{zoomScaleDisplay.toFixed(2)}</span>
+    <button
+      type="button"
+      class="net-btn"
+      onclick={zoomOut}
+      title="Zoom out"
+      aria-label="Zoom out"
+      disabled={zoomScaleDisplay <= ZOOM_MIN}
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/></svg>
+    </button>
+    <button
+      type="button"
+      class="net-btn"
+      onclick={zoomIn}
+      title="Zoom in"
+      aria-label="Zoom in"
+      disabled={zoomScaleDisplay >= ZOOM_MAX}
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+    </button>
+  </div>
+
   {#if legendModalOpen}
     <div
       class="net-legend-backdrop"
@@ -1885,13 +2076,22 @@
         </header>
         <div class="net-legend-modal-body">
           <section class="net-legend-section">
-            <h3 class="net-legend-section-title">Edge styles — champion riders only</h3>
+            <h3 class="net-legend-section-title">Edge styles</h3>
             <div class="net-legend-row">
               <svg class="net-legend-preview net-legend-line" width="48" height="12" viewBox="0 0 48 12" fill="none">
                 <line x1="2" y1="6" x2="46" y2="6" stroke="rgba(255,255,255,0.55)" stroke-width="1" stroke-dasharray="4 4"/>
               </svg>
               <div class="net-legend-text">
                 <span class="net-legend-label">Dotted line</span>
+                <span class="net-legend-desc">Never won a race with this constructor</span>
+              </div>
+            </div>
+            <div class="net-legend-row">
+              <svg class="net-legend-preview net-legend-line" width="48" height="12" viewBox="0 0 48 12" fill="none">
+                <line x1="2" y1="6" x2="46" y2="6" stroke="rgba(255,255,255,0.55)" stroke-width="1"/>
+              </svg>
+              <div class="net-legend-text">
+                <span class="net-legend-label">Solid line</span>
                 <span class="net-legend-desc">Won races + constructor won championship in at least one shared season</span>
               </div>
             </div>
@@ -1906,11 +2106,41 @@
             </div>
             <div class="net-legend-row">
               <svg class="net-legend-preview net-legend-line" width="48" height="12" viewBox="0 0 48 12" fill="none">
+                <line x1="2" y1="6" x2="46" y2="6" stroke="rgba(255,255,255,0.55)" stroke-width="1" stroke-dasharray="4 4"/>
+              </svg>
+              <div class="net-legend-text">
+                <span class="net-legend-label">Dotted line</span>
+                <span class="net-legend-desc">Podiums but no wins with this constructor (when data available)</span>
+              </div>
+            </div>
+          </section>
+          <section class="net-legend-section">
+            <h3 class="net-legend-section-title">Team type (opacity)</h3>
+            <div class="net-legend-row">
+              <svg class="net-legend-preview net-legend-line" width="48" height="12" viewBox="0 0 48 12" fill="none">
                 <line x1="2" y1="6" x2="46" y2="6" stroke="rgba(255,255,255,0.55)" stroke-width="1"/>
               </svg>
               <div class="net-legend-text">
-                <span class="net-legend-label">Solid line</span>
-                <span class="net-legend-desc">Rode for constructor, won no races</span>
+                <span class="net-legend-label">Full opacity</span>
+                <span class="net-legend-desc">Rode for constructor as factory team only</span>
+              </div>
+            </div>
+            <div class="net-legend-row">
+              <svg class="net-legend-preview net-legend-line" width="48" height="12" viewBox="0 0 48 12" fill="none">
+                <line x1="2" y1="6" x2="46" y2="6" stroke="rgba(255,255,255,0.44)" stroke-width="1"/>
+              </svg>
+              <div class="net-legend-text">
+                <span class="net-legend-label">Medium opacity</span>
+                <span class="net-legend-desc">Rode for constructor as both factory and privateer</span>
+              </div>
+            </div>
+            <div class="net-legend-row">
+              <svg class="net-legend-preview net-legend-line" width="48" height="12" viewBox="0 0 48 12" fill="none">
+                <line x1="2" y1="6" x2="46" y2="6" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+              </svg>
+              <div class="net-legend-text">
+                <span class="net-legend-label">Dimmed</span>
+                <span class="net-legend-desc">Rode for constructor as privateer only</span>
               </div>
             </div>
           </section>
@@ -2320,6 +2550,57 @@
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
     z-index: 20;
   }
+  .net-constructor-dropdown-search-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.35rem 0.5rem;
+    border-bottom: 1px solid var(--border2);
+    background: var(--panel2);
+  }
+  .net-constructor-dropdown-search-input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.3rem 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text);
+    background: var(--panel);
+    border: 1px solid var(--border2);
+    border-radius: 4px;
+    outline: none;
+  }
+  .net-constructor-dropdown-search-input::placeholder {
+    color: var(--muted2);
+  }
+  .net-constructor-dropdown-search-input::-webkit-search-cancel-button,
+  .net-constructor-dropdown-search-input::-webkit-search-decoration {
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  .net-constructor-dropdown-search-input[type="search"] {
+    appearance: none;
+  }
+  .net-constructor-dropdown-search-clear {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.4rem;
+    height: 1.4rem;
+    padding: 0;
+    font-size: 1.1rem;
+    line-height: 1;
+    color: var(--muted2);
+    background: none;
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+  }
+  .net-constructor-dropdown-search-clear:hover {
+    color: var(--text);
+    background: var(--border2);
+  }
   .net-manufacturer-dropdown-actions {
     padding: 0.35rem 0.5rem;
     border-bottom: 1px solid var(--border2);
@@ -2339,6 +2620,11 @@
   .net-manufacturer-dropdown-list::-webkit-scrollbar-thumb {
     background: var(--border2);
     border-radius: 3px;
+  }
+  .net-manufacturer-dropdown-empty {
+    font-size: 0.75rem;
+    color: var(--muted2);
+    padding: 0.5rem 0;
   }
 
   .net-wins-slider-row {
@@ -2515,6 +2801,25 @@
     display: flex;
     align-items: flex-end;
     gap: 0.5rem;
+  }
+
+  .net-chart-bottom-right {
+    position: absolute;
+    bottom: 1rem;
+    right: 1rem;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .net-zoom-readout {
+    font-family: var(--font-mono), monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    color: var(--muted2);
+    opacity: 0.5;
+    margin-right: 8px;
   }
 
   .net-legend-btn {
@@ -2751,10 +3056,14 @@
     transition: all 0.2s;
     text-transform: uppercase;
   }
-  .net-btn:hover {
+  .net-btn:hover:not(:disabled) {
     color: var(--cyan);
     border-color: var(--cyan);
     box-shadow: 0 0 10px rgba(255,255,255,0.2);
+  }
+  .net-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
   }
 
 </style>

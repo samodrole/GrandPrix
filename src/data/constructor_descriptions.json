@@ -144,7 +144,20 @@
       "nationality": "Italian",
       "active_gp": "1982–1991",
       "story": "Cagiva entered 500cc Grand Prix racing in 1980, the first year of their motorcycle manufacturing existence, taking over the former Aermacchi Harley-Davidson factory in Varese. Their dogged pursuit of the 500cc championship over fourteen seasons — without ever winning the title — became one of racing's most admired stories of determination. Despite working with top riders including Randy Mamola, Ron Haslam, Eddie Lawson, and John Kocinski, Cagiva always seemed to just miss a championship. Their three GP victories came from Eddie Lawson at Budapest in 1992 and John Kocinski at two further events — three wins in fourteen seasons, but the passion that drove the effort was entirely genuine.",
-      "key_riders": [],
+      "key_riders": [
+        {
+          "name": "John Kocinski",
+          "wins": 2,
+          "seasons": 2,
+          "championships": 0
+        },
+        {
+          "name": "Eddie Lawson",
+          "wins": 1,
+          "seasons": 2,
+          "championships": 0
+        }
+      ],
       "titles": 0
     },
     "Clua": {
@@ -192,7 +205,110 @@
       "nationality": "Italian",
       "active_gp": "1950s–1960s (early era); MotoGP from 2003",
       "story": "Ducati, founded in Bologna in 1926, began producing motorcycles after World War II and quickly established a reputation for engineering innovation, particularly with their desmodromic valve system. In the 500cc Grand Prix era, Ducati appeared primarily through privateers in the early years, their single-cylinder machines being competitive in smaller classes. Ducati did not achieve major 500cc success in the classic era, but their return to Grand Prix racing in MotoGP — winning their first title with Casey Stoner in 2007 — made them one of the sport's legendary marques.",
-      "key_riders": [],
+      "key_riders": [
+        {
+          "name": "Francesco Bagnaia",
+          "wins": 27,
+          "seasons": 7,
+          "championships": 2
+        },
+        {
+          "name": "Casey Stoner",
+          "wins": 21,
+          "seasons": 4,
+          "championships": 1
+        },
+        {
+          "name": "Jorge Martin",
+          "wins": 18,
+          "seasons": 4,
+          "championships": 1
+        },
+        {
+          "name": "Marc Marquez",
+          "wins": 13,
+          "seasons": 2,
+          "championships": 1
+        },
+        {
+          "name": "Andrea Dovizioso",
+          "wins": 12,
+          "seasons": 8,
+          "championships": 0
+        },
+        {
+          "name": "Loris Capirossi",
+          "wins": 8,
+          "seasons": 6,
+          "championships": 0
+        },
+        {
+          "name": "Enea Bastianini",
+          "wins": 7,
+          "seasons": 4,
+          "championships": 0
+        },
+        {
+          "name": "Jack Miller",
+          "wins": 5,
+          "seasons": 5,
+          "championships": 0
+        },
+        {
+          "name": "Jorge Lorenzo",
+          "wins": 3,
+          "seasons": 2,
+          "championships": 0
+        },
+        {
+          "name": "Marco Bezzecchi",
+          "wins": 3,
+          "seasons": 3,
+          "championships": 0
+        },
+        {
+          "name": "Alex Marquez",
+          "wins": 3,
+          "seasons": 3,
+          "championships": 0
+        },
+        {
+          "name": "Troy Bayliss",
+          "wins": 1,
+          "seasons": 3,
+          "championships": 0
+        },
+        {
+          "name": "Andrea Iannone",
+          "wins": 1,
+          "seasons": 5,
+          "championships": 0
+        },
+        {
+          "name": "Danilo Petrucci",
+          "wins": 1,
+          "seasons": 7,
+          "championships": 0
+        },
+        {
+          "name": "Johann Zarco",
+          "wins": 1,
+          "seasons": 4,
+          "championships": 0
+        },
+        {
+          "name": "Fabio Di Giannantonio",
+          "wins": 1,
+          "seasons": 4,
+          "championships": 0
+        },
+        {
+          "name": "Fermin Aldeguer",
+          "wins": 1,
+          "seasons": 1,
+          "championships": 0
+        }
+      ],
       "titles": 0
     },
     "Dunstall Norton": {
@@ -375,6 +491,30 @@
       "story": "Honda's 500cc Grand Prix campaign began in earnest in 1966 when the RC181 four-cylinder gave Mike Hailwood his most dramatic challenge to Giacomo Agostini and MV Agusta — Hailwood won the first race at Hockenheim, the first ever 500cc GP win for a Japanese manufacturer. The 1966 and 1967 seasons saw intense Honda vs MV battles, with Agostini ultimately prevailing both years. When the FIM restricted cylinders and gears in 1967, Honda withdrew in protest along with Suzuki and Yamaha. Honda returned to 500cc racing in 1979 with the technically ambitious NR500, a four-stroke with oval pistons intended to compete against two-strokes — the project failed to win races. In 1982 Honda pragmatically introduced the NS500, a compact V-triple two-stroke that Freddie Spencer rode to the 1983 championship. The later NSR500 V4 became the definitive 500cc machine: Spencer won again in 1985, Wayne Gardner in 1987, Eddie Lawson in 1989, and Mick Doohan dominated with five consecutive championships from 1994–98. Valentino Rossi claimed Honda's final 500cc title in 2001.",
       "key_riders": [
         {
+          "name": "Marc Marquez",
+          "wins": 63,
+          "seasons": 11,
+          "championships": 6
+        },
+        {
+          "name": "Mick Doohan",
+          "wins": 54,
+          "seasons": 11,
+          "championships": 5
+        },
+        {
+          "name": "Valentino Rossi",
+          "wins": 33,
+          "seasons": 4,
+          "championships": 3
+        },
+        {
+          "name": "Dani Pedrosa",
+          "wins": 30,
+          "seasons": 13,
+          "championships": 0
+        },
+        {
           "name": "Freddie Spencer",
           "wins": 20,
           "seasons": 7,
@@ -382,8 +522,20 @@
         },
         {
           "name": "Wayne Gardner",
-          "wins": 18,
-          "seasons": 9,
+          "wins": 19,
+          "seasons": 10,
+          "championships": 1
+        },
+        {
+          "name": "Alex Criville",
+          "wins": 14,
+          "seasons": 10,
+          "championships": 1
+        },
+        {
+          "name": "Casey Stoner",
+          "wins": 13,
+          "seasons": 3,
           "championships": 1
         },
         {
@@ -393,9 +545,21 @@
           "championships": 0
         },
         {
-          "name": "Mick Doohan",
-          "wins": 4,
-          "seasons": 3,
+          "name": "Alex Barros",
+          "wins": 6,
+          "seasons": 10,
+          "championships": 0
+        },
+        {
+          "name": "Sete Gibernau",
+          "wins": 6,
+          "seasons": 6,
+          "championships": 0
+        },
+        {
+          "name": "Marco Melandri",
+          "wins": 5,
+          "seasons": 4,
           "championships": 0
         },
         {
@@ -411,9 +575,51 @@
           "championships": 1
         },
         {
+          "name": "Max Biaggi",
+          "wins": 4,
+          "seasons": 4,
+          "championships": 0
+        },
+        {
+          "name": "Nicky Hayden",
+          "wins": 4,
+          "seasons": 9,
+          "championships": 1
+        },
+        {
           "name": "Jim Redman",
           "wins": 2,
           "seasons": 1,
+          "championships": 0
+        },
+        {
+          "name": "Carlos Checa",
+          "wins": 2,
+          "seasons": 5,
+          "championships": 0
+        },
+        {
+          "name": "Luca Cadalora",
+          "wins": 2,
+          "seasons": 1,
+          "championships": 0
+        },
+        {
+          "name": "Tadayuki Okada",
+          "wins": 2,
+          "seasons": 6,
+          "championships": 0
+        },
+        {
+          "name": "Makoto Tamada",
+          "wins": 2,
+          "seasons": 4,
+          "championships": 0
+        },
+        {
+          "name": "Cal Crutchlow",
+          "wins": 2,
+          "seasons": 6,
           "championships": 0
         },
         {
@@ -426,6 +632,36 @@
           "name": "Pierfrancesco Chili",
           "wins": 1,
           "seasons": 4,
+          "championships": 0
+        },
+        {
+          "name": "Daryl Beattie",
+          "wins": 1,
+          "seasons": 2,
+          "championships": 0
+        },
+        {
+          "name": "Alberto Puig",
+          "wins": 1,
+          "seasons": 4,
+          "championships": 0
+        },
+        {
+          "name": "Loris Capirossi",
+          "wins": 1,
+          "seasons": 4,
+          "championships": 0
+        },
+        {
+          "name": "Tohru Ukawa",
+          "wins": 1,
+          "seasons": 5,
+          "championships": 0
+        },
+        {
+          "name": "Toni Elias",
+          "wins": 1,
+          "seasons": 5,
           "championships": 0
         }
       ],
@@ -606,13 +842,13 @@
           "championships": 0
         },
         {
-          "name": "Umberto Masetti",
+          "name": "Dickie Dale",
           "wins": 1,
-          "seasons": 4,
+          "seasons": 1,
           "championships": 0
         },
         {
-          "name": "Remo Venturi",
+          "name": "Umberto Masetti",
           "wins": 1,
           "seasons": 4,
           "championships": 0
@@ -624,9 +860,9 @@
           "championships": 0
         },
         {
-          "name": "Dickie Dale",
+          "name": "Remo Venturi",
           "wins": 1,
-          "seasons": 1,
+          "seasons": 4,
           "championships": 0
         },
         {
@@ -775,39 +1011,21 @@
           "championships": 0
         },
         {
-          "name": "Mike Hailwood",
-          "wins": 2,
-          "seasons": 3,
-          "championships": 0
-        },
-        {
           "name": "Reg Armstrong",
           "wins": 2,
           "seasons": 1,
           "championships": 0
         },
         {
-          "name": "Jack Ahearn",
-          "wins": 1,
-          "seasons": 7,
+          "name": "Mike Hailwood",
+          "wins": 2,
+          "seasons": 3,
           "championships": 0
         },
         {
-          "name": "Godfrey Nash",
+          "name": "Harold Daniell",
           "wins": 1,
-          "seasons": 6,
-          "championships": 0
-        },
-        {
-          "name": "John Hartle",
-          "wins": 1,
-          "seasons": 5,
-          "championships": 0
-        },
-        {
-          "name": "Dick Creith",
-          "wins": 1,
-          "seasons": 5,
+          "seasons": 2,
           "championships": 0
         },
         {
@@ -823,9 +1041,27 @@
           "championships": 0
         },
         {
-          "name": "Harold Daniell",
+          "name": "Jack Ahearn",
           "wins": 1,
-          "seasons": 2,
+          "seasons": 7,
+          "championships": 0
+        },
+        {
+          "name": "John Hartle",
+          "wins": 1,
+          "seasons": 5,
+          "championships": 0
+        },
+        {
+          "name": "Dick Creith",
+          "wins": 1,
+          "seasons": 5,
+          "championships": 0
+        },
+        {
+          "name": "Godfrey Nash",
+          "wins": 1,
+          "seasons": 6,
           "championships": 0
         }
       ],
@@ -1005,16 +1241,22 @@
       "story": "Suzuki's 500cc story began modestly with the TR500 production racer in the early 1970s — a converted road engine that Jack Findlay rode to the first ever 500cc GP win for a two-stroke in 1971. The TR500 was also the basis for Barry Sheene's early British career. The game-changer was the RG500, a purpose-built square-four two-stroke designed by Makoto Hase, introduced in 1974. Sheene won back-to-back World Championships in 1976–77, becoming one of the sport's greatest personalities. The RG500 won seven consecutive Manufacturers' Championships. Marco Lucchinelli (1981) and Franco Uncini (1982) continued Suzuki's 500cc dominance. A new generation V-configuration RGV500 arrived in 1987, but struggled initially. Kevin Schwantz's wild riding style eventually brought Suzuki their final 500cc title in 1993.",
       "key_riders": [
         {
+          "name": "Kevin Schwantz",
+          "wins": 25,
+          "seasons": 10,
+          "championships": 1
+        },
+        {
           "name": "Barry Sheene",
           "wins": 18,
           "seasons": 8,
           "championships": 2
         },
         {
-          "name": "Kevin Schwantz",
-          "wins": 18,
-          "seasons": 6,
-          "championships": 0
+          "name": "Kenny Roberts Jr.",
+          "wins": 9,
+          "seasons": 7,
+          "championships": 1
         },
         {
           "name": "Marco Lucchinelli",
@@ -1023,16 +1265,16 @@
           "championships": 1
         },
         {
-          "name": "Franco Uncini",
-          "wins": 5,
-          "seasons": 7,
-          "championships": 1
-        },
-        {
           "name": "Wil Hartog",
           "wins": 5,
           "seasons": 5,
           "championships": 0
+        },
+        {
+          "name": "Franco Uncini",
+          "wins": 5,
+          "seasons": 7,
+          "championships": 1
         },
         {
           "name": "Randy Mamola",
@@ -1059,15 +1301,33 @@
           "championships": 0
         },
         {
+          "name": "John Williams",
+          "wins": 2,
+          "seasons": 1,
+          "championships": 0
+        },
+        {
           "name": "Virginio Ferrari",
           "wins": 2,
           "seasons": 4,
           "championships": 0
         },
         {
-          "name": "John Williams",
+          "name": "Daryl Beattie",
           "wins": 2,
-          "seasons": 1,
+          "seasons": 3,
+          "championships": 0
+        },
+        {
+          "name": "Alex Rins",
+          "wins": 2,
+          "seasons": 6,
+          "championships": 0
+        },
+        {
+          "name": "Dennis Ireland",
+          "wins": 1,
+          "seasons": 2,
           "championships": 0
         },
         {
@@ -1077,10 +1337,28 @@
           "championships": 0
         },
         {
-          "name": "Dennis Ireland",
+          "name": "Alex Barros",
           "wins": 1,
           "seasons": 2,
           "championships": 0
+        },
+        {
+          "name": "Sete Gibernau",
+          "wins": 1,
+          "seasons": 2,
+          "championships": 0
+        },
+        {
+          "name": "Chris Vermeulen",
+          "wins": 1,
+          "seasons": 4,
+          "championships": 0
+        },
+        {
+          "name": "Joan Mir",
+          "wins": 1,
+          "seasons": 4,
+          "championships": 1
         }
       ],
       "titles": 4
@@ -1156,9 +1434,27 @@
       "story": "Yamaha first appeared in 500cc competition in the mid-1960s with four-cylinder machines, briefly challenging in the class before withdrawing with the other Japanese manufacturers in 1967. Their return in 1973 with the OW20 inline-four two-stroke changed the sport: Giacomo Agostini — poached from MV Agusta — gave Yamaha the 1975 500cc World Championship, the first title for a Japanese manufacturer and the first for a two-stroke engine in the premier class. Kenny Roberts then brought three consecutive titles from 1978–80, introducing an aggressive, sliding riding style copied by every subsequent generation. Eddie Lawson won three of his four championships on Yamahas (1984, 1986, 1988). Wayne Rainey dominated from 1990–92 before a racing accident at Misano in 1993 left him paralysed. The YZR500 — in its various OW-series evolutions — was arguably the most successful 500cc machine ever built.",
       "key_riders": [
         {
+          "name": "Valentino Rossi",
+          "wins": 60,
+          "seasons": 16,
+          "championships": 4
+        },
+        {
+          "name": "Jorge Lorenzo",
+          "wins": 44,
+          "seasons": 9,
+          "championships": 3
+        },
+        {
           "name": "Eddie Lawson",
           "wins": 27,
           "seasons": 7,
+          "championships": 3
+        },
+        {
+          "name": "Wayne Rainey",
+          "wins": 25,
+          "seasons": 6,
           "championships": 3
         },
         {
@@ -1168,10 +1464,16 @@
           "championships": 3
         },
         {
-          "name": "Wayne Rainey",
-          "wins": 18,
-          "seasons": 4,
-          "championships": 2
+          "name": "Maverick Vinales",
+          "wins": 9,
+          "seasons": 5,
+          "championships": 0
+        },
+        {
+          "name": "Fabio Quartararo",
+          "wins": 9,
+          "seasons": 7,
+          "championships": 1
         },
         {
           "name": "Giacomo Agostini",
@@ -1180,13 +1482,37 @@
           "championships": 1
         },
         {
+          "name": "Luca Cadalora",
+          "wins": 6,
+          "seasons": 7,
+          "championships": 0
+        },
+        {
+          "name": "Max Biaggi",
+          "wins": 6,
+          "seasons": 4,
+          "championships": 0
+        },
+        {
           "name": "Randy Mamola",
           "wins": 4,
-          "seasons": 2,
+          "seasons": 3,
+          "championships": 0
+        },
+        {
+          "name": "Garry McCoy",
+          "wins": 4,
+          "seasons": 5,
           "championships": 0
         },
         {
           "name": "Johnny Cecotto",
+          "wins": 3,
+          "seasons": 5,
+          "championships": 0
+        },
+        {
+          "name": "Franco Morbidelli",
           "wins": 3,
           "seasons": 5,
           "championships": 0
@@ -1198,33 +1524,15 @@
           "championships": 0
         },
         {
-          "name": "Christian Sarron",
-          "wins": 1,
-          "seasons": 8,
+          "name": "John Kocinski",
+          "wins": 2,
+          "seasons": 2,
           "championships": 0
         },
         {
-          "name": "Tom Herron",
-          "wins": 1,
-          "seasons": 3,
-          "championships": 0
-        },
-        {
-          "name": "Boet van Dulmen",
-          "wins": 1,
-          "seasons": 3,
-          "championships": 0
-        },
-        {
-          "name": "Barry Sheene",
-          "wins": 1,
-          "seasons": 3,
-          "championships": 0
-        },
-        {
-          "name": "Kevin Magee",
-          "wins": 1,
-          "seasons": 3,
+          "name": "Norifumi Abe",
+          "wins": 2,
+          "seasons": 10,
           "championships": 0
         },
         {
@@ -1252,15 +1560,57 @@
           "championships": 0
         },
         {
+          "name": "Tom Herron",
+          "wins": 1,
+          "seasons": 3,
+          "championships": 0
+        },
+        {
+          "name": "Boet van Dulmen",
+          "wins": 1,
+          "seasons": 3,
+          "championships": 0
+        },
+        {
+          "name": "Christian Sarron",
+          "wins": 1,
+          "seasons": 8,
+          "championships": 0
+        },
+        {
           "name": "Jack Middelburg",
           "wins": 1,
           "seasons": 1,
           "championships": 0
         },
         {
-          "name": "John Kocinski",
+          "name": "Barry Sheene",
+          "wins": 1,
+          "seasons": 3,
+          "championships": 0
+        },
+        {
+          "name": "Kevin Magee",
+          "wins": 1,
+          "seasons": 4,
+          "championships": 0
+        },
+        {
+          "name": "Simon Crafar",
+          "wins": 1,
+          "seasons": 3,
+          "championships": 0
+        },
+        {
+          "name": "Loris Capirossi",
           "wins": 1,
           "seasons": 1,
+          "championships": 0
+        },
+        {
+          "name": "Ben Spies",
+          "wins": 1,
+          "seasons": 4,
           "championships": 0
         }
       ],

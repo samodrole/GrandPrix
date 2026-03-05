@@ -25,6 +25,9 @@
 
   const pointInRect = (x, y, r) => x >= r.left && x <= r.right && y >= r.top && y <= r.bottom
 
+  const rectsOverlap = (a, b) =>
+    !(a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom)
+
   const segIntersectsRect = (seg, rect) => {
     // Fast reject with bounding boxes
     const minX = Math.min(seg.x1, seg.x2)
@@ -66,7 +69,7 @@
     return ['right', 'left', 'top', 'bottom']
   }
 
-  const computeBestPos = (anchor, bounds, size, avoidSegments, avoidPlacements = []) => {
+  const computeBestPos = (anchor, bounds, size, avoidSegments, avoidPlacements = [], avoidRects = []) => {
     const margin = 10
     const offset = 14
     const candidates = {
@@ -88,17 +91,24 @@
       const oB = Math.max((pos.top + size.h) - (bounds.bottom - margin), 0)
       let p = oL + oT + oR + oB
 
+      const tooltipRect = {
+        left: pos.left - 6,
+        top: pos.top - 6,
+        right: pos.left + size.w + 6,
+        bottom: pos.top + size.h + 6,
+      }
+
       // Avoid overlapping connection lines (canvas segments) when possible
       if (avoidSegments && avoidSegments.length) {
-        const rect = {
-          left: pos.left - 6,
-          top: pos.top - 6,
-          right: pos.left + size.w + 6,
-          bottom: pos.top + size.h + 6,
-        }
-        const hits = avoidSegments.reduce((n, s) => n + (segIntersectsRect(s, rect) ? 1 : 0), 0)
+        const hits = avoidSegments.reduce((n, s) => n + (segIntersectsRect(s, tooltipRect) ? 1 : 0), 0)
         // Very strong penalty for intersection, but not infinite (may be unavoidable near edges)
         p += hits * 5000
+      }
+
+      // Avoid overlapping the node (e.g. rider/constructor circle)
+      if (avoidRects && avoidRects.length) {
+        const rectHits = avoidRects.reduce((n, r) => n + (rectsOverlap(tooltipRect, r) ? 1 : 0), 0)
+        p += rectHits * 5000
       }
 
       return p
@@ -137,7 +147,7 @@
   {@const anchor = { x: $tooltip.x, y: $tooltip.y }}
   {@const size = { w: tipW || 220, h: tipH || 120 }}
   {@const avoidLeft = $tooltip.kind === 'constructor' ? ['left', 'topLeft', 'bottomLeft'] : []}
-  {@const pos = computeBestPos(anchor, bounds, size, $tooltip.avoidSegments, avoidLeft)}
+  {@const pos = computeBestPos(anchor, bounds, size, $tooltip.avoidSegments, avoidLeft, $tooltip.avoidRects || [])}
   <div
     class="tooltip"
     class:constructor={$tooltip.kind === 'constructor'}
@@ -204,7 +214,55 @@
     margin-bottom: 0.2rem;
     line-height: 1.4;
   }
+  :global(.tooltip .tt-rider-section) {
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
   :global(.tooltip .tt-section) { margin-top: 0.55rem; }
+  :global(.tooltip .tt-section-totals) {
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  :global(.tooltip .tt-totals-rows) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  :global(.tooltip .tt-total-row) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.12rem;
+  }
+  :global(.tooltip .tt-total-kv) {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.12rem 0.9rem;
+  }
+  :global(.tooltip .tt-stacked-bar) {
+    display: flex;
+    height: 5px;
+    min-width: 80px;
+    border-radius: 2px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.06);
+  }
+  :global(.tooltip .tt-stacked-bar-empty) {
+    background: rgba(255, 255, 255, 0.08);
+  }
+  :global(.tooltip .tt-stacked-segment) {
+    display: block;
+    height: 100%;
+    min-width: 2px;
+    transition: opacity 0.1s ease;
+  }
+  :global(.tooltip .tt-stacked-segment + .tt-stacked-segment) {
+    border-left: 2px solid var(--panel2);
+  }
+  :global(.tooltip .tt-stacked-segment:hover) {
+    opacity: 0.85;
+  }
   :global(.tooltip .tt-section-title) {
     font-size: 0.52rem;
     letter-spacing: 0.18em;

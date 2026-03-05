@@ -17,18 +17,6 @@ function riderId (name) {
   return 'r_' + (s || 'unknown')
 }
 
-/** Priority for aggregating line_style across seasons: dotted > wavy > solid */
-const LINE_STYLE_PRIORITY = { dotted: 3, wavy: 2, solid: 1 }
-
-/** Resolve line_style for one rider–constructor–season. Use r.line_style from JSON when present. */
-function resolveLineStyle (r, c) {
-  if (r.line_style != null && r.line_style !== '') return r.line_style
-  const wins = (r.wins || 0)
-  const constructorChampion = c.championship_position === 1
-  if (wins === 0) return 'solid'
-  return constructorChampion ? 'dotted' : 'wavy'
-}
-
 /** Build riders and links from a dataset (default: full). Includes all riders in range. */
 function buildNetwork (dataset = mainDataset, constructorList = constructors) {
   const riderManufacturers = new Map() // riderId -> Set of constructor ids
@@ -38,13 +26,14 @@ function buildNetwork (dataset = mainDataset, constructorList = constructors) {
   const riderRodeForChampionConstructor = new Map() // riderId -> Map constructorId -> true if rode_for_champion_constructor was true in any season with that constructor
   const riderWins = new Map() // riderId -> total race wins
   const riderWinsByConstructor = new Map() // riderId -> Map constructorId -> wins (race wins for that manufacturer)
+  const riderPodiumsByConstructor = new Map() // riderId -> Map constructorId -> podiums (optional; when dataset has r.podiums)
   const riderRacesByConstructor = new Map() // riderId -> Map constructorId -> races
+  const riderRodeFactoryByConstructor = new Map() // riderId -> Map constructorId -> true if constructor had type 'factory' in any shared season
+  const riderRodePrivateerByConstructor = new Map() // riderId -> Map constructorId -> true if constructor had type 'privateer' in any shared season
+  const riderRodeSemiFactoryByConstructor = new Map() // riderId -> Map constructorId -> true if constructor had type 'semi-factory' in any shared season
   const riderEverFinished = new Map() // riderId -> true if ever had championship_position !== null
   const constructorIds = new Set(constructorList.map(c => c.id))
   const racesPerSeason = (season) => season.races || 0
-
-  // Champion riders: at least one season with championship_position === 1 (only these get styled edges)
-  const championRiderIds = new Set()
 
   for (const season of dataset) {
     if (!season.constructors) continue
@@ -53,6 +42,7 @@ function buildNetwork (dataset = mainDataset, constructorList = constructors) {
       const cid = slug(c.name)
       if (!constructorIds.has(cid)) continue
       const constructorWonTitle = c.championship_position === 1
+      const constructorType = (c.type || '').toLowerCase()
       for (const r of c.riders || []) {
         const rid = riderId(r.name)
         if (!riderManufacturers.has(rid)) {
@@ -63,12 +53,18 @@ function buildNetwork (dataset = mainDataset, constructorList = constructors) {
           riderRodeForChampionConstructor.set(rid, new Map())
           riderWins.set(rid, 0)
           riderWinsByConstructor.set(rid, new Map())
+          riderPodiumsByConstructor.set(rid, new Map())
           riderRacesByConstructor.set(rid, new Map())
+          riderRodeFactoryByConstructor.set(rid, new Map())
+          riderRodePrivateerByConstructor.set(rid, new Map())
+          riderRodeSemiFactoryByConstructor.set(rid, new Map())
         }
-        if (r.championship_position === 1) championRiderIds.add(rid)
         riderManufacturers.get(rid).add(cid)
         if (constructorWonTitle) riderConstructorTitleWith.get(rid).add(cid)
         if (r.rode_for_champion_constructor === true) riderRodeForChampionConstructor.get(rid).set(cid, true)
+        if (constructorType === 'factory') riderRodeFactoryByConstructor.get(rid).set(cid, true)
+        if (constructorType === 'privateer') riderRodePrivateerByConstructor.get(rid).set(cid, true)
+        if (constructorType === 'semi-factory') riderRodeSemiFactoryByConstructor.get(rid).set(cid, true)
         if (r.championship_position === 1) {
           riderChamps.set(rid, riderChamps.get(rid) + 1)
           const champsByCon = riderChampsByConstructor.get(rid)
@@ -79,41 +75,14 @@ function buildNetwork (dataset = mainDataset, constructorList = constructors) {
         riderWins.set(rid, (riderWins.get(rid) || 0) + riderWinsTotal)
         const winsByCon = riderWinsByConstructor.get(rid)
         winsByCon.set(cid, (winsByCon.get(cid) || 0) + riderWinsTotal)
+        const riderPodiumsTotal = typeof r.podiums === 'number' ? r.podiums : 0
+        if (riderPodiumsTotal > 0) {
+          const podiumsByCon = riderPodiumsByConstructor.get(rid)
+          podiumsByCon.set(cid, (podiumsByCon.get(cid) || 0) + riderPodiumsTotal)
+        }
         const byCon = riderRacesByConstructor.get(rid)
         byCon.set(cid, (byCon.get(cid) || 0) + seasonRaces)
       }
-    }
-  }
-
-  // Per (riderId, constructorId) collect line_styles only for champion riders; aggregate priority: dotted > wavy > solid
-  const linkLineStyles = new Map() // riderId -> Map constructorId -> 'solid'|'dotted'|'wavy'
-  for (const season of dataset) {
-    if (!season.constructors) continue
-    for (const c of season.constructors) {
-      const cid = slug(c.name)
-      if (!constructorIds.has(cid)) continue
-      for (const r of c.riders || []) {
-        const rid = riderId(r.name)
-        if (!championRiderIds.has(rid)) continue
-        const style = resolveLineStyle(r, c)
-        if (style !== 'solid' && style !== 'dotted' && style !== 'wavy') continue
-        if (!linkLineStyles.has(rid)) linkLineStyles.set(rid, new Map())
-        const byCon = linkLineStyles.get(rid)
-        const prev = byCon.get(cid)
-        const prevP = prev ? LINE_STYLE_PRIORITY[prev] : 0
-        const currP = LINE_STYLE_PRIORITY[style] || 0
-        if (currP > prevP) byCon.set(cid, style)
-      }
-    }
-  }
-  // Champion riders with no styled season for a constructor get solid for that link
-  for (const rid of championRiderIds) {
-    const manuSet = riderManufacturers.get(rid)
-    if (!manuSet) continue
-    if (!linkLineStyles.has(rid)) linkLineStyles.set(rid, new Map())
-    const byCon = linkLineStyles.get(rid)
-    for (const cid of manuSet) {
-      if (!byCon.has(cid)) byCon.set(cid, 'solid')
     }
   }
 
@@ -149,10 +118,25 @@ function buildNetwork (dataset = mainDataset, constructorList = constructors) {
     const totalRaces = byCon ? [...byCon.values()].reduce((s, n) => s + n, 0) : 0
     const everFinished = riderEverFinished.has(rid)
     riders.push({ id: rid, label, champs, wins, totalRaces, racesByConstructor, winsByConstructor, champsByConstructor, constructorTitleWith, rodeForChampionConstructorByConstructor, everFinished })
-    const lineStylesForRider = linkLineStyles.get(rid)
+    const podiumsByCon = riderPodiumsByConstructor.get(rid)
+    const rodeFactory = riderRodeFactoryByConstructor.get(rid)
+    const rodePrivateer = riderRodePrivateerByConstructor.get(rid)
+    const rodeSemiFactory = riderRodeSemiFactoryByConstructor.get(rid)
     for (const cid of manuSet) {
-      const lineStyle = lineStylesForRider?.get(cid) ?? null
-      links.push({ source: rid, target: cid, lineStyle: lineStyle || undefined })
+      const winsWithConstructor = winsByCon?.get(cid) ?? 0
+      const podiumsWithConstructor = podiumsByCon?.get(cid) ?? 0
+      const constructorWonInSharedSeason = constructorTitleWithSet?.has(cid) ?? false
+      const lineStyle = winsWithConstructor > 0
+        ? (constructorWonInSharedSeason ? 'solid' : 'wavy')
+        : (podiumsWithConstructor > 0 ? 'dashed' : 'dotted')
+      const everFactory = rodeFactory?.get(cid) ?? false
+      const everPrivateer = rodePrivateer?.get(cid) ?? false
+      const everSemiFactory = rodeSemiFactory?.get(cid) ?? false
+      const teamType = everFactory && !everPrivateer ? 'factory'
+        : everPrivateer && !everFactory ? 'privateer'
+        : everSemiFactory && !everFactory && !everPrivateer ? 'semi-factory'
+        : 'mixed'
+      links.push({ source: rid, target: cid, lineStyle, teamType })
     }
   }
 
