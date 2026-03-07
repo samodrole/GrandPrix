@@ -8,6 +8,7 @@
     { id: 'story-2', label: 'Story 2', title: 'The Long Reign' },
     { id: 'story-3', label: 'Story 3', title: 'The Japanese Century' },
     { id: 'story-4', label: 'Story 4', title: 'The New Game' },
+    { id: 'story-5', label: 'Story 5', title: 'Your story' },
   ]
 
   let hoverIndex = $state(null)

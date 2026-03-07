@@ -178,6 +178,18 @@ export function getYearsOverview () {
     .sort((a, b) => a.year - b.year)
 }
 
+/**
+ * Factory constructors that competed in a given season (constructor had type === 'factory' in that year).
+ * Returns [{ id, name }, ...] for use in story-5 single-season single-constructor chart.
+ */
+export function getFactoryConstructorsForSeason (year) {
+  const season = mainDataset.find((s) => s.year === year)
+  if (!season?.constructors) return []
+  return season.constructors
+    .filter((c) => (c.type || '').toLowerCase() === 'factory')
+    .map((c) => ({ id: slug(c.name), name: c.name }))
+}
+
 /** Years when this constructor won the constructor championship (position 1). */
 export function getConstructorChampionshipYears (constructorId) {
   if (!constructorId) return []

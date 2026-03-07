@@ -10,11 +10,12 @@
   import Story3JapaneseWins1974_2001 from './Story3JapaneseWins1974_2001.svelte'
   import Story4MotoGPWins2002 from './Story4MotoGPWins2002.svelte'
   import Story4PointsShare2015 from './Story4PointsShare2015.svelte'
+  import Story5NetworkChart from './Story5NetworkChart.svelte'
 
   /** @type {HTMLDivElement | null} */
   let scrollContainer = $state(null)
 
-  const SECTION_IDS = ['hero', 'story-1', 'story-2', 'story-3', 'story-4']
+  const SECTION_IDS = ['hero', 'story-1', 'story-2', 'story-3', 'story-4', 'story-5']
   const PARALLAX_FACTOR = 0.4
 
   /** Fisher–Yates shuffle; returns new array */
@@ -49,7 +50,7 @@
   const story3Four = pickFour(story3Images)
   const story4Four = pickFour(story4Images)
 
-  let parallaxOffsets = $state([0, 0, 0, 0, 0])
+  let parallaxOffsets = $state([0, 0, 0, 0, 0, 0])
   let activeSectionIndex = $state(0)
 
   // Parallax + active section: viewport-based so it works no matter which element scrolls
@@ -229,13 +230,13 @@
         <div class="story-float-imgs" aria-hidden="true">
           <img class="story-float-img pos-tl" src={story4Four[0]} alt="" style="transform: translateY({parallaxOffsets[4] * 0.25}px);" />
           <img class="story-float-img pos-mr" src={story4Four[1]} alt="" style="transform: translateY({parallaxOffsets[4] * 0.57}px);" />
-          <img class="story-float-img pos-bl2" src={story4Four[2]} alt="" style="transform: translateY({parallaxOffsets[4] * 0.75}px);" />
+          <img class="story-float-img pos-bl" src={story4Four[2]} alt="" style="transform: translateY({parallaxOffsets[4] * 0.75}px);" />
           <img class="story-float-img pos-ml" src={story4Four[3]} alt="" style="transform: translateY({parallaxOffsets[4] * 0.42}px);" />
         </div>
         <header class="chapter-header">
           <span class="chapter-range">Story 4</span>
           <h2 class="chapter-title">The New Game</h2>
-          <span class="chapter-range">2002–present</span>
+          <span class="chapter-range">2002–2025</span>
         </header>
         <p class="chapter-body">
           MotoGP was designed to fix a problem. The 500cc two-strokes had become too fast, too dangerous and too remote from the motorcycles that manufacturers actually sold. The new class required prototype four-stroke engines — technology that was relevant to road motorcycles, that could be developed on a public track rather than a closed circuit, that connected racing to commerce in a way the two-stroke formula never had.</p>
@@ -261,8 +262,51 @@
         <p class="chapter-body">
           Whether this is a temporary disruption or a permanent power shift is the question that makes the current era worth watching. The history of this championship suggests the answer. Every dynasty has looked permanent from inside. Every withdrawal, every technical revolution, every generational change in engineering philosophy has arrived without warning and rearranged everything.</p>
         <p class="chapter-body">The torch has passed before. It will pass again. The only question is when, and to whom.</p>
+      </div>
+    </section>
+    <section id="story-5" class="story-section">
+      <div
+        class="section-bg section-bg-story5"
+        style="background-image: url('{heroImage}');"
+      ></div>
+      <div class="section-content">
+        <header class="chapter-header">
+          <span class="chapter-range">Story 5</span>
+          <h2 class="chapter-title">Your story</h2>
+          <span class="chapter-range">1949–2025</span>
+        </header>
+        <p class="chapter-body">
+          Every story told so far was written from the outside. Championships counted, eras named, dynasties declared. But the numbers that produced those stories contain hundreds of other stories — smaller, stranger, more personal — that no single narrative can hold.</p>
+        <p class="chapter-body">The dashboard was built for those.</p>
+        <p class="chapter-body">
+          At its centre is a network. Every constructor that ever entered the premier class sits as a node. Every rider who ever raced for them connects outward like spokes. Seventy-five years of machine and human relationships, rendered as geometry. Honda's node is vast — thousands of rider connections accumulated across six decades. AJS in 1953 is a single wheel of names most people have never heard. Both are true. Both are the same sport.</p>
+        <div class="chapter-chart">
+          <Story5NetworkChart />
+        </div>
+        <p class="chapter-body">
+          The timeline at the bottom changes everything. Drag it. Watch the network breathe. Constructors appear and disappear. Rider clouds expand during factory wars and contract during lean seasons. The 1957 withdrawal looks like three nodes blinking out simultaneously. The 1974 two-stroke revolution looks like the entire left side of the graph dimming while the right side ignites.</p>
+        <p class="chapter-body">
+          What you are looking at is not a chart. It is a compression of seventy-five years of ambition, engineering, money, and speed into a single scrollable surface.</p>
+        <div class="border-box"></div>
+        <p class="chapter-body">Some questions worth bringing to it:</p>
+        <p class="chapter-body">
+          <b>Which constructor fielded the most riders without ever winning a championship?</b><br/>
+          <span class="chapter-body-subtext">The network will show you — and the answer might reframe what loyalty to a manufacturer actually means.</span>
+        </p>
+        <p class="chapter-body">
+          <b>Which season had the widest spread of competitive constructors?</b><br/>
+          <span class="chapter-body-subtext">Not the most dominant era — the most open one. The answer is not what the story of Japanese dominance would suggest.</span>
+        </p>
+        <p class="chapter-body">
+          <b>Find the riders who crossed between rival factories.</b><br/>
+          <span class="chapter-body-subtext">The lines between nodes don't show it directly, but the data does. Some of the sport's most interesting careers are written in those transitions.</span>
+        </p>
+        <div class="border-box"></div>
+        <p class="chapter-body">
+          The four stories before this one described what happened. The dashboard is where you decide what it means.</p>
+        <div class="border-box"></div>
         <p class="chapter-cta">
-          <button type="button" class="cta-btn" onclick={() => currentPage.set('dashboard')}>Explore the full constructor history in the dashboard</button>
+          <button type="button" class="cta-btn" onclick={() => currentPage.set('dashboard')}>Enter the dashboard</button>
         </p>
       </div>
     </section>
@@ -290,7 +334,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 4rem 2rem 4rem 2rem;
+    padding: 4rem 2rem;
     overflow: hidden;
   }
 
@@ -313,6 +357,7 @@
     background-size: cover;
     background-position: center;
     will-change: transform;
+    filter: grayscale();
   }
 
   .section-bg::after {
@@ -321,6 +366,13 @@
     inset: 0;
     background: linear-gradient(to bottom, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.88) 100%);
     pointer-events: none;
+  }
+
+  #story-5 .section-bg-story5 {
+    opacity: 0.5;
+  }
+  #story-5 .section-bg-story5::after {
+    background: linear-gradient(to top, rgba(5, 5, 5, 0.7) 0%, rgba(5, 5, 5, 1) 100%);
   }
 
   .story-float-imgs {
@@ -332,7 +384,7 @@
 
   .story-float-img {
     position: absolute;
-    width: clamp(180px, 22vw, 420px);
+    width: clamp(180px, 20vw, 420px);
     height: auto;
     max-height: 400px;
     object-fit: cover;
@@ -343,35 +395,45 @@
 
   .story-float-img.pos-tl {
     top: 3%;
-    left: -36%;
+    right: 89%;
   }
 
   .story-float-img.pos-mr {
-    top: 20%;
-    right: 4%;
+    top: 24%;
+    left: 90%;
   }
 
   .story-float-img.pos-bl {
-    bottom: 36%;
-    left: -38%;
-  }
-
-  .story-float-img.pos-bl2 {
-    bottom: 24%;
-    left: -34%;
+    top: 58%;
+    right: 96%;
   }
 
   .story-float-img.pos-ml {
-    top: 40%;
-    left: 60%;
+    top: 46%;
+    left: 73%;
     box-shadow: -8px -8px 8px #000;
   }
 
   .section-content {
     position: relative;
     z-index: 1;
-    max-width: 820px;
+    max-width: 60ch;
     width: 100%;
+    padding-top: 4rem;
+    border-top: 1px solid rgba(61, 61, 66, 0.5);
+  }
+  #hero .section-content {
+    max-width: 80ch;
+  }
+  #story-1 .section-content,
+  #hero .section-content {
+    border-top: none;
+  }
+
+  .border-box {
+    border-top: 1px solid rgba(61, 61, 66, 0.4);
+    height: 1px;
+    margin: 2rem 0;
   }
 
   .hero-content {
@@ -398,24 +460,17 @@
   }
 
   .chapter-header {
-    margin-bottom: 2rem;
+    margin-bottom: 3rem;
   }
 
   .chapter-title {
     font-family: var(--font-story-title);
-    font-size: 2.5rem;
+    font-size: 2.8rem;
     font-weight: 600;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--text);
     margin: 0.2rem 0 0.2rem;
-  }
-
-  .chapter-number {
-    font-size: 0.8rem;
-    font-weight: 400;
-    color: var(--muted);
-    letter-spacing: 0.15em;
   }
 
   .chapter-range {
@@ -433,9 +488,12 @@
     max-width: 60ch;
     margin-bottom: 1rem;
   }
+  .chapter-body-subtext {
+    color: var(--muted);
+  }
 
   .chapter-chart {
-    margin: 1.5rem 0;
+    margin: 3rem 0;
     min-height: 200px;
     width: 100%;
     max-width: 60ch;

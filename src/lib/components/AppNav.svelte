@@ -2,7 +2,7 @@
   import { currentPage } from '../stores/ui.js'
 
   const pages = [
-    { id: 'story', label: 'Story', icon: 'layout-grid' },
+    { id: 'story', label: 'Story', icon: 'moped' },
     { id: 'dashboard', label: 'Dashboard', icon: 'affiliate' },
   ]
 </script>
@@ -49,9 +49,9 @@
   }
 
   .logo {
-    font-family: var(--font-display);
+    font-family: var(--font-story-title);
     font-weight: 700;
-    font-size: 1.2rem;
+    font-size: 0.9rem;
     letter-spacing: 0.08em;
     color: var(--text);
     text-decoration: none;
@@ -112,8 +112,8 @@
     flex-shrink: 0;
   }
 
-  .icon-layout-grid { -webkit-mask-image: url("https://cdn.jsdelivr.net/npm/@tabler/icons@3.31.0/icons/outline/layout-grid.svg"); mask-image: url("https://cdn.jsdelivr.net/npm/@tabler/icons@3.31.0/icons/outline/layout-grid.svg"); }
-  .icon-affiliate    { -webkit-mask-image: url("https://cdn.jsdelivr.net/npm/@tabler/icons@3.31.0/icons/outline/affiliate.svg"); mask-image: url("https://cdn.jsdelivr.net/npm/@tabler/icons@3.31.0/icons/outline/affiliate.svg"); }
+  .icon-moped     { -webkit-mask-image: url("https://cdn.jsdelivr.net/npm/@tabler/icons@3.31.0/icons/outline/moped.svg"); mask-image: url("https://cdn.jsdelivr.net/npm/@tabler/icons@3.31.0/icons/outline/moped.svg"); }
+  .icon-affiliate { -webkit-mask-image: url("https://cdn.jsdelivr.net/npm/@tabler/icons@3.31.0/icons/outline/affiliate.svg"); mask-image: url("https://cdn.jsdelivr.net/npm/@tabler/icons@3.31.0/icons/outline/affiliate.svg"); }
 
   .nav-right {
     margin-left: auto;
