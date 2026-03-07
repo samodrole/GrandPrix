@@ -7,8 +7,8 @@
 import textures from 'textures'
 import * as d3 from 'd3'
 
-/** White for texture lines on top of background color */
-const SHAPE_STROKE = '#ffffff'
+/** Texture lines on top of background color (opacity 0.6) */
+const SHAPE_STROKE = 'rgba(255,255,255,0.6)'
 const DEFAULT_BG = 'rgba(255,255,255,0.08)'
 
 /** Default texture: lines, size 4, strokeWidth 1 */

@@ -1,0 +1,111 @@
+<script>
+  import * as d3 from 'd3'
+  import { getJapaneseConstructorWinsPerSeason1974_2001 } from '../../../data/torchStoryData.js'
+  import { showTooltip, hideTooltip } from '../../stores/ui.js'
+  import { ensureBarTextures } from '../../storyChartTextures.js'
+
+  const { data, names } = $derived(getJapaneseConstructorWinsPerSeason1974_2001())
+  const colors = ['#E63946', '#2563EB', '#F59E0B', '#10B981']
+  let containerEl = $state(null)
+  let svgEl = $state(null)
+  const MARGIN = { top: 20, right: 20, bottom: 32, left: 52 }
+  const Y_AXIS_TITLE = 'Wins'
+
+  let width = $state(520)
+  let height = $state(240)
+  let selectedKey = $state(null)
+  let hoveredKey = $state(null)
+  const activeKey = $derived(hoveredKey ?? selectedKey)
+
+  $effect(() => {
+    if (!svgEl || !data.length) return
+    const seriesColors = names.map((n, i) => colors[i] || 'rgba(255,255,255,0.4)')
+    ensureBarTextures(svgEl, 's3-japanese', names.length, seriesColors, true)
+    const innerWidth = width - MARGIN.left - MARGIN.right
+    const innerHeight = height - MARGIN.top - MARGIN.bottom
+    const stack = d3.stack().keys(names).order(d3.stackOrderNone).offset(d3.stackOffsetNone)
+    const stacked = stack(data.map((d) => ({ ...d })))
+    const maxY = d3.max(stacked, (s) => d3.max(s, (d) => d[1])) || 1
+    const barGapPx = 2
+    const xScale = d3.scaleBand().domain(data.map((d) => String(d.year))).range([0, innerWidth]).paddingInner(Math.min(0.99, (barGapPx * data.length) / innerWidth)).paddingOuter(0.02)
+    const yScale = d3.scaleLinear().domain([0, maxY]).range([innerHeight, 0])
+
+    const svg = d3.select(svgEl)
+    svg.attr('width', width).attr('height', height)
+    let g = svg.select('g.chart-inner')
+    if (g.empty()) g = svg.append('g').attr('class', 'chart-inner')
+    g.attr('transform', `translate(${MARGIN.left},${MARGIN.top})`)
+
+    g.selectAll('g.bar-group').data(stacked, (d) => d.key).join('g').attr('class', 'bar-group').selectAll('rect').data((d) => d).join('rect')
+      .attr('x', (d) => xScale(String(d.data.year)))
+      .attr('y', (d) => yScale(d[1]))
+      .attr('width', xScale.bandwidth())
+      .attr('height', (d) => Math.max(0, yScale(d[0]) - yScale(d[1])))
+      .attr('fill', (d, i, nodes) => `url(#story-s3-japanese-${names.indexOf(d3.select(nodes[i].parentNode).datum().key)})`)
+      .attr('rx', 1)
+      .on('mouseenter', function (event, d) {
+        const key = d3.select(this.parentNode).datum().key
+        const v = d[1] - d[0]
+        if (v > 0) showTooltip(`<strong>${d.data.year}</strong><br/>${key}: ${v} win${v !== 1 ? 's' : ''}`, event)
+      })
+      .on('mouseleave', hideTooltip)
+    g.selectAll('g.bar-group').attr('opacity', (d) => (!activeKey ? 1 : d.key === activeKey ? 1 : 0.35))
+
+    let axisX = g.select('g.axis-x')
+    if (axisX.empty()) axisX = g.append('g').attr('class', 'axis-x')
+    axisX.attr('transform', `translate(0,${innerHeight})`).call(d3.axisBottom(xScale).tickValues(xScale.domain().filter((_, i) => i % 4 === 0)).tickFormat((d) => d))
+    axisX.selectAll('text').attr('font-size', '9px').attr('font-family', 'var(--font-mono)')
+
+    let axisY = g.select('g.axis-y')
+    if (axisY.empty()) axisY = g.append('g').attr('class', 'axis-y')
+    axisY.call(d3.axisLeft(yScale).ticks(5))
+    axisY.selectAll('text').attr('font-size', '10px').attr('font-family', 'var(--font-mono)')
+
+    let yTitle = g.select('text.y-axis-title')
+    if (yTitle.empty()) yTitle = g.append('text').attr('class', 'y-axis-title')
+    yTitle.attr('transform', `translate(-28,${innerHeight / 2}) rotate(-90)`).attr('text-anchor', 'middle').text(Y_AXIS_TITLE)
+  })
+
+  $effect(() => {
+    if (!containerEl) return
+    width = Math.min(containerEl.clientWidth || 520, 560)
+  })
+</script>
+
+<div class="chart-wrap" bind:this={containerEl}>
+  {#if data.length}
+    <svg bind:this={svgEl} class="torch-chart"></svg>
+    <div class="legend">
+      {#each names as name, i}
+        <button
+          type="button"
+          class="legend-item"
+          class:selected={activeKey === name}
+          class:dimmed={activeKey !== null && activeKey !== name}
+          onmouseenter={() => (hoveredKey = name)}
+          onmouseleave={() => (hoveredKey = null)}
+          onclick={() => (selectedKey = selectedKey === name ? null : name)}
+        >
+          <span class="legend-swatch" style="background:{colors[i]}"></span> {name}
+        </button>
+      {/each}
+    </div>
+  {:else}
+    <p class="no-data">No data for 1974–2001.</p>
+  {/if}
+</div>
+
+<style>
+  .chart-wrap { width: 100%; margin-top: 0.5rem; }
+  .torch-chart :global(.domain),
+  .torch-chart :global(.tick line) { stroke: var(--muted); }
+  .torch-chart :global(.tick text) { fill: var(--muted); }
+  .torch-chart :global(.y-axis-title) { fill: var(--muted); font-size: 10px; font-family: var(--font-mono); }
+  .legend { display: flex; gap: 1rem; margin-top: 0.5rem; font-size: 0.6rem; color: var(--muted2); font-family: var(--font-mono); flex-wrap: wrap; }
+  .legend-item { display: inline-flex; align-items: center; gap: 0.35rem; background: none; border: 1px solid transparent; border-radius: 2px; padding: 0.2rem 0.4rem; cursor: pointer; color: inherit; font: inherit; }
+  .legend-item:hover { border-color: var(--muted); }
+  .legend-item.selected { border-color: var(--muted2); opacity: 1; }
+  .legend-item.dimmed { opacity: 0.4; }
+  .legend-swatch { display: inline-block; width: 10px; height: 10px; border-radius: 1px; flex-shrink: 0; }
+  .no-data { font-size: 0.75rem; color: var(--muted); padding: 0.5rem 0; }
+</style>

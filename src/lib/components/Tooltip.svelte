@@ -84,6 +84,16 @@
       bottomLeft: { left: anchor.x - offset - size.w, top: anchor.y + offset },
     }
 
+    const tooltipRectAt = (pos) => ({
+      left: pos.left - 6,
+      top: pos.top - 6,
+      right: pos.left + size.w + 6,
+      bottom: pos.top + size.h + 6,
+    })
+
+    const overlapsNode = (pos) =>
+      avoidRects?.length && avoidRects.some((r) => rectsOverlap(tooltipRectAt(pos), r))
+
     const penalty = (pos) => {
       const oL = Math.max((bounds.left + margin) - pos.left, 0)
       const oT = Math.max((bounds.top + margin) - pos.top, 0)
@@ -91,33 +101,26 @@
       const oB = Math.max((pos.top + size.h) - (bounds.bottom - margin), 0)
       let p = oL + oT + oR + oB
 
-      const tooltipRect = {
-        left: pos.left - 6,
-        top: pos.top - 6,
-        right: pos.left + size.w + 6,
-        bottom: pos.top + size.h + 6,
-      }
+      const tooltipRect = tooltipRectAt(pos)
 
       // Avoid overlapping connection lines (canvas segments) when possible
       if (avoidSegments && avoidSegments.length) {
         const hits = avoidSegments.reduce((n, s) => n + (segIntersectsRect(s, tooltipRect) ? 1 : 0), 0)
-        // Very strong penalty for intersection, but not infinite (may be unavoidable near edges)
         p += hits * 5000
       }
 
-      // Avoid overlapping the node (e.g. rider/constructor circle)
+      // Never show over the node: disqualify placements that overlap avoidRects
       if (avoidRects && avoidRects.length) {
-        const rectHits = avoidRects.reduce((n, r) => n + (rectsOverlap(tooltipRect, r) ? 1 : 0), 0)
-        p += rectHits * 5000
+        if (avoidRects.some((r) => rectsOverlap(tooltipRect, r))) return Infinity
       }
 
       return p
     }
 
+    // Prefer right, then top, bottom, left (so when right is blocked we move to sides/above/below, not over node)
     const order = computePlacementOrder(anchor, bounds)
     let fullOrder = [
       ...order,
-      // Try diagonals after primary sides
       'topRight', 'topLeft', 'bottomRight', 'bottomLeft',
     ]
     if (avoidPlacements.length) {
@@ -125,20 +128,25 @@
     }
     if (fullOrder.length === 0) fullOrder = ['right', 'top', 'bottom']
 
-    let best = { placement: fullOrder[0], ...candidates[fullOrder[0]] }
-    let bestP = penalty(best)
-    for (const key of fullOrder.slice(1)) {
+    const withPenalty = fullOrder.map((key) => {
       const pos = { placement: key, ...candidates[key] }
-      const p = penalty(pos)
-      if (p < bestP) {
-        best = pos
-        bestP = p
+      return { ...pos, p: penalty(pos) }
+    })
+    withPenalty.sort((a, b) => a.p - b.p)
+
+    for (const best of withPenalty) {
+      const clampedLeft = clamp(best.left, bounds.left + margin, bounds.right - margin - size.w)
+      const clampedTop = clamp(best.top, bounds.top + margin, bounds.bottom - margin - size.h)
+      const clamped = { left: clampedLeft, top: clampedTop }
+      if (!overlapsNode(clamped)) {
+        return { left: clampedLeft, top: clampedTop, placement: best.placement }
       }
     }
 
-    const clampedLeft = clamp(best.left, bounds.left + margin, bounds.right - margin - size.w)
-    const clampedTop = clamp(best.top, bounds.top + margin, bounds.bottom - margin - size.h)
-    return { left: clampedLeft, top: clampedTop, placement: best.placement }
+    const fallback = withPenalty[0]
+    const clampedLeft = clamp(fallback.left, bounds.left + margin, bounds.right - margin - size.w)
+    const clampedTop = clamp(fallback.top, bounds.top + margin, bounds.bottom - margin - size.h)
+    return { left: clampedLeft, top: clampedTop, placement: fallback.placement }
   }
 </script>
 
@@ -273,6 +281,7 @@
   :global(.tooltip .tt-kv) { display: grid; grid-template-columns: 1fr auto; gap: 0.12rem 0.9rem; }
   :global(.tooltip .tt-k) { color: var(--muted2); }
   :global(.tooltip .tt-v) { color: rgba(255,255,255,0.92); }
+  :global(.tooltip .tt-parens) { opacity: 0.55; color: var(--muted2); }
   :global(.tooltip .tt-list) { display: flex; flex-direction: column; gap: 0.14rem; }
   :global(.tooltip .tt-row) { display: grid; grid-template-columns: 1fr auto; gap: 0.3rem 0.9rem; }
   :global(.tooltip .tt-manu) { color: rgba(255,255,255,0.85); }

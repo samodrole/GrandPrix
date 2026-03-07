@@ -1,9 +1,9 @@
 <script>
   import { onMount, tick } from 'svelte'
-  import { writable } from 'svelte/store'
+  import { writable, get } from 'svelte/store'
   import * as d3 from 'd3'
-  import { getConstructorsForYearRange, getNetworkForYearRange, MIN_YEAR, CURRENT_YEAR } from '../../data/index.js'
-  import { yearMin, yearMax, showTooltip, hideTooltip } from '../stores/ui.js'
+  import { getConstructorsForYearRange, getConstructorsForYearRangeWithHistoricalStats, getNetworkForYearRange, getNetworkForYearRangeWithLinkYears, getNetworkForYearRangeWithLinkYearsAndHistoricalStats, MIN_YEAR, CURRENT_YEAR } from '../../data/index.js'
+  import { yearMin, yearMax, timelinePlay, timeRangeResetTrigger, showTooltip, hideTooltip } from '../stores/ui.js'
   import SectionHeader from './SectionHeader.svelte'
   import NetworkRidersPanel from './NetworkRidersPanel.svelte'
   import TimelineBrush from './TimelineBrush.svelte'
@@ -14,12 +14,48 @@
 
   const rangeMin = $derived($yearMin ?? MIN_YEAR)
   const rangeMax = $derived($yearMax ?? CURRENT_YEAR)
-  /** Only constructors who competed in the selected year range */
-  const constructors = $derived(getConstructorsForYearRange(rangeMin, rangeMax))
-  const networkData = $derived(getNetworkForYearRange(rangeMin, rangeMax))
+  /** When play is active, use full play range for data; else use brush year range */
+  const dataRangeMin = $derived($timelinePlay?.active ? $timelinePlay.rangeStart : rangeMin)
+  const dataRangeMax = $derived($timelinePlay?.active ? $timelinePlay.rangeEnd : rangeMax)
+  /** Constructors: when not playing, visible in range with stats from all history to max year; when playing, from play range. */
+  const constructors = $derived(
+    $timelinePlay?.active
+      ? getConstructorsForYearRange(dataRangeMin, dataRangeMax)
+      : getConstructorsForYearRangeWithHistoricalStats(rangeMin, rangeMax)
+  )
+  /** Network: when not playing, visible nodes/links in range with historical stats to max year; when playing, play range with link years. */
+  const networkData = $derived(
+    $timelinePlay?.active
+      ? getNetworkForYearRangeWithLinkYears(dataRangeMin, dataRangeMax)
+      : getNetworkForYearRangeWithLinkYearsAndHistoricalStats(rangeMin, rangeMax)
+  )
   const riders = $derived(networkData.riders)
   const links = $derived(networkData.links)
+  /** When not playing, optional set of all historical rider–constructor links (same nodes, full .years). */
+  const linksAllHistorical = $derived(networkData.linksAllHistorical ?? null)
+  /** When not playing, links with .years capped at maxYear (data up to max year selected). */
+  const linksUpToMaxYear = $derived(networkData.linksUpToMaxYear ?? null)
   const getRidersForConstructor = $derived(networkData.getRidersForConstructor)
+  /** When play: use timeframe links. When not play: use timeframe-only or links up to max year per toggle. */
+  const effectiveLinks = $derived(
+    $timelinePlay?.active ? links : (displayOnlyTimeframeConnections ? links : (linksUpToMaxYear ?? links))
+  )
+  /** When play is active, node ids that have at least one link active in [rangeStart, playYear] (cumulative) */
+  const nodeIdsVisibleInPlayYear = $derived.by(() => {
+    if (!$timelinePlay?.active || $timelinePlay.year == null || $timelinePlay.rangeStart == null) return null
+    const set = new Set()
+    const start = $timelinePlay.rangeStart
+    const end = $timelinePlay.year
+    for (const l of effectiveLinks) {
+      const years = l.years
+      if (years && years.some((y) => y >= start && y <= end)) {
+        const s = typeof l.source === 'object' ? l.source.id : l.source
+        const t = typeof l.target === 'object' ? l.target.id : l.target
+        set.add(s).add(t)
+      }
+    }
+    return set
+  })
 
   let containerEl
   let chartAreaEl
@@ -46,6 +82,15 @@
   let hoveredConstructorTimeout = null
   let panelConstructor = $state(null)
   let panelRiders = $state([])
+
+  // Play mode: programmatic highlights on random constructors with custom color (4 highlights, 4s each)
+  const PLAY_HIGHLIGHT_COUNT = 4
+  const PLAY_HIGHLIGHT_DURATION_MS = 4000
+  const PLAYBACK_SPEED_MS = 600
+  /** Fallback color in constructors.js for constructors not in CONSTRUCTOR_META; used to detect "custom color". */
+  const DEFAULT_CONSTRUCTOR_COLOR = '#608090'
+  let playHighlightConstructorId = $state(null)
+  let playHighlightTimeouts = []
 
   // Filter sidepanel: closed by default; toggle via "Filtering options" or X
   let filterPanelOpen = $state(false)
@@ -110,21 +155,21 @@
   // • Constructor selection (manufacturer dropdown): use only links whose constructor is in the selected set; max wins per selected constructor over those links.
   // • Rider selection (double-click) or other filters: max per constructor over visible/passing links only.
   const maxWinsByConstructor = $derived.by(() => {
-    let linksToUse = links
+    let linksToUse = effectiveLinks
     if (filterNodeId) {
-      linksToUse = links.filter((l) => {
+      linksToUse = effectiveLinks.filter((l) => {
         const sid = typeof l.source === 'object' ? l.source.id : l.source
         const tid = typeof l.target === 'object' ? l.target.id : l.target
         return sid === filterNodeId || tid === filterNodeId
       })
     } else if (selectedManufacturerIds.length > 0) {
       const set = new Set(selectedManufacturerIds)
-      linksToUse = links.filter((l) => {
+      linksToUse = effectiveLinks.filter((l) => {
         const tid = typeof l.target === 'object' ? l.target.id : l.target
         return set.has(tid)
       })
     } else if (hasAnyFilterApplied) {
-      linksToUse = links.filter((l) => linkPassesRiderFilter(l))
+      linksToUse = effectiveLinks.filter((l) => linkPassesRiderFilter(l))
     }
     const m = {}
     for (const l of linksToUse) {
@@ -141,13 +186,13 @@
     const scales = {}
     for (const c of constructors) {
       const maxW = Math.max(1, maxByCon[c.id] ?? 0)
-      scales[c.id] = d3.scaleSqrt().domain([0, maxW]).range([0.8, 6]).clamp(true)
+      scales[c.id] = d3.scaleSqrt().domain([0, maxW]).range([1.5, 6]).clamp(true)
     }
     return scales
   })
   function getLinkWidth(wins, constructorId) {
     const scale = linkWidthScaleByConstructor[constructorId]
-    return scale ? scale(wins) : (wins > 0 ? 6 : 0.8)
+    return scale ? scale(wins) : (wins > 0 ? 6 : 1.5)
   }
   const winsHistogram = $derived.by(() => {
     const max = Math.max(1, dataMaxWins)
@@ -166,23 +211,17 @@
     if (!winsTrackWrap) return
     const rect = winsTrackWrap.getBoundingClientRect()
     const pct = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width))
-    const midPct = (Number(winsMin) / rangeMaxWins + Number(winsMax) / rangeMaxWins) / 2
+    const midPct = (Number(winsMin) / effectiveMaxWins + Number(winsMax) / effectiveMaxWins) / 2
     winsSliderMinOnTop = pct < midPct
   }
 
   $effect(() => {
-    const max = dataMaxWins
-    const rangeMax = rangeMaxWins
+    const rangeMax = effectiveMaxWins
+    // One-time init only. Do not update wins filter when year range changes (e.g. dragging timeline).
     if (rangeMax > 0 && !winsRangeInitialized) {
       winsMin = 0
       winsMax = rangeMax
       winsRangeInitialized = true
-    }
-    if (max >= 0) {
-      if (winsMin > max) winsMin = max
-      if (winsMax > max) winsMax = max
-      if (winsMax < winsMin) winsMax = winsMin
-      if (max > 0 && winsMax === 0) winsMax = max
     }
   })
 
@@ -213,7 +252,7 @@
   /** Riders with no finish + constructors with no rider who ever finished (excluded when "Exclude zero finishes" is on). */
   const excludeZeroFinishesExcludedCount = $derived.by(() => {
     const riderFinishedIds = new Set(riders.filter((r) => r.everFinished === true).map((r) => r.id))
-    const constructorIdsWithFinished = new Set(links.filter((l) => riderFinishedIds.has(l.source)).map((l) => l.target))
+    const constructorIdsWithFinished = new Set(effectiveLinks.filter((l) => riderFinishedIds.has(l.source)).map((l) => l.target))
     const ridersExcluded = riders.filter((r) => r.everFinished !== true).length
     const constructorsExcluded = constructors.filter((c) => !constructorIdsWithFinished.has(c.id)).length
     return ridersExcluded + constructorsExcluded
@@ -232,26 +271,53 @@
   const rangeMaxConstructorChamps = $derived(Math.max(1, maxConstructorChamps))
   const rangeMaxConstructorWins = $derived(Math.max(1, maxConstructorWins))
   const rangeMaxConstructorRaces = $derived(Math.max(1, maxConstructorRaces))
+  /** Max values within the selected time range only; updates when time range (yearMin/yearMax) changes. */
+  const timeRangeMaxConstructorChamps = $derived(constructors.length ? Math.max(0, ...constructors.map((c) => c.champsInRange ?? c.champs ?? 0)) : 0)
+  const timeRangeMaxConstructorWins = $derived(constructors.length ? Math.max(0, ...constructors.map((c) => c.winsInRange ?? c.wins ?? 0)) : 0)
+  const timeRangeMaxConstructorRaces = $derived(constructors.length ? Math.max(0, ...constructors.map((c) => c.racesInRange ?? c.races ?? 0)) : 0)
+  const timeRangeMaxWins = $derived(riders.length ? Math.max(0, ...riders.map((r) => r.winsInRange ?? r.wins ?? 0)) : 0)
+  /** Effective max for inputs and sliders: time-range max, at least 1. Used so max updates when time range changes. */
+  const effectiveMaxConstructorChamps = $derived(Math.max(1, timeRangeMaxConstructorChamps))
+  const effectiveMaxConstructorWins = $derived(Math.max(1, timeRangeMaxConstructorWins))
+  const effectiveMaxConstructorRaces = $derived(Math.max(1, timeRangeMaxConstructorRaces))
+  const effectiveMaxWins = $derived(Math.max(1, timeRangeMaxWins))
+
+  /** When time range changes, clamp slider values to the new effective max so max updates dynamically. */
+  $effect(() => {
+    const emCh = effectiveMaxConstructorChamps
+    const emWi = effectiveMaxConstructorWins
+    const emRa = effectiveMaxConstructorRaces
+    const emRider = effectiveMaxWins
+    if (Number(constructorMaxChamps) > emCh) constructorMaxChamps = emCh
+    if (Number(constructorMinChamps) > emCh) constructorMinChamps = emCh
+    if (Number(constructorMaxWins) > emWi) constructorMaxWins = emWi
+    if (Number(constructorMinWins) > emWi) constructorMinWins = emWi
+    if (Number(constructorMaxRaces) > emRa) constructorMaxRaces = emRa
+    if (Number(constructorMinRaces) > emRa) constructorMinRaces = emRa
+    if (Number(winsMax) > emRider) winsMax = emRider
+    if (Number(winsMin) > emRider) winsMin = emRider
+    scheduleDraw()
+  })
 
   function constructorChampsSliderMove(e) {
     if (!constructorChampsTrackWrap) return
     const rect = constructorChampsTrackWrap.getBoundingClientRect()
     const pct = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width))
-    const midPct = (Number(constructorMinChamps) / rangeMaxConstructorChamps + Number(constructorMaxChamps) / rangeMaxConstructorChamps) / 2
+    const midPct = (Number(constructorMinChamps) / effectiveMaxConstructorChamps + Number(constructorMaxChamps) / effectiveMaxConstructorChamps) / 2
     constructorChampsMinOnTop = pct < midPct
   }
   function constructorWinsSliderMove(e) {
     if (!constructorWinsTrackWrap) return
     const rect = constructorWinsTrackWrap.getBoundingClientRect()
     const pct = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width))
-    const midPct = (Number(constructorMinWins) / rangeMaxConstructorWins + Number(constructorMaxWins) / rangeMaxConstructorWins) / 2
+    const midPct = (Number(constructorMinWins) / effectiveMaxConstructorWins + Number(constructorMaxWins) / effectiveMaxConstructorWins) / 2
     constructorWinsMinOnTop = pct < midPct
   }
   function constructorRacesSliderMove(e) {
     if (!constructorRacesTrackWrap) return
     const rect = constructorRacesTrackWrap.getBoundingClientRect()
     const pct = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width))
-    const midPct = (Number(constructorMinRaces) / rangeMaxConstructorRaces + Number(constructorMaxRaces) / rangeMaxConstructorRaces) / 2
+    const midPct = (Number(constructorMinRaces) / effectiveMaxConstructorRaces + Number(constructorMaxRaces) / effectiveMaxConstructorRaces) / 2
     constructorRacesMinOnTop = pct < midPct
   }
 
@@ -262,6 +328,7 @@
     const rc = rangeMaxConstructorChamps
     const rw = rangeMaxConstructorWins
     const rr = rangeMaxConstructorRaces
+    // One-time init only: set filter ranges to full data range. Do not update filters when year range changes (e.g. dragging timeline).
     if (rc > 0 && rw > 0 && rr > 0 && !constructorRangeInitialized) {
       constructorMinChamps = 0
       constructorMaxChamps = mc
@@ -271,28 +338,14 @@
       constructorMaxRaces = mr
       constructorRangeInitialized = true
     }
-    if (mc >= 0) {
-      if (constructorMinChamps > mc) constructorMinChamps = mc
-      if (constructorMaxChamps > mc) constructorMaxChamps = mc
-      if (constructorMaxChamps < constructorMinChamps) constructorMaxChamps = constructorMinChamps
-      if (mc > 0 && constructorMaxChamps === 0) constructorMaxChamps = mc
-    }
-    if (mw >= 0) {
-      if (constructorMinWins > mw) constructorMinWins = mw
-      if (constructorMaxWins > mw) constructorMaxWins = mw
-      if (constructorMaxWins < constructorMinWins) constructorMaxWins = constructorMinWins
-      if (mw > 0 && constructorMaxWins === 0) constructorMaxWins = mw
-    }
-    if (mr >= 0) {
-      if (constructorMinRaces > mr) constructorMinRaces = mr
-      if (constructorMaxRaces > mr) constructorMaxRaces = mr
-      if (constructorMaxRaces < constructorMinRaces) constructorMaxRaces = constructorMinRaces
-      if (mr > 0 && constructorMaxRaces === 0) constructorMaxRaces = mr
-    }
   })
 
   // Exclude riders who never finished a race (totalRaces === 0)
   let excludeRidersWithZeroFinishes = $state(true)
+  /** When true, only show rider–constructor links that fall inside the selected year range; when false, show links up to max year. */
+  let displayOnlyTimeframeConnections = $state(false)
+  /** During play, show all (ignore zero-finishes filter); otherwise use user's setting. */
+  const effectiveExcludeZeroFinishes = $derived($timelinePlay?.active ? false : excludeRidersWithZeroFinishes)
 
   function riderPassesRiderFilter(d) {
     if (d.type !== 'rider') return true // constructors always pass
@@ -300,7 +353,7 @@
     const minW = Number(winsMin)
     const maxW = Number(winsMax)
     if (wins < minW || wins > maxW) return false
-    if (excludeRidersWithZeroFinishes && !(d.everFinished === true)) return false
+    if (effectiveExcludeZeroFinishes && !(d.everFinished === true)) return false
     if (filterChampionsOnly && (d.champs || 0) <= 0) return false
     if (filterRodeForNManufacturers) {
       const n = Object.keys(d.racesByConstructor || {}).length
@@ -328,7 +381,7 @@
   /** Constructor ids for which at least one rider who rode for them ever finished a race (everFinished). */
   const constructorIdsWithFinishedRider = $derived.by(() => {
     const riderFinishedIds = new Set(riders.filter((r) => r.everFinished === true).map((r) => r.id))
-    return new Set(links.filter((l) => riderFinishedIds.has(l.source)).map((l) => l.target))
+    return new Set(effectiveLinks.filter((l) => riderFinishedIds.has(l.source)).map((l) => l.target))
   })
 
   /** Constructors that pass current filter options (champs/wins/races range, types, exclude zero finishes). Used for graph and for dropdown list. */
@@ -340,7 +393,7 @@
         (c.races ?? 0) >= constructorMinRacesVal && (c.races ?? 0) <= constructorMaxRacesVal &&
         (selectedConstructorTypes.length === 0 ||
           (c.types && c.types.length > 0 && c.types.some((t) => selectedConstructorTypes.includes(t)))) &&
-        (!excludeRidersWithZeroFinishes || constructorIdsWithFinishedRider.has(c.id))
+        (!effectiveExcludeZeroFinishes || constructorIdsWithFinishedRider.has(c.id))
     )
   )
   const constructorIdSet = $derived.by(() => {
@@ -362,7 +415,7 @@
     filterChampionsOnly ||
     filterRodeForNManufacturers ||
     Number(winsMin) > 0 ||
-    Number(winsMax) < rangeMaxWins ||
+    Number(winsMax) < effectiveMaxWins ||
     constructorMinChampsVal > 0 ||
     constructorMaxChampsVal < maxConstructorChamps ||
     constructorMinWinsVal > 0 ||
@@ -371,7 +424,8 @@
     constructorMaxRacesVal < maxConstructorRaces ||
     selectedManufacturerIds.length > 0 ||
     selectedConstructorTypes.length > 0 ||
-    excludeRidersWithZeroFinishes === true
+    excludeRidersWithZeroFinishes === true ||
+    displayOnlyTimeframeConnections === true
   )
 
   function resetAllFilters() {
@@ -379,16 +433,17 @@
     filterRodeForNManufacturers = false
     riderFilterN = 2
     winsMin = 0
-    winsMax = rangeMaxWins
+    winsMax = effectiveMaxWins
     constructorMinChamps = 0
-    constructorMaxChamps = maxConstructorChamps
+    constructorMaxChamps = effectiveMaxConstructorChamps
     constructorMinWins = 0
-    constructorMaxWins = maxConstructorWins
+    constructorMaxWins = effectiveMaxConstructorWins
     constructorMinRaces = 0
-    constructorMaxRaces = maxConstructorRaces
+    constructorMaxRaces = effectiveMaxConstructorRaces
     selectedManufacturerIds = []
     selectedConstructorTypes = []
     excludeRidersWithZeroFinishes = true
+    displayOnlyTimeframeConnections = false
     scheduleDraw()
   }
 
@@ -462,33 +517,66 @@
 
   filterNodeIdStore.subscribe(v => { filterNodeId = v })
 
-  // When year range (network data) changes, update simulation only (Canvas redraws on tick)
+  // When timeline "Reset Time" is clicked, reset all filter sliders to full range (min=0, max=range max).
   $effect(() => {
-    rangeMin
-    rangeMax
+    const _ = $timeRangeResetTrigger
+    if (_ === 0) return
+    constructorMinChamps = 0
+    constructorMaxChamps = effectiveMaxConstructorChamps
+    constructorMinWins = 0
+    constructorMaxWins = effectiveMaxConstructorWins
+    constructorMinRaces = 0
+    constructorMaxRaces = effectiveMaxConstructorRaces
+    winsMin = 0
+    winsMax = effectiveMaxWins
+    scheduleDraw()
+  })
+
+  // When data range (or play mode) changes, update simulation. Reset Time (full range) re-inits layout like new load.
+  $effect(() => {
+    dataRangeMin
+    dataRangeMax
+    $timelinePlay?.active
     if (!simulation) return
     const constructorNodes = constructors.map(c => ({
       id: c.id, label: c.name, wins: c.wins, races: c.races, champion: c.champion, champs: c.champs ?? 0, color: c.color, colorDark: c.colorDark, strokeColor: c.strokeColor, type: 'constructor',
     }))
     const riderNodes = riders.map(r => ({ ...r, type: 'rider' }))
     const allNodes = [...constructorNodes, ...riderNodes]
-    const edgeData = links.map(l => ({ source: l.source, target: l.target, lineStyle: l.lineStyle, teamType: l.teamType }))
+    const edgeData = effectiveLinks.map(l => ({
+      source: l.source,
+      target: l.target,
+      lineStyle: l.lineStyle,
+      ...(l.years != null && { years: l.years })
+    }))
 
-    const oldNodes = simulation.nodes()
-    const oldPos = new Map(oldNodes.map((n) => [n.id, { x: n.x ?? 0, y: n.y ?? 0 }]))
     const center = simulation.force('center')
-    const cx = center ? center.x() : 450
-    const cy = center ? center.y() : 300
-    for (const n of allNodes) {
-      const prev = oldPos.get(n.id)
-      if (prev != null) {
-        n.x = prev.x
-        n.y = prev.y
+    const cx = center ? center.x() : W / 2
+    const cy = center ? center.y() : H / 2
+    const isFullRange = !$timelinePlay?.active && dataRangeMin === MIN_YEAR && dataRangeMax === CURRENT_YEAR
+
+    if (isFullRange) {
+      for (const n of allNodes) {
         n.vx = 0
         n.vy = 0
-      } else {
-        n.x = cx
-        n.y = cy
+        n.fx = null
+        n.fy = null
+        // leave x, y undefined so D3 initializes randomly like initial render
+      }
+    } else {
+      const oldNodes = simulation.nodes()
+      const oldPos = new Map(oldNodes.map((n) => [n.id, { x: n.x ?? 0, y: n.y ?? 0 }]))
+      for (const n of allNodes) {
+        const prev = oldPos.get(n.id)
+        if (prev != null) {
+          n.x = prev.x
+          n.y = prev.y
+          n.vx = 0
+          n.vy = 0
+        } else {
+          n.x = cx
+          n.y = cy
+        }
       }
     }
 
@@ -498,9 +586,63 @@
     scheduleDraw()
   })
 
+  // When only play year changes, redraw without touching the simulation (smooth animation)
+  $effect(() => {
+    $timelinePlay?.active
+    $timelinePlay?.year
+    scheduleDraw()
+  })
+
+  // When play starts, zoom out to 0.2 so the full cumulative graph is visible
+  let didZoomForPlay = $state(false)
+  $effect(() => {
+    const active = $timelinePlay?.active ?? false
+    if (active) {
+      if (!didZoomForPlay) {
+        didZoomForPlay = true
+        zoomToScale(0.2)
+      }
+    } else {
+      didZoomForPlay = false
+    }
+  })
+
+  // When play starts: schedule 4 highlights (4s each). At each time, pick a random custom-color constructor visible at current play year.
+  let didSchedulePlayHighlights = $state(false)
+  $effect(() => {
+    const active = $timelinePlay?.active ?? false
+    if (!active) {
+      didSchedulePlayHighlights = false
+      playHighlightTimeouts.forEach((id) => clearTimeout(id))
+      playHighlightTimeouts = []
+      if (playHighlightConstructorId != null) {
+        hideTooltip()
+        hoveredNodeId = null
+        hoveredConstructor = null
+        playHighlightConstructorId = null
+        scheduleDraw()
+      }
+      zoomToScale(0.65)
+      return
+    }
+    if (didSchedulePlayHighlights) return
+    const rangeStart = $timelinePlay?.rangeStart
+    const rangeEnd = $timelinePlay?.rangeEnd
+    if (rangeStart == null || rangeEnd == null) return
+    didSchedulePlayHighlights = true
+    const totalDuration = (rangeEnd - rangeStart + 1) * PLAYBACK_SPEED_MS
+    const times = [0.1, 0.35, 0.6, 0.85].map((frac) => frac * totalDuration)
+    times.forEach((t) => {
+      const id1 = setTimeout(() => pickAndShowPlayHighlight(), t)
+      playHighlightTimeouts.push(id1)
+      const id2 = setTimeout(() => clearPlayHighlight(), t + PLAY_HIGHLIGHT_DURATION_MS)
+      playHighlightTimeouts.push(id2)
+    })
+  })
+
   function getConnectedNodeIds(nodeId) {
     const ids = new Set([nodeId])
-    for (const l of links) {
+    for (const l of effectiveLinks) {
       const s = typeof l.source === 'object' ? l.source.id : l.source
       const t = typeof l.target === 'object' ? l.target.id : l.target
       if (s === nodeId || t === nodeId) {
@@ -534,6 +676,16 @@
     const g = Math.floor(parseInt(m[1].slice(2, 4), 16) / 2.5)
     const b = Math.floor(parseInt(m[1].slice(4, 6), 16) / 2.5)
     return `#${r.toString(16).padStart(2, '0')}${g.toString(16).padStart(2, '0')}${b.toString(16).padStart(2, '0')}`
+  }
+  /** True if hex color is light (use dark text for contrast); false = use light text. */
+  function isColorLight(hex) {
+    const m = (hex || '').match(/^#?([0-9a-fA-F]{6})$/)
+    if (!m) return false
+    const r = parseInt(m[1].slice(0, 2), 16) / 255
+    const g = parseInt(m[1].slice(2, 4), 16) / 255
+    const b = parseInt(m[1].slice(4, 6), 16) / 255
+    const luminance = 0.299 * r + 0.587 * g + 0.114 * b
+    return luminance >= 0.45
   }
   function getNodeRadius(d) {
     return d.type === 'constructor' ? Math.sqrt(d.wins) * CONSTRUCTOR_SCALE + 5 : Math.sqrt((d.champs || 0) + 1) * 4 + 4
@@ -604,10 +756,6 @@
     })
   }
 
-  function applyConnectionStyles() {
-    scheduleDraw()
-  }
-
   // --- Canvas visibility/opacity helpers (mirror of previous SVG attr logic) ---
   function linkStrokeOpacity(d) {
     const filter = filterNodeId
@@ -637,6 +785,11 @@
   }
 
   function linkVisible(d) {
+    if ($timelinePlay?.active && $timelinePlay.year != null && $timelinePlay.rangeStart != null) {
+      const start = $timelinePlay.rangeStart
+      const end = $timelinePlay.year
+      if (!d.years || !d.years.some((y) => y >= start && y <= end)) return false
+    }
     if (!filterNodeId) return true
     const sid = typeof d.source === 'object' ? d.source.id : d.source
     const tid = typeof d.target === 'object' ? d.target.id : d.target
@@ -659,6 +812,14 @@
     return false
   }
 
+  /** True if this link has at least one year in the selected timeframe [rangeMin, rangeMax]. When only timeframe links are shown or in play, all visible links are in timeframe. */
+  function linkInTimeframe(d) {
+    if ($timelinePlay?.active || displayOnlyTimeframeConnections) return true
+    const years = d.years
+    if (!years || !years.length) return true
+    return years.some((y) => y >= rangeMin && y <= rangeMax)
+  }
+
   const constructorFilterActive = $derived(
     constructorMinChampsVal > 0 || constructorMaxChampsVal < maxConstructorChamps ||
     constructorMinWinsVal > 0 || constructorMaxWinsVal < maxConstructorWins ||
@@ -669,7 +830,7 @@
 
   function riderConnectedToPassingConstructor(riderId) {
     if (!constructorFilterActive) return true
-    return links.some((l) => {
+    return effectiveLinks.some((l) => {
       const sid = typeof l.source === 'object' ? l.source.id : l.source
       const tid = typeof l.target === 'object' ? l.target.id : l.target
       const otherId = sid === riderId ? tid : tid === riderId ? sid : null
@@ -678,6 +839,7 @@
   }
 
   function nodeOpacity(d) {
+    if (nodeIdsVisibleInPlayYear != null && !nodeIdsVisibleInPlayYear.has(d.id)) return 0
     if (filterNodeId && !(connectedToFilter && connectedToFilter.has(d.id))) return 0.12
     if (searchTerm && matchingNodeIds && !matchingNodeIds.has(d.id)) return 0.12
     // Hide (opacity 0) constructors and riders that don't pass filters
@@ -692,7 +854,7 @@
     const base = d.type === 'constructor' ? 2 : 1.2
     if (!hoveredNodeId) return base
     if (d.id === hoveredNodeId) return base * 1.8
-    const connected = links.some(l => {
+    const connected = effectiveLinks.some(l => {
       const s = typeof l.source === 'object' ? l.source.id : l.source
       const t = typeof l.target === 'object' ? l.target.id : l.target
       return (s === d.id && t === hoveredNodeId) || (t === d.id && s === hoveredNodeId)
@@ -710,7 +872,10 @@
     const nodes = simulation.nodes()
     const edgeData = simulation.force('link').links()
     const k = zoomTransform.k
-    const labelScale = k >= CHIP_ZOOM_SCALE_BELOW ? LABEL_ZOOM_ANCHOR / k : LABEL_ZOOM_ANCHOR / CHIP_ZOOM_SCALE_BELOW
+    // Constructor titles + champ numbers (constructor & rider): fixed screen size from 1.1 down to 0.6, then scale; from zoom 1 onward keep graph-space size fixed (don't shrink when zooming in)
+    const labelScale = k >= 1
+      ? LABEL_ZOOM_ANCHOR
+      : (k >= CHIP_ZOOM_SCALE_BELOW ? LABEL_ZOOM_ANCHOR / k : LABEL_ZOOM_ANCHOR / CHIP_ZOOM_SCALE_BELOW)
     const panel2 = typeof document !== 'undefined'
       ? getComputedStyle(document.documentElement).getPropertyValue('--panel2').trim()
       : ''
@@ -749,18 +914,23 @@
         const constructorNode = src.type === 'constructor' ? src : tgt
         const conId = constructorNode.id
         const winsForLink = (riderNode.winsByConstructor || {})[conId] ?? 0
-        ctx.lineWidth = getLinkWidth(winsForLink, conId) / k
+        const lineStyle = d.lineStyle
+        const isDashedOrDotted = lineStyle === 'dotted' || lineStyle === 'dashed'
+        ctx.lineWidth = (highlight && isDashedOrDotted) ? 2 / k : getLinkWidth(winsForLink, conId) / k
         const x1 = src.x ?? 0
         const y1 = src.y ?? 0
         const x2 = tgt.x ?? 0
         const y2 = tgt.y ?? 0
-        const lineStyle = d.lineStyle
-        const teamType = d.teamType || 'factory'
-        if (lineStyle === 'dotted' || lineStyle === 'dashed') ctx.setLineDash([4, 4])
+        if (isDashedOrDotted) ctx.setLineDash([4, 4])
         else ctx.setLineDash([])
-        const teamOpacity = teamType === 'factory' ? 1 : teamType === 'privateer' ? 0.55 : 0.8
-        ctx.strokeStyle = highlight ? (constructorNode.color || DRAW_PALETTE.pink) : DRAW_LINK_OPACITY
-        ctx.globalAlpha = op * teamOpacity
+        const inTimeframe = linkInTimeframe(d)
+        if (inTimeframe) {
+          ctx.strokeStyle = highlight ? (constructorNode.color || DRAW_PALETTE.pink) : DRAW_LINK_OPACITY
+          ctx.globalAlpha = op
+        } else {
+          ctx.strokeStyle = highlight ? (darken25x(constructorNode.color) || DRAW_PALETTE.dark) : 'rgba(255,255,255,0.10)'
+          ctx.globalAlpha = op / 1.2
+        }
         ctx.beginPath()
         if (lineStyle === 'wavy') {
           const dx = x2 - x1
@@ -849,8 +1019,8 @@
         const conChamps = d.champs ?? 0
         if (conChamps > 0) {
           ctx.globalAlpha = op
-          ctx.fillStyle = '#ffffff'
-          ctx.font = `${9 * labelScale}px 'Space Mono', monospace`
+          ctx.fillStyle = isColorLight(fillColor) ? '#000000' : '#ffffff'
+          ctx.font = `600 ${9 * labelScale}px 'Space Mono', monospace`
           ctx.textAlign = 'center'
           ctx.textBaseline = 'middle'
           ctx.fillText(String(conChamps), x, y)
@@ -891,12 +1061,12 @@
             }
           }
         }
-        // Championship count in center (riders)
+        // Championship count in center (riders): same resizing as constructor titles/champ (labelScale from 1.1 down to 0.6, then scales)
         const riderChamps = d.champs ?? 0
         if (riderChamps > 0) {
           ctx.globalAlpha = op
           ctx.fillStyle = 'rgba(255,255,255,0.95)'
-          ctx.font = "9px 'Space Mono', monospace"
+          ctx.font = `${9 * labelScale}px 'Space Mono', monospace`
           ctx.textAlign = 'center'
           ctx.textBaseline = 'middle'
           ctx.fillText(String(riderChamps), x, y)
@@ -962,8 +1132,10 @@
           const constructorEnd = src.type === 'constructor' ? src : tgt
           if (riderEnd.id !== riderHighlightId) continue
           const conId = constructorEnd.id
-          const winsForThisLink = (riderEnd.winsByConstructor || {})[conId] ?? 0
-          const champsForThisLink = (riderEnd.champsByConstructor || {})[conId] ?? 0
+          const winsByCon = riderEnd.winsByConstructorInRange || riderEnd.winsByConstructor || {}
+          const champsByCon = riderEnd.champsByConstructorInRange || riderEnd.champsByConstructor || {}
+          const winsForThisLink = winsByCon[conId] ?? 0
+          const champsForThisLink = champsByCon[conId] ?? 0
           const x1 = src.x ?? 0
           const y1 = src.y ?? 0
           const x2 = tgt.x ?? 0
@@ -985,8 +1157,9 @@
           else if (angle < -Math.PI / 2) angle += Math.PI
           const boxLeft = cx - chipW / 2
           const boxTop = cy - chipH / 2
+          const chipInTimeframe = linkInTimeframe(d)
           ctx.fillStyle = 'rgba(20,20,28,0.92)'
-          ctx.strokeStyle = 'rgba(255,255,255,0.4)'
+          ctx.strokeStyle = chipInTimeframe ? 'rgba(255,255,255,0.4)' : 'rgba(255,255,255,0.27)'
           ctx.lineWidth = 1 * chipScale
           ctx.save()
           ctx.translate(cx, cy)
@@ -996,7 +1169,7 @@
           roundRect(ctx, boxLeft, boxTop, chipW, chipH, 4 * chipScale)
           ctx.fill()
           ctx.stroke()
-          ctx.fillStyle = 'rgba(255,255,255,0.95)'
+          ctx.fillStyle = chipInTimeframe ? 'rgba(255,255,255,0.95)' : 'rgba(255,255,255,0.63)'
           ctx.fillText(chipText, cx, cy)
           ctx.restore()
         }
@@ -1016,28 +1189,50 @@
         const rDraw = btnRadius * scale
 
         // Info-hexagon button (hexagon with slight rounding) at 90% size; size/gap fixed on screen from zoom 1.8 to 0.6, then scales
+        const fillColor = d.color || DRAW_PALETTE.pink
+        const iconColor = d.colorDark || darken25x(fillColor)
         ctx.save()
-        ctx.fillStyle = d.color || DRAW_PALETTE.pink
+        ctx.fillStyle = fillColor
         ctx.strokeStyle = strokeColorFallback
         ctx.lineWidth = 1.5 * btnScale
         drawRoundedHexagon(ctx, bx, by, rDraw, 2 * btnScale)
         ctx.fill()
         ctx.stroke()
 
-        // Inner icon: smaller hexagon outline + "i" letter
+        // Inner icon: smaller hexagon outline + "i" letter (same as node color but darker for contrast)
         const innerR = rDraw * 0.6
-        ctx.strokeStyle = 'rgba(255,255,255,0.9)'
+        ctx.strokeStyle = iconColor
         ctx.lineWidth = 1 * btnScale
         drawHexagon(ctx, bx, by, innerR)
         ctx.stroke()
 
-        ctx.fillStyle = '#ffffff'
+        ctx.fillStyle = iconColor
         ctx.font = `${7 * btnScale}px 'Space Mono', monospace`
         ctx.textAlign = 'center'
         ctx.textBaseline = 'middle'
         ctx.fillText('i', bx, by + 0.5 * btnScale)
         ctx.restore()
       }
+    }
+
+    // Play mode: show current year and era at top center (screen space)
+    if ($timelinePlay?.active && $timelinePlay?.year != null) {
+      ctx.save()
+      ctx.setTransform(1, 0, 0, 1, 0, 0)
+      const topY = 20
+      const fontFamily =
+        (typeof document !== 'undefined' && getComputedStyle(document.documentElement).getPropertyValue('--font-mono').trim()) ||
+        "'Space Mono', 'Courier New', monospace"
+      ctx.textAlign = 'center'
+      ctx.textBaseline = 'top'
+      ctx.font = `bold 1.6rem ${fontFamily}`
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.7)'
+      ctx.fillText(String($timelinePlay.year), W / 2, topY)
+      const eraLabel = $timelinePlay.year >= 2002 ? 'MotoGP era' : 'Pre-MotoGP era'
+      ctx.font = `0.8rem ${fontFamily}`
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.4)'
+      ctx.fillText(eraLabel, W / 2, topY + 32)
+      ctx.restore()
     }
 
     ctx.restore()
@@ -1105,6 +1300,234 @@
     return Math.hypot(graphX - bx, graphY - by) <= btnRadius
   }
 
+  /** Build tooltip content for a node (constructor or rider). */
+  function getTooltipContent(node) {
+    const filteredManuId = (filterNodeId && constructors.some((c) => c.id === filterNodeId) ? filterNodeId : '')
+    const constructorsById = new Map(constructors.map((c) => [c.id, c]))
+    const conName = (cid) => constructorsById.get(cid)?.name ?? cid
+    const conColor = (cid) => constructorsById.get(cid)?.color ?? 'rgba(255,255,255,0.75)'
+    const fmtManu = (cid) => `<span class="tt-manu" style="color:${conColor(cid)}">${conName(cid)}</span>`
+    const rowClass = (cid) => (filteredManuId ? (cid === filteredManuId ? 'tooltip-highlight' : 'tooltip-dim') : '')
+    const limitRows = (rows, max = 9) => (rows.length <= max ? rows : [...rows.slice(0, max), ['__more__', rows.length - max]])
+    const hasTimeRange = !$timelinePlay?.active && rangeMin != null && rangeMax != null
+    const timeRangeHeader = hasTimeRange ? `<div class="tt-range">${rangeMin} – ${rangeMax}</div>` : ''
+
+    if (node.type === 'constructor') {
+      const wins = node.wins ?? 0
+      const races = node.races ?? 0
+      const champs = node.champs ?? 0
+      const hasInRange = node.winsInRange !== undefined
+      const champsInRange = node.champsInRange ?? champs
+      const winsInRange = node.winsInRange ?? wins
+      const racesInRange = node.racesInRange ?? races
+      const showChamps = hasInRange ? champsInRange : champs
+      const showWins = hasInRange ? winsInRange : wins
+      const showRaces = hasInRange ? racesInRange : races
+      const champChip = showChamps > 0 ? `<div class="tt-sub"><span class="gold">${showChamps}× Champion</span></div>` : ''
+      const html =
+        timeRangeHeader +
+        `<div class="tt-name">${node.label ?? node.name}</div>` +
+        champChip +
+        `<div class="tt-section tt-section-totals">` +
+          `<div class="tt-section-title">Totals</div>` +
+          `<div class="tt-kv">` +
+            `<div class="tt-k">Championships</div><div class="tt-v">${showChamps}</div>` +
+            `<div class="tt-k">Wins</div><div class="tt-v">${showWins}</div>` +
+            `<div class="tt-k">Races</div><div class="tt-v">${showRaces}</div>` +
+          `</div>` +
+        `</div>`
+      return { html, kind: 'constructor', accent: node.color || 'var(--accent)' }
+    }
+
+    const wins = node.wins ?? 0
+    const total = node.totalRaces ?? 0
+    const champs = node.champs ?? 0
+    const hasInRange = node.winsInRange !== undefined
+    const winsInRange = node.winsInRange ?? wins
+    const totalRacesInRange = node.totalRacesInRange ?? total
+    const champsInRange = node.champsInRange ?? champs
+    const winsByConInRange = node.winsByConstructorInRange || node.winsByConstructor || {}
+    const racesByConInRange = node.racesByConstructorInRange || node.racesByConstructor || {}
+    const champsByConInRange = node.champsByConstructorInRange || node.champsByConstructor || {}
+    const tooltipConIdSet = selectedManufacturerIds.length > 0 ? selectedManufacturerIdSet : null
+    let winsEntries = (hasInRange ? Object.entries(winsByConInRange) : Object.entries(node.winsByConstructor || {})).filter(([, w]) => Number(w) > 0).sort((a, b) => b[1] - a[1])
+    let racesEntries = (hasInRange ? Object.entries(racesByConInRange) : Object.entries(node.racesByConstructor || {})).filter(([, n]) => Number(n) > 0).sort((a, b) => b[1] - a[1])
+    let titlesEntries = (hasInRange ? Object.entries(champsByConInRange) : Object.entries(node.champsByConstructor || {})).filter(([, n]) => Number(n) > 0).sort((a, b) => b[1] - a[1])
+    if (tooltipConIdSet) {
+      winsEntries = winsEntries.filter(([cid]) => tooltipConIdSet.has(cid))
+      racesEntries = racesEntries.filter(([cid]) => tooltipConIdSet.has(cid))
+      titlesEntries = titlesEntries.filter(([cid]) => tooltipConIdSet.has(cid))
+    }
+    const showWins = tooltipConIdSet ? winsEntries.reduce((s, [, w]) => s + Number(w), 0) : (hasInRange ? winsInRange : wins)
+    const showTotal = tooltipConIdSet ? racesEntries.reduce((s, [, n]) => s + Number(n), 0) : (hasInRange ? totalRacesInRange : total)
+    const showChamps = tooltipConIdSet ? titlesEntries.reduce((s, [, n]) => s + Number(n), 0) : (hasInRange ? champsInRange : champs)
+    const champChip = showChamps > 0 ? `<div class="tt-sub"><span class="gold">${showChamps}× Champion</span></div>` : ''
+    const winsRows = limitRows(winsEntries).map(([cid, w]) =>
+      cid === '__more__' ? `<div class="tt-row"><span class="tt-k">+${w} more</span><span class="tt-v"></span></div>` : `<div class="tt-row ${rowClass(cid)}"><span>${fmtManu(cid)}</span><span class="tt-v">${w}</span></div>`
+    ).join('')
+    const racesRows = limitRows(racesEntries).map(([cid, n]) =>
+      cid === '__more__' ? `<div class="tt-row"><span class="tt-k">+${n} more</span><span class="tt-v"></span></div>` : `<div class="tt-row ${rowClass(cid)}"><span>${fmtManu(cid)}</span><span class="tt-v">${n}</span></div>`
+    ).join('')
+    const titlesRows = limitRows(titlesEntries, 7).map(([cid, n]) =>
+      cid === '__more__' ? `<div class="tt-row"><span class="tt-k">+${n} more</span><span class="tt-v"></span></div>` : `<div class="tt-row ${rowClass(cid)}"><span>${fmtManu(cid)}</span><span class="tt-v">${n}</span></div>`
+    ).join('')
+    let rodeForChampionConstructorIds = Object.entries(node.rodeForChampionConstructorByConstructor || {}).filter(([, v]) => v === true).map(([cid]) => cid)
+    if (tooltipConIdSet) rodeForChampionConstructorIds = rodeForChampionConstructorIds.filter((cid) => tooltipConIdSet.has(cid))
+    const rodeChampRows = limitRows(rodeForChampionConstructorIds.map((cid) => [cid, 1]), 7).map(([cid, n]) =>
+      cid === '__more__' ? `<div class="tt-row"><span class="tt-k">+${n} more</span><span class="tt-v"></span></div>` : `<div class="tt-row ${rowClass(cid)}"><span>${fmtManu(cid)}</span><span class="tt-v"></span></div>`
+    ).join('')
+    const maxSegments = 8
+    const buildStackedBar = (entries, totalVal) => {
+      if (!totalVal || !entries.length) return `<div class="tt-stacked-bar tt-stacked-bar-empty"></div>`
+      const shown = entries.length <= maxSegments ? entries : [...entries.slice(0, maxSegments - 1), ['__other__', entries.slice(maxSegments - 1).reduce((s, [, v]) => s + v, 0)]]
+      let remainder = 100
+      const segments = shown.map(([cid, v], i) => {
+        const isLast = i === shown.length - 1
+        const pct = isLast ? remainder : (totalVal > 0 ? Math.round((v / totalVal) * 1000) / 10 : 0)
+        if (!isLast) remainder -= pct
+        const color = cid === '__other__' ? 'rgba(255,255,255,0.2)' : conColor(cid)
+        const title = cid === '__other__' ? `Other: ${v}` : `${conName(cid)}: ${v}`
+        return `<span class="tt-stacked-segment" style="width:${pct}%;background:${color}" title="${title.replace(/"/g, '&quot;')}"></span>`
+      }).join('')
+      return `<div class="tt-stacked-bar">${segments}</div>`
+    }
+    const champBar = buildStackedBar(titlesEntries, showChamps)
+    const winsBar = buildStackedBar(winsEntries, showWins)
+    const racesBar = buildStackedBar(racesEntries, showTotal)
+    let html =
+      timeRangeHeader +
+      `<div class="tt-rider-section">` +
+      `<div class="tt-name">${node.label ?? node.name}</div>` + champChip + `</div>` +
+      `<div class="tt-section tt-section-totals">` +
+        `<div class="tt-section-title">Totals</div><div class="tt-totals-rows">` +
+          `<div class="tt-total-row"><div class="tt-total-kv"><span class="tt-k">Championships</span><span class="tt-v">${showChamps}</span></div>` + champBar + `</div>` +
+          `<div class="tt-total-row"><div class="tt-total-kv"><span class="tt-k">Wins</span><span class="tt-v">${showWins}</span></div>` + winsBar + `</div>` +
+          `<div class="tt-total-row"><div class="tt-total-kv"><span class="tt-k">Races</span><span class="tt-v">${showTotal}</span></div>` + racesBar + `</div>` +
+        `</div></div>`
+    if (winsEntries.length) html += `<div class="tt-section"><div class="tt-section-title">Wins by constructor</div><div class="tt-list">${winsRows}</div></div>`
+    if (racesEntries.length > 1) html += `<div class="tt-section"><div class="tt-section-title">Races by constructor</div><div class="tt-list">${racesRows}</div></div>`
+    if (titlesEntries.length) html += `<div class="tt-section"><div class="tt-section-title">Titles by constructor</div><div class="tt-list">${titlesRows}</div></div>`
+    if (rodeForChampionConstructorIds.length) html += `<div class="tt-section"><div class="tt-section-title">Rode for champion constructor</div><div class="tt-list">${rodeChampRows}</div></div>`
+    return { html, kind: 'rider', accent: showChamps > 0 ? 'var(--gold)' : 'var(--accent)' }
+  }
+
+  /** Pick a random custom-color constructor that is visible at the current play year, then show highlight. */
+  function pickAndShowPlayHighlight() {
+    const play = get(timelinePlay)
+    const year = play?.year
+    const rangeStart = play?.rangeStart
+    if (year == null || rangeStart == null || !play?.active) return
+    const visibleConstructorIds = new Set(
+      effectiveLinks
+        .filter((l) => l.years && l.years.some((y) => y >= rangeStart && y <= year))
+        .map((l) => (typeof l.target === 'object' ? l.target.id : l.target))
+    )
+    const customColorVisible = constructors.filter(
+      (c) =>
+        c.color &&
+        c.color !== DEFAULT_CONSTRUCTOR_COLOR &&
+        visibleConstructorIds.has(c.id)
+    )
+    if (customColorVisible.length === 0) return
+    const constructor = customColorVisible[Math.floor(Math.random() * customColorVisible.length)]
+    showPlayHighlight(constructor)
+  }
+
+  function showPlayHighlight(constructor) {
+    if (!simulation || !canvasEl) return
+    const node = simulation.nodes().find((n) => n.type === 'constructor' && n.id === constructor.id)
+    if (!node || node.x == null || node.y == null) return
+    if (hoveredConstructorTimeout) clearTimeout(hoveredConstructorTimeout)
+    hoveredConstructorTimeout = null
+    hoveredNodeId = node.id
+    hoveredConstructor = { id: node.id, label: node.label }
+    playHighlightConstructorId = node.id
+    const tip = getTooltipContent(node)
+    const rect = canvasEl.getBoundingClientRect()
+    const sx = rect.width / canvasEl.width
+    const sy = rect.height / canvasEl.height
+    const outerR = getRacesRadius(node)
+    const [cx, cy] = zoomTransform.apply([
+      node.x + outerR,
+      node.y,
+    ])
+    const anchorX = rect.left + cx * sx + 2
+    const anchorY = rect.top + cy * sy
+    let avoidSegments = null
+    let avoidRects = null
+    try {
+      const nodeR = Math.max(getNodeRadius(node), getRacesRadius(node))
+      const halfW = nodeR * zoomTransform.k * sx
+      const halfH = nodeR * zoomTransform.k * sy
+      const pad = 6
+      const [ncx, ncy] = zoomTransform.apply([node.x, node.y])
+      const nodeCenterX = rect.left + ncx * sx
+      const nodeCenterY = rect.top + ncy * sy
+      avoidRects = [{
+        left: nodeCenterX - halfW - pad,
+        top: nodeCenterY - halfH - pad,
+        right: nodeCenterX + halfW + pad,
+        bottom: nodeCenterY + halfH + pad,
+      }]
+      const edgeData = simulation.force('link')?.links?.() || []
+      const segs = []
+      const MAX_SEGS = 40
+      for (const l of edgeData) {
+        const s = l.source
+        const t = l.target
+        const sid = s?.id
+        const tid = t?.id
+        if (sid !== node.id && tid !== node.id) continue
+        if (s?.x == null || s?.y == null || t?.x == null || t?.y == null) continue
+        const [sxg, syg] = zoomTransform.apply([s.x, s.y])
+        const [txg, tyg] = zoomTransform.apply([t.x, t.y])
+        segs.push({
+          x1: rect.left + sxg * sx,
+          y1: rect.top + syg * sy,
+          x2: rect.left + txg * sx,
+          y2: rect.top + tyg * sy,
+        })
+        if (segs.length >= MAX_SEGS) break
+      }
+      const gapFromNode = CONSTRUCTOR_BUTTON_GAP_FROM_NODE * getConstructorButtonScale()
+      const bx = node.x - nodeR - gapFromNode
+      const by = node.y
+      const btnRadius = getConstructorButtonRadius()
+      const verts = []
+      for (let i = 0; i <= 6; i++) {
+        const a = -Math.PI / 2 + (i * Math.PI / 3)
+        const vx = bx + btnRadius * Math.cos(a)
+        const vy = by + btnRadius * Math.sin(a)
+        const [gx, gy] = zoomTransform.apply([vx, vy])
+        verts.push({ x: rect.left + gx * sx, y: rect.top + gy * sy })
+      }
+      for (let i = 0; i < 6; i++) {
+        segs.push({ x1: verts[i].x, y1: verts[i].y, x2: verts[i + 1].x, y2: verts[i + 1].y })
+      }
+      avoidSegments = segs.length ? segs : null
+    } catch (e) {
+      avoidSegments = null
+    }
+    showTooltip(tip.html, null, {
+      kind: tip.kind,
+      accent: tip.accent,
+      anchorX,
+      anchorY,
+      bounds: { left: rect.left, top: rect.top, right: rect.right, bottom: rect.bottom },
+      avoidSegments,
+      avoidRects,
+    })
+    scheduleDraw()
+  }
+
+  function clearPlayHighlight() {
+    hideTooltip()
+    hoveredNodeId = null
+    hoveredConstructor = null
+    playHighlightConstructorId = null
+    scheduleDraw()
+  }
+
   function handleCanvasPointer(event) {
     if (draggingNode) return
     const pt = getCanvasPoint(event)
@@ -1115,167 +1538,50 @@
       return
     }
     const node = getNodeAt(gx, gy)
-    if (node) {
+    if (node && nodeOpacity(node) === 1) {
       canvasEl.style.cursor = 'pointer'
+      if (playHighlightConstructorId != null) return
       if (hoveredNodeId !== node.id) {
         hoveredNodeId = node.id
         hoveredConstructor = node.type === 'constructor' ? { id: node.id, label: node.label } : null
         if (hoveredConstructorTimeout) clearTimeout(hoveredConstructorTimeout)
         hoveredConstructorTimeout = null
-        const selectedNode = filterNodeId && simulation ? simulation.nodes().find((n) => n.id === filterNodeId) : null
-        const filteredManuId = (selectedNode?.type === 'constructor' ? selectedNode.id : null) || ''
-        const constructorsById = new Map(constructors.map((c) => [c.id, c]))
-        const conName = (cid) => constructorsById.get(cid)?.name ?? cid
-        const conColor = (cid) => constructorsById.get(cid)?.color ?? 'rgba(255,255,255,0.75)'
-        const fmtManu = (cid) => `<span class="tt-manu" style="color:${conColor(cid)}">${conName(cid)}</span>`
-        const rowClass = (cid) => (filteredManuId ? (cid === filteredManuId ? 'tooltip-highlight' : 'tooltip-dim') : '')
-        const limitRows = (rows, max = 9) => (rows.length <= max ? rows : [...rows.slice(0, max), [`__more__`, rows.length - max]])
-
-        const buildConstructorTooltip = () => {
-          const wins = node.wins ?? 0
-          const races = node.races ?? 0
-          const champs = node.champs ?? 0
-          const champChip = champs > 0 ? `<div class="tt-sub"><span class="gold">${champs}× Champion</span></div>` : ''
-          const html =
-            `<div class="tt-name">${node.label}</div>` +
-            champChip +
-            `<div class="tt-section tt-section-totals">` +
-              `<div class="tt-section-title">Totals</div>` +
-              `<div class="tt-kv">` +
-                `<div class="tt-k">Championships</div><div class="tt-v">${champs}</div>` +
-                `<div class="tt-k">Wins</div><div class="tt-v">${wins}</div>` +
-                `<div class="tt-k">Races</div><div class="tt-v">${races}</div>` +
-              `</div>` +
-            `</div>`
-          return { html, kind: 'constructor', accent: node.color || 'var(--accent)' }
-        }
-
-        const buildRiderTooltip = () => {
-          const wins = node.wins ?? 0
-          const total = node.totalRaces ?? 0
-          const champs = node.champs ?? 0
-          const champChip = champs > 0 ? `<div class="tt-sub"><span class="gold">${champs}× Champion</span></div>` : ''
-
-          const winsEntries = Object.entries(node.winsByConstructor || {})
-            .filter(([, w]) => Number(w) > 0)
-            .sort((a, b) => b[1] - a[1])
-          const racesEntries = Object.entries(node.racesByConstructor || {})
-            .filter(([, n]) => Number(n) > 0)
-            .sort((a, b) => b[1] - a[1])
-          const titlesEntries = Object.entries(node.champsByConstructor || {})
-            .filter(([, n]) => Number(n) > 0)
-            .sort((a, b) => b[1] - a[1])
-
-          const winsRows = limitRows(winsEntries).map(([cid, w]) =>
-            cid === '__more__'
-              ? `<div class="tt-row"><span class="tt-k">+${w} more</span><span class="tt-v"></span></div>`
-              : `<div class="tt-row ${rowClass(cid)}"><span>${fmtManu(cid)}</span><span class="tt-v">${w}</span></div>`
-          ).join('')
-          const racesRows = limitRows(racesEntries).map(([cid, n]) =>
-            cid === '__more__'
-              ? `<div class="tt-row"><span class="tt-k">+${n} more</span><span class="tt-v"></span></div>`
-              : `<div class="tt-row ${rowClass(cid)}"><span>${fmtManu(cid)}</span><span class="tt-v">${n}</span></div>`
-          ).join('')
-          const titlesRows = limitRows(titlesEntries, 7).map(([cid, n]) =>
-            cid === '__more__'
-              ? `<div class="tt-row"><span class="tt-k">+${n} more</span><span class="tt-v"></span></div>`
-              : `<div class="tt-row ${rowClass(cid)}"><span>${fmtManu(cid)}</span><span class="tt-v">${n}</span></div>`
-          ).join('')
-
-          const rodeForChampionConstructorIds = Object.entries(node.rodeForChampionConstructorByConstructor || {})
-            .filter(([, v]) => v === true)
-            .map(([cid]) => cid)
-
-          const rodeChampRows = limitRows(rodeForChampionConstructorIds.map((cid) => [cid, 1]), 7).map(([cid, n]) =>
-            cid === '__more__'
-              ? `<div class="tt-row"><span class="tt-k">+${n} more</span><span class="tt-v"></span></div>`
-              : `<div class="tt-row ${rowClass(cid)}"><span>${fmtManu(cid)}</span><span class="tt-v"></span></div>`
-          ).join('')
-
-          const maxSegments = 8
-          const buildStackedBar = (entries, totalVal) => {
-            if (!totalVal || !entries.length) return `<div class="tt-stacked-bar tt-stacked-bar-empty"></div>`
-            const shown = entries.length <= maxSegments ? entries : [...entries.slice(0, maxSegments - 1), ['__other__', entries.slice(maxSegments - 1).reduce((s, [, v]) => s + v, 0)]]
-            let remainder = 100
-            const segments = shown.map(([cid, v], i) => {
-              const isLast = i === shown.length - 1
-              const pct = isLast ? remainder : (totalVal > 0 ? Math.round((v / totalVal) * 1000) / 10 : 0)
-              if (!isLast) remainder -= pct
-              const color = cid === '__other__' ? 'rgba(255,255,255,0.2)' : conColor(cid)
-              const title = cid === '__other__' ? `Other: ${v}` : `${conName(cid)}: ${v}`
-              return `<span class="tt-stacked-segment" style="width:${pct}%;background:${color}" title="${title.replace(/"/g, '&quot;')}"></span>`
-            }).join('')
-            return `<div class="tt-stacked-bar">${segments}</div>`
-          }
-
-          const champBar = buildStackedBar(titlesEntries, champs)
-          const winsBar = buildStackedBar(winsEntries, wins)
-          const racesBar = buildStackedBar(racesEntries, total)
-
-          let html =
-            `<div class="tt-rider-section">` +
-            `<div class="tt-name">${node.label}</div>` +
-            champChip +
-            `</div>` +
-            `<div class="tt-section tt-section-totals">` +
-              `<div class="tt-section-title">Totals</div>` +
-              `<div class="tt-totals-rows">` +
-                `<div class="tt-total-row">` +
-                  `<div class="tt-total-kv"><span class="tt-k">Championships</span><span class="tt-v">${champs}</span></div>` +
-                  champBar +
-                `</div>` +
-                `<div class="tt-total-row">` +
-                  `<div class="tt-total-kv"><span class="tt-k">Wins</span><span class="tt-v">${wins}</span></div>` +
-                  winsBar +
-                `</div>` +
-                `<div class="tt-total-row">` +
-                  `<div class="tt-total-kv"><span class="tt-k">Races</span><span class="tt-v">${total}</span></div>` +
-                  racesBar +
-                `</div>` +
-              `</div>` +
-            `</div>`
-
-          if (winsEntries.length) {
-            html += `<div class="tt-section"><div class="tt-section-title">Wins by constructor</div><div class="tt-list">${winsRows}</div></div>`
-          }
-          if (racesEntries.length > 1) {
-            html += `<div class="tt-section"><div class="tt-section-title">Races by constructor</div><div class="tt-list">${racesRows}</div></div>`
-          }
-          if (titlesEntries.length) {
-            html += `<div class="tt-section"><div class="tt-section-title">Titles by constructor</div><div class="tt-list">${titlesRows}</div></div>`
-          }
-          if (rodeForChampionConstructorIds.length) {
-            html += `<div class="tt-section"><div class="tt-section-title">Rode for champion constructor</div><div class="tt-list">${rodeChampRows}</div></div>`
-          }
-
-          return { html, kind: 'rider', accent: champs > 0 ? 'var(--gold)' : 'var(--accent)' }
-        }
-
-        const tip = node.type === 'constructor' ? buildConstructorTooltip() : buildRiderTooltip()
+        const tip = getTooltipContent(node)
         const rect = canvasEl?.getBoundingClientRect()
         let anchorX = event.clientX
         let anchorY = event.clientY
         let avoidSegments = null
         let avoidRects = null
         if (rect && node.x != null && node.y != null && canvasEl?.width && canvasEl?.height) {
-          const [cx, cy] = zoomTransform.apply([node.x, node.y])
           const sx = rect.width / canvasEl.width
           const sy = rect.height / canvasEl.height
-          anchorX = rect.left + cx * sx
-          anchorY = rect.top + cy * sy
+          if (node.type === 'constructor') {
+            const outerR = getRacesRadius(node)
+            const [cx, cy] = zoomTransform.apply([node.x + outerR, node.y])
+            anchorX = rect.left + cx * sx + 2
+            anchorY = rect.top + cy * sy
+          } else {
+            const outerR = getNodeRadius(node)
+            const [cx, cy] = zoomTransform.apply([node.x + outerR, node.y])
+            anchorX = rect.left + cx * sx + 2
+            anchorY = rect.top + cy * sy
+          }
 
-          // Node bounding rect (in client px) so the tooltip never overlays the node
+          // Node bounding rect (in client px) so the tooltip never overlays the node (use node center, not anchor)
           const nodeR = node.type === 'constructor'
             ? Math.max(getNodeRadius(node), getRacesRadius(node))
             : getNodeRadius(node)
           const halfW = nodeR * zoomTransform.k * sx
           const halfH = nodeR * zoomTransform.k * sy
           const pad = 6
+          const [ncx, ncy] = zoomTransform.apply([node.x, node.y])
+          const nodeCenterX = rect.left + ncx * sx
+          const nodeCenterY = rect.top + ncy * sy
           avoidRects = [{
-            left: anchorX - halfW - pad,
-            top: anchorY - halfH - pad,
-            right: anchorX + halfW + pad,
-            bottom: anchorY + halfH + pad,
+            left: nodeCenterX - halfW - pad,
+            top: nodeCenterY - halfH - pad,
+            right: nodeCenterX + halfW + pad,
+            bottom: nodeCenterY + halfH + pad,
           }]
 
           // Connection segments (in client px) to help the tooltip avoid covering lines.
@@ -1348,6 +1654,7 @@
 
   function handleCanvasLeave() {
     if (draggingNode) return
+    if (playHighlightConstructorId != null) return
     hideTooltip()
     hoveredNodeId = null
     if (hoveredConstructorTimeout) clearTimeout(hoveredConstructorTimeout)
@@ -1423,16 +1730,7 @@
 
   function resetView() {
     if (!canvasEl) return
-    if (zoomBehavior) {
-      d3.select(canvasEl)
-        .transition().duration(500)
-        .call(zoomBehavior.transform, d3.zoomIdentity)
-    }
-    if (simulation) {
-      simulation.nodes().forEach(n => { n.fx = null; n.fy = null })
-      simulation.alpha(0.3).restart()
-    }
-    scheduleDraw()
+    zoomToScale(0.65)
   }
 
   function zoomToScale(scale) {
@@ -1478,7 +1776,7 @@
     filterNodeIdStore.set(null)
     filterNodeId = null
     connectedToFilter = null
-    applyConnectionStyles()
+    scheduleDraw()
   }
 
   let isFullscreen = $state(false)
@@ -1615,7 +1913,7 @@
     }))
     const riderNodes = riders.map(r => ({ ...r, type: 'rider' }))
     const allNodes = [...constructorNodes, ...riderNodes]
-    const edgeData = links.map(l => ({ source: l.source, target: l.target, lineStyle: l.lineStyle, teamType: l.teamType }))
+    const edgeData = effectiveLinks.map(l => ({ source: l.source, target: l.target, lineStyle: l.lineStyle }))
 
     zoomBehavior = d3.zoom().scaleExtent([0.2, 4])
       .filter((event) => {
@@ -1646,8 +1944,8 @@
     simulation = d3.forceSimulation(allNodes)
       .velocityDecay(0.62)
       .alphaDecay(0.045)
-      .force('link', d3.forceLink(edgeData).id(d => d.id).distance(90).strength(0.75))
-      .force('charge', d3.forceManyBody().strength(-280))
+      .force('link', d3.forceLink(edgeData).id(d => d.id).distance(56).strength(0.82))
+      .force('charge', d3.forceManyBody().strength(-165))
       .force('center', d3.forceCenter(W / 2, H / 2))
       .force('collision', d3.forceCollide().radius(d => d.type === 'constructor'
         ? Math.sqrt(Math.max(d.wins || 0, d.races || 0)) * CONSTRUCTOR_SCALE + 18 : 16))
@@ -1750,14 +2048,13 @@
                 </button>
               </header>
               <div class="net-panel-row net-panel-row-reset">
-                <span class="net-panel-row-label">Reset</span>
                 <button
                   type="button"
-                  class="net-btn net-btn-reset-filters"
+                  class="net-btn net-btn-reset-filters {hasAnyFilterApplied ? 'net-btn-reset-filters-pulse' : ''}"
                   disabled={!hasAnyFilterApplied}
                   onclick={resetAllFilters}
-                  aria-label="Reset all filters to show all data">
-                  Reset
+                  aria-label="Reset filters">
+                  Reset filters
                 </button>
               </div>
               <div class="net-panel-row net-panel-row-switch">
@@ -1803,66 +2100,66 @@
           <div class="net-panel-slider-block">
             <div class="net-panel-slider-title">Championships</div>
             <div class="net-wins-slider-row net-panel-slider-full">
-              <input type="number" class="net-slider-num" min={0} max={rangeMaxConstructorChamps} step="1" bind:value={constructorMinChamps}
+              <input type="number" class="net-slider-num" min={0} max={effectiveMaxConstructorChamps} step="1" bind:value={constructorMinChamps}
                 oninput={() => { if (Number(constructorMinChamps) > Number(constructorMaxChamps)) constructorMaxChamps = constructorMinChamps; tick().then(() => scheduleDraw()); }}
                 aria-label="Championships min" />
               <div class="net-wins-track-wrap" bind:this={constructorChampsTrackWrap} role="group" aria-label="Constructor championships range"
                 onmousemove={constructorChampsSliderMove} onmouseleave={() => constructorChampsMinOnTop = true}
                 class:min-on-top={constructorChampsMinOnTop} class:max-on-top={!constructorChampsMinOnTop}>
                 <div class="net-wins-track">
-                  <div class="net-wins-track-inner" style="left: {(Number(constructorMinChamps) / rangeMaxConstructorChamps) * 100}%; right: {(1 - Number(constructorMaxChamps) / rangeMaxConstructorChamps) * 100}%"></div>
-                  <input type="range" class="net-wins-thumb net-wins-thumb-min" min={0} max={rangeMaxConstructorChamps} step="1" bind:value={constructorMinChamps}
+                  <div class="net-wins-track-inner" style="left: {(Number(constructorMinChamps) / effectiveMaxConstructorChamps) * 100}%; right: {(1 - Number(constructorMaxChamps) / effectiveMaxConstructorChamps) * 100}%"></div>
+                  <input type="range" class="net-wins-thumb net-wins-thumb-min" min={0} max={effectiveMaxConstructorChamps} step="1" bind:value={constructorMinChamps}
                     oninput={() => { if (Number(constructorMinChamps) > Number(constructorMaxChamps)) constructorMaxChamps = constructorMinChamps; tick().then(() => scheduleDraw()); }} />
-                  <input type="range" class="net-wins-thumb net-wins-thumb-max" min={0} max={rangeMaxConstructorChamps} step="1" bind:value={constructorMaxChamps}
+                  <input type="range" class="net-wins-thumb net-wins-thumb-max" min={0} max={effectiveMaxConstructorChamps} step="1" bind:value={constructorMaxChamps}
                     oninput={() => { if (Number(constructorMaxChamps) < Number(constructorMinChamps)) constructorMinChamps = constructorMaxChamps; tick().then(() => scheduleDraw()); }} />
                 </div>
               </div>
-              <input type="number" class="net-slider-num" min={0} max={rangeMaxConstructorChamps} step="1" bind:value={constructorMaxChamps}
-                oninput={() => { if (Number(constructorMaxChamps) < Number(constructorMinChamps)) constructorMinChamps = constructorMaxChamps; tick().then(() => scheduleDraw()); }}
+              <input type="number" class="net-slider-num" min={0} max={effectiveMaxConstructorChamps} step="1" value={constructorMaxChamps}
+                oninput={(e) => { const v = parseInt(e.currentTarget?.value, 10); if (Number.isFinite(v)) { constructorMaxChamps = v; if (Number(constructorMaxChamps) < Number(constructorMinChamps)) constructorMinChamps = constructorMaxChamps; tick().then(() => scheduleDraw()); } }}
                 aria-label="Championships max" />
             </div>
           </div>
           <div class="net-panel-slider-block">
             <div class="net-panel-slider-title">Wins</div>
             <div class="net-wins-slider-row net-panel-slider-full">
-              <input type="number" class="net-slider-num" min={0} max={rangeMaxConstructorWins} step="1" bind:value={constructorMinWins}
+              <input type="number" class="net-slider-num" min={0} max={effectiveMaxConstructorWins} step="1" bind:value={constructorMinWins}
                 oninput={() => { if (Number(constructorMinWins) > Number(constructorMaxWins)) constructorMaxWins = constructorMinWins; tick().then(() => scheduleDraw()); }}
                 aria-label="Constructor wins min" />
               <div class="net-wins-track-wrap" bind:this={constructorWinsTrackWrap} role="group" aria-label="Constructor wins range"
                 onmousemove={constructorWinsSliderMove} onmouseleave={() => constructorWinsMinOnTop = true}
                 class:min-on-top={constructorWinsMinOnTop} class:max-on-top={!constructorWinsMinOnTop}>
                 <div class="net-wins-track">
-                  <div class="net-wins-track-inner" style="left: {(Number(constructorMinWins) / rangeMaxConstructorWins) * 100}%; right: {(1 - Number(constructorMaxWins) / rangeMaxConstructorWins) * 100}%"></div>
-                  <input type="range" class="net-wins-thumb net-wins-thumb-min" min={0} max={rangeMaxConstructorWins} step="1" bind:value={constructorMinWins}
+                  <div class="net-wins-track-inner" style="left: {(Number(constructorMinWins) / effectiveMaxConstructorWins) * 100}%; right: {(1 - Number(constructorMaxWins) / effectiveMaxConstructorWins) * 100}%"></div>
+                  <input type="range" class="net-wins-thumb net-wins-thumb-min" min={0} max={effectiveMaxConstructorWins} step="1" bind:value={constructorMinWins}
                     oninput={() => { if (Number(constructorMinWins) > Number(constructorMaxWins)) constructorMaxWins = constructorMinWins; tick().then(() => scheduleDraw()); }} />
-                  <input type="range" class="net-wins-thumb net-wins-thumb-max" min={0} max={rangeMaxConstructorWins} step="1" bind:value={constructorMaxWins}
+                  <input type="range" class="net-wins-thumb net-wins-thumb-max" min={0} max={effectiveMaxConstructorWins} step="1" bind:value={constructorMaxWins}
                     oninput={() => { if (Number(constructorMaxWins) < Number(constructorMinWins)) constructorMinWins = constructorMaxWins; tick().then(() => scheduleDraw()); }} />
               </div>
             </div>
-            <input type="number" class="net-slider-num" min={0} max={rangeMaxConstructorWins} step="1" bind:value={constructorMaxWins}
-              oninput={() => { if (Number(constructorMaxWins) < Number(constructorMinWins)) constructorMinWins = constructorMaxWins; tick().then(() => scheduleDraw()); }}
+            <input type="number" class="net-slider-num" min={0} max={effectiveMaxConstructorWins} step="1" value={constructorMaxWins}
+              oninput={(e) => { const v = parseInt(e.currentTarget?.value, 10); if (Number.isFinite(v)) { constructorMaxWins = v; if (Number(constructorMaxWins) < Number(constructorMinWins)) constructorMinWins = constructorMaxWins; tick().then(() => scheduleDraw()); } }}
               aria-label="Constructor wins max" />
             </div>
           </div>
           <div class="net-panel-slider-block">
             <div class="net-panel-slider-title">Races</div>
             <div class="net-wins-slider-row net-panel-slider-full">
-              <input type="number" class="net-slider-num" min={0} max={rangeMaxConstructorRaces} step="1" bind:value={constructorMinRaces}
+              <input type="number" class="net-slider-num" min={0} max={effectiveMaxConstructorRaces} step="1" bind:value={constructorMinRaces}
                 oninput={() => { if (Number(constructorMinRaces) > Number(constructorMaxRaces)) constructorMaxRaces = constructorMinRaces; tick().then(() => scheduleDraw()); }}
                 aria-label="Constructor races min" />
               <div class="net-wins-track-wrap" bind:this={constructorRacesTrackWrap} role="group" aria-label="Constructor races range"
                 onmousemove={constructorRacesSliderMove} onmouseleave={() => constructorRacesMinOnTop = true}
                 class:min-on-top={constructorRacesMinOnTop} class:max-on-top={!constructorRacesMinOnTop}>
                 <div class="net-wins-track">
-                  <div class="net-wins-track-inner" style="left: {(Number(constructorMinRaces) / rangeMaxConstructorRaces) * 100}%; right: {(1 - Number(constructorMaxRaces) / rangeMaxConstructorRaces) * 100}%"></div>
-                  <input type="range" class="net-wins-thumb net-wins-thumb-min" min={0} max={rangeMaxConstructorRaces} step="1" bind:value={constructorMinRaces}
+                  <div class="net-wins-track-inner" style="left: {(Number(constructorMinRaces) / effectiveMaxConstructorRaces) * 100}%; right: {(1 - Number(constructorMaxRaces) / effectiveMaxConstructorRaces) * 100}%"></div>
+                  <input type="range" class="net-wins-thumb net-wins-thumb-min" min={0} max={effectiveMaxConstructorRaces} step="1" bind:value={constructorMinRaces}
                     oninput={() => { if (Number(constructorMinRaces) > Number(constructorMaxRaces)) constructorMaxRaces = constructorMinRaces; tick().then(() => scheduleDraw()); }} />
-                  <input type="range" class="net-wins-thumb net-wins-thumb-max" min={0} max={rangeMaxConstructorRaces} step="1" bind:value={constructorMaxRaces}
+                  <input type="range" class="net-wins-thumb net-wins-thumb-max" min={0} max={effectiveMaxConstructorRaces} step="1" bind:value={constructorMaxRaces}
                     oninput={() => { if (Number(constructorMaxRaces) < Number(constructorMinRaces)) constructorMinRaces = constructorMaxRaces; tick().then(() => scheduleDraw()); }} />
               </div>
             </div>
-            <input type="number" class="net-slider-num" min={0} max={rangeMaxConstructorRaces} step="1" bind:value={constructorMaxRaces}
-              oninput={() => { if (Number(constructorMaxRaces) < Number(constructorMinRaces)) constructorMinRaces = constructorMaxRaces; tick().then(() => scheduleDraw()); }}
+            <input type="number" class="net-slider-num" min={0} max={effectiveMaxConstructorRaces} step="1" value={constructorMaxRaces}
+              oninput={(e) => { const v = parseInt(e.currentTarget?.value, 10); if (Number.isFinite(v)) { constructorMaxRaces = v; if (Number(constructorMaxRaces) < Number(constructorMinRaces)) constructorMinRaces = constructorMaxRaces; tick().then(() => scheduleDraw()); } }}
               aria-label="Constructor races max" />
             </div>
           </div>
@@ -1881,32 +2178,32 @@
           </label>
           <label class="net-panel-row net-panel-row-switch net-switch-row">
             <span class="net-switch net-panel-row-control" class:on={filterRodeForNManufacturers}>
-              <input type="checkbox" class="net-switch-input" bind:checked={filterRodeForNManufacturers} aria-label="Rode for N or more manufacturers" />
+              <input type="checkbox" class="net-switch-input" bind:checked={filterRodeForNManufacturers} aria-label="Rode for N or more constructors" />
               <span class="net-switch-track"><span class="net-switch-thumb"></span></span>
             </span>
             <span class="net-panel-row-label">Rode for <input type="number" class="net-filter-n-inline" min="1" max={10} bind:value={riderFilterN}
-              aria-label="Minimum number of manufacturers"
-              disabled={!filterRodeForNManufacturers} />+ manufacturers ({rodeForNCount})</span>
+              aria-label="Minimum number of constructors"
+              disabled={!filterRodeForNManufacturers} /> const. ({rodeForNCount})</span>
           </label>
           <div class="net-panel-slider-block">
             <div class="net-panel-slider-title">Wins</div>
             <div class="net-wins-slider-row net-panel-slider-full">
-              <input type="number" class="net-slider-num" min={0} max={rangeMaxWins} step="1" bind:value={winsMin}
+              <input type="number" class="net-slider-num" min={0} max={effectiveMaxWins} step="1" bind:value={winsMin}
                 oninput={() => { if (Number(winsMin) > Number(winsMax)) winsMax = winsMin; tick().then(() => scheduleDraw()); }}
                 aria-label="Rider wins min" />
               <div class="net-wins-track-wrap" bind:this={winsTrackWrap} role="group" aria-label="Wins range"
                 onmousemove={winsSliderMove} onmouseleave={() => winsSliderMinOnTop = true}
                 class:min-on-top={winsSliderMinOnTop} class:max-on-top={!winsSliderMinOnTop}>
                 <div class="net-wins-track">
-                  <div class="net-wins-track-inner" style="left: {(Number(winsMin) / rangeMaxWins) * 100}%; right: {(1 - Number(winsMax) / rangeMaxWins) * 100}%"></div>
-                  <input type="range" class="net-wins-thumb net-wins-thumb-min" min={0} max={rangeMaxWins} step="1" bind:value={winsMin}
+                  <div class="net-wins-track-inner" style="left: {(Number(winsMin) / effectiveMaxWins) * 100}%; right: {(1 - Number(winsMax) / effectiveMaxWins) * 100}%"></div>
+                  <input type="range" class="net-wins-thumb net-wins-thumb-min" min={0} max={effectiveMaxWins} step="1" bind:value={winsMin}
                     oninput={() => { if (Number(winsMin) > Number(winsMax)) winsMax = winsMin; tick().then(() => scheduleDraw()); }} />
-                  <input type="range" class="net-wins-thumb net-wins-thumb-max" min={0} max={rangeMaxWins} step="1" bind:value={winsMax}
+                  <input type="range" class="net-wins-thumb net-wins-thumb-max" min={0} max={effectiveMaxWins} step="1" bind:value={winsMax}
                     oninput={() => { if (Number(winsMax) < Number(winsMin)) winsMin = winsMax; tick().then(() => scheduleDraw()); }} />
                 </div>
               </div>
-              <input type="number" class="net-slider-num" min={0} max={rangeMaxWins} step="1" bind:value={winsMax}
-                oninput={() => { if (Number(winsMax) < Number(winsMin)) winsMin = winsMax; tick().then(() => scheduleDraw()); }}
+              <input type="number" class="net-slider-num" min={0} max={effectiveMaxWins} step="1" value={winsMax}
+                oninput={(e) => { const v = parseInt(e.currentTarget?.value, 10); if (Number.isFinite(v)) { winsMax = v; if (Number(winsMax) < Number(winsMin)) winsMin = winsMax; tick().then(() => scheduleDraw()); } }}
                 aria-label="Rider wins max" />
             </div>
           </div>
@@ -1920,6 +2217,16 @@
             <span class="net-switch-track"><span class="net-switch-thumb"></span></span>
           </span>
           <span class="net-switch-label net-panel-row-label">Exclude zero finishes ({excludeZeroFinishesExcludedCount})</span>
+        </label>
+      </div>
+
+      <div class="net-panel-section net-panel-section-sub">
+        <label class="net-panel-row net-panel-row-switch net-switch-row net-panel-row-wide">
+          <span class="net-switch net-panel-row-control" class:on={displayOnlyTimeframeConnections}>
+            <input type="checkbox" id="net-display-only-timeframe-connections" class="net-switch-input" bind:checked={displayOnlyTimeframeConnections} aria-label="Display only connections within the selected year range" />
+            <span class="net-switch-track"><span class="net-switch-thumb"></span></span>
+          </span>
+          <span class="net-switch-label net-panel-row-label">Display only timeframe related connections</span>
         </label>
       </div>
 
@@ -2115,50 +2422,29 @@
             </div>
           </section>
           <section class="net-legend-section">
-            <h3 class="net-legend-section-title">Team type (opacity)</h3>
-            <div class="net-legend-row">
-              <svg class="net-legend-preview net-legend-line" width="48" height="12" viewBox="0 0 48 12" fill="none">
-                <line x1="2" y1="6" x2="46" y2="6" stroke="rgba(255,255,255,0.55)" stroke-width="1"/>
-              </svg>
-              <div class="net-legend-text">
-                <span class="net-legend-label">Full opacity</span>
-                <span class="net-legend-desc">Rode for constructor as factory team only</span>
-              </div>
-            </div>
-            <div class="net-legend-row">
-              <svg class="net-legend-preview net-legend-line" width="48" height="12" viewBox="0 0 48 12" fill="none">
-                <line x1="2" y1="6" x2="46" y2="6" stroke="rgba(255,255,255,0.44)" stroke-width="1"/>
-              </svg>
-              <div class="net-legend-text">
-                <span class="net-legend-label">Medium opacity</span>
-                <span class="net-legend-desc">Rode for constructor as both factory and privateer</span>
-              </div>
-            </div>
-            <div class="net-legend-row">
-              <svg class="net-legend-preview net-legend-line" width="48" height="12" viewBox="0 0 48 12" fill="none">
-                <line x1="2" y1="6" x2="46" y2="6" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
-              </svg>
-              <div class="net-legend-text">
-                <span class="net-legend-label">Dimmed</span>
-                <span class="net-legend-desc">Rode for constructor as privateer only</span>
-              </div>
-            </div>
-          </section>
-          <section class="net-legend-section">
             <h3 class="net-legend-section-title">Node types</h3>
-            <div class="net-legend-row">
-              <svg class="net-legend-preview" width="32" height="32" viewBox="0 0 32 32">
+            <div class="net-legend-row net-legend-constructor-row">
+              <svg class="net-legend-constructor-preview" viewBox="0 0 220 90" aria-hidden="true">
+                <!-- Constructor node (left): center at (50, 45), outer r=24, inner r=15 -->
                 <polygon
-                  points="16,6 25,11 25,21 16,26 7,21 7,11"
+                  points="50,21 74,33 74,57 50,69 26,57 26,33"
+                  fill="rgba(96,128,144,0.6)"
+                  stroke="#2a0c62"
+                  stroke-width="2"
+                />
+                <polygon
+                  points="50,30 65,37 65,53 50,60 35,53 35,37"
                   fill="#608090"
                   stroke="#2a0c62"
                   stroke-width="1.5"
                 />
+                <text x="50" y="45" text-anchor="middle" dominant-baseline="central" fill="#ffffff" font-size="11" font-family="var(--font-mono), monospace">5</text>
+                <!-- Labels (separate lines) -->
+                <text x="92" y="28" fill="var(--muted2)" font-size="1em" font-family="var(--font-mono), monospace">Outer hexagon = total races</text>
+                <text x="92" y="45" fill="var(--muted2)" font-size="1em" font-family="var(--font-mono), monospace">Inner hexagon = total wins</text>
+                <text x="92" y="62" fill="var(--muted2)" font-size="1em" font-family="var(--font-mono), monospace">Number = constructor championships</text>
+                <text x="92" y="76" fill="var(--muted2)" font-size="1em" font-family="var(--font-mono), monospace">Color = brand</text>
               </svg>
-              <div class="net-legend-text">
-                <span class="net-legend-label">Hexagon</span>
-                <span class="net-legend-desc">Constructor — size reflects total championships, color is brand</span>
-              </div>
             </div>
             <div class="net-legend-row">
               <svg class="net-legend-preview" width="32" height="32" viewBox="0 0 32 32">
@@ -2274,6 +2560,18 @@
     min-height: 0;
     min-width: 260px;
   }
+  .net-filter-panel > * {
+    margin-bottom: 5px;
+  }
+  .net-filter-panel > *:last-child {
+    margin-bottom: 0;
+  }
+  .net-filter-panel .net-panel-section > * {
+    margin-bottom: 5px;
+  }
+  .net-filter-panel .net-panel-section > *:last-child {
+    margin-bottom: 0;
+  }
 
   .net-filter-panel-header {
     display: flex;
@@ -2301,13 +2599,18 @@
     flex-wrap: nowrap;
   }
   .net-switch-row {
+    flex-direction: row-reverse;
     justify-content: flex-start;
     gap: 10px;
-    text-align: left;
     cursor: pointer;
   }
+  .net-switch-row .net-panel-row-label {
+    min-width: 0;
+    text-align: left;
+  }
   .net-switch-row .net-panel-row-control {
-    margin-left: 0;
+    flex-shrink: 0;
+    margin-left: auto;
   }
   .net-panel-row-label {
     flex: 0 1 auto;
@@ -2336,6 +2639,10 @@
     font-size: 0.65rem;
     color: var(--text2);
     font-weight: 500;
+  }
+  .net-slider-max {
+    color: var(--text3, rgba(255, 255, 255, 0.45));
+    font-weight: 400;
   }
   .net-panel-slider-full {
     width: 100%;
@@ -2467,6 +2774,9 @@
     align-items: stretch;
     gap: 0.35rem;
   }
+  .net-btn.net-btn-reset-filters {
+    display: block;
+  }
   .net-btn-reset-filters {
     font-size: 0.7rem;
     padding: 0.3rem 0.5rem;
@@ -2474,6 +2784,7 @@
     border: 1px solid var(--border2);
     color: var(--text2);
     width: 100%;
+    text-align: center;
   }
   .net-btn-reset-filters:hover:not(:disabled) {
     border-color: color-mix(in srgb, var(--cyan) 70%, transparent);
@@ -2482,6 +2793,13 @@
   .net-btn-reset-filters:disabled {
     opacity: 0.5;
     cursor: not-allowed;
+  }
+  @keyframes reset-filters-border-pulse {
+    0%, 100% { border-color: var(--border2); }
+    50% { border-color: color-mix(in srgb, var(--cyan) 80%, transparent); }
+  }
+  .net-btn-reset-filters-pulse {
+    animation: reset-filters-border-pulse 1.5s ease-in-out infinite;
   }
 
   .net-panel-type-filter {
@@ -2734,6 +3052,9 @@
     border-color: var(--muted2);
   }
 
+  .net-switch-label {
+    text-align: left;
+  }
   .net-panel-row-wide .net-switch-label {
     font-size: 0.65rem;
     color: var(--muted2);
@@ -2837,14 +3158,15 @@
   .net-legend-modal {
     position: fixed;
     left: 1rem;
-    bottom: 3.5rem;
+    top: 1rem;
+    bottom: 9rem; /* above Legend button (chart bottom-left at 1rem + button height) */
     z-index: 101;
     width: min(340px, calc(100vw - 2rem));
-    max-height: min(75vh, 420px);
-    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
     background: var(--panel2);
     border: 1px solid var(--border2);
-    border-left: 3px solid #c9a84c;
     border-radius: 4px;
     font-family: var(--font-mono), monospace;
     color: var(--text2);
@@ -2852,6 +3174,7 @@
   }
 
   .net-legend-modal-header {
+    flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -2864,8 +3187,8 @@
     margin: 0;
     font-size: 0.7rem;
     font-weight: 600;
-    letter-spacing: 0.12em;
-    color: #c9a84c;
+    letter-spacing: 0.02em;
+    color: var(--text);
   }
 
   .net-legend-modal-close {
@@ -2885,12 +3208,16 @@
   }
 
   .net-legend-modal-close:hover {
-    color: #c9a84c;
+    background: var(--panel);
     border-color: var(--border2);
+    color: var(--text);
   }
 
   .net-legend-modal-body {
+    flex: 1;
+    overflow-y: auto;
     padding: 0.75rem;
+    font-size: 0.7rem;
   }
 
   .net-legend-section {
@@ -2903,7 +3230,7 @@
 
   .net-legend-section-title {
     margin: 0 0 0.5rem 0;
-    font-size: 0.58rem;
+    font-size: 0.7rem;
     font-weight: 600;
     letter-spacing: 0.08em;
     color: var(--muted2);
@@ -2924,6 +3251,18 @@
     flex-shrink: 0;
   }
 
+  .net-legend-constructor-row {
+    display: block;
+    margin-bottom: 0.75rem;
+  }
+
+  .net-legend-constructor-preview {
+    display: block;
+    width: 100%;
+    max-width: 14rem;
+    height: auto;
+  }
+
   .net-legend-line {
     margin-top: 4px;
   }
@@ -2936,12 +3275,12 @@
   }
 
   .net-legend-label {
-    font-size: 0.62rem;
+    font-size: 0.7rem;
     color: var(--text2);
   }
 
   .net-legend-desc {
-    font-size: 0.56rem;
+    font-size: 0.7rem;
     color: var(--muted2);
     line-height: 1.35;
   }

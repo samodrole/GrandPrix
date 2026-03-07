@@ -56,7 +56,7 @@
     flex: 1;
     display: flex;
     flex-direction: column;
-    padding: 1.5rem 2.5rem 6rem;
-    overflow-y: auto;
+    min-height: 0;
+    overflow: hidden;
   }
 </style>

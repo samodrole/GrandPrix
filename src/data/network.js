@@ -9,7 +9,7 @@ import rawDataset from './motogp_dataset.json'
 import { slug } from './slug.js'
 
 const mainDataset = Array.isArray(rawDataset) ? rawDataset : (rawDataset.seasons || [])
-import { constructors, getConstructorsForYearRange } from './constructors.js'
+import { constructors, getConstructorsForYearRange, getConstructorsForYearRangeWithHistoricalStats, MIN_YEAR } from './constructors.js'
 
 function riderId (name) {
   if (!name || typeof name !== 'string') return 'r_unknown'
@@ -224,6 +224,85 @@ export function getNetworkForYearRange (minYear, maxYear) {
   const cidSet = new Set(constructorList.map(c => c.id))
   const getRiders = (constructorId) => getRidersForConstructor(constructorId, filtered, cidSet)
   return { riders: r, links: l, getRidersForConstructor: getRiders }
+}
+
+/** Same as getNetworkForYearRange but each link gets a .years array (years in [minYear, maxYear] when that rider rode for that constructor). */
+export function getNetworkForYearRangeWithLinkYears (minYear, maxYear) {
+  const { riders: r, links: l, getRidersForConstructor: getRiders } = getNetworkForYearRange(minYear, maxYear)
+  const riderById = new Map(r.map(rid => [rid.id, rid]))
+  const linksWithYears = l.map(link => {
+    const riderId = typeof link.source === 'object' ? link.source.id : link.source
+    const cid = typeof link.target === 'object' ? link.target.id : link.target
+    const rider = riderById.get(riderId)
+    const label = rider ? rider.label : ''
+    const allYears = getRiderSeasonsWithConstructor(label, cid)
+    const years = allYears.filter(y => y >= minYear && y <= maxYear)
+    return { ...link, years }
+  })
+  return { riders: r, links: linksWithYears, getRidersForConstructor: getRiders }
+}
+
+/**
+ * Network for [minYear, maxYear] (who appears and which links) but rider/constructor stats
+ * (championships, wins, races) are from all history up to maxYear [MIN_YEAR, maxYear].
+ * Links include .years in [minYear, maxYear] for timeline/play.
+ * linksAllHistorical: same nodes, but every rider–constructor link that ever existed (full .years).
+ */
+export function getNetworkForYearRangeWithLinkYearsAndHistoricalStats (minYear, maxYear) {
+  const rangeNetwork = getNetworkForYearRangeWithLinkYears(minYear, maxYear)
+  const constructorList = getConstructorsForYearRangeWithHistoricalStats(minYear, maxYear)
+  const datasetStats = mainDataset.filter((s) => s.year >= MIN_YEAR && s.year <= maxYear)
+  const { riders: rFull, links: lFull } = buildNetwork(datasetStats, constructorList)
+  const linkKey = (l) => `${typeof l.source === 'object' ? l.source.id : l.source}-${typeof l.target === 'object' ? l.target.id : l.target}`
+  const yearsByKey = new Map(rangeNetwork.links.map((l) => [linkKey(l), l.years]))
+  const keysInRange = new Set(yearsByKey.keys())
+  const filteredLinks = lFull
+    .filter((l) => keysInRange.has(linkKey(l)))
+    .map((l) => ({ ...l, years: yearsByKey.get(linkKey(l)) }))
+  const riderIdsInRange = new Set(filteredLinks.map((l) => (typeof l.source === 'object' ? l.source.id : l.source)))
+  const filteredRiders = rFull.filter((r) => riderIdsInRange.has(r.id))
+  const rangeRiderById = new Map(rangeNetwork.riders.map((r) => [r.id, r]))
+  const ridersWithInRangeStats = filteredRiders.map((r) => {
+    const rr = rangeRiderById.get(r.id)
+    return {
+      ...r,
+      winsInRange: rr?.wins ?? 0,
+      champsInRange: rr?.champs ?? 0,
+      totalRacesInRange: rr?.totalRaces ?? 0,
+      winsByConstructorInRange: rr?.winsByConstructor ?? {},
+      champsByConstructorInRange: rr?.champsByConstructor ?? {},
+      racesByConstructorInRange: rr?.racesByConstructor ?? {},
+    }
+  })
+  const cidSet = new Set(constructorList.map((c) => c.id))
+  const riderById = new Map(ridersWithInRangeStats.map((r) => [r.id, r]))
+  // All historical links: same rider/constructor set, but every rider–constructor pair that ever existed (full .years)
+  const lFullAllYears = buildNetwork(mainDataset, constructorList).links
+  const linksAllHistorical = lFullAllYears
+    .filter((l) => {
+      const rid = typeof l.source === 'object' ? l.source.id : l.source
+      const cid = typeof l.target === 'object' ? l.target.id : l.target
+      return riderIdsInRange.has(rid) && cidSet.has(cid)
+    })
+    .map((l) => {
+      const riderId = typeof l.source === 'object' ? l.source.id : l.source
+      const cid = typeof l.target === 'object' ? l.target.id : l.target
+      const rider = riderById.get(riderId)
+      const allYears = getRiderSeasonsWithConstructor(rider?.label ?? '', cid)
+      return { ...l, years: allYears }
+    })
+  // Links up to max year: same set but .years capped at maxYear; only include if they rode together in some year <= maxYear
+  const linksUpToMaxYear = linksAllHistorical
+    .map((l) => ({ ...l, years: (l.years || []).filter((y) => y <= maxYear) }))
+    .filter((l) => l.years.length > 0)
+  const getRiders = (constructorId) => getRidersForConstructor(constructorId, datasetStats, cidSet)
+  return {
+    riders: ridersWithInRangeStats,
+    links: filteredLinks,
+    linksAllHistorical,
+    linksUpToMaxYear,
+    getRidersForConstructor: getRiders,
+  }
 }
 
 export { riders, links, getRidersForConstructor }

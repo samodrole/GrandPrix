@@ -10,6 +10,17 @@ export const cardFilter = writable('all')
 export const yearMin = writable(null) // set on init to MIN_YEAR
 export const yearMax = writable(null) // set on init to CURRENT_YEAR
 
+/** Incremented when timeline "Reset Time" is used; NetworkGraph resets its sliders to full range. */
+export const timeRangeResetTrigger = writable(0)
+
+/** Timeline play mode: when active, graph uses full range data and only display year changes for show/hide. */
+export const timelinePlay = writable({
+  active: false,
+  year: null,
+  rangeStart: null,
+  rangeEnd: null
+})
+
 /** Tooltip state */
 export const tooltip = writable({
   visible: false,
@@ -38,9 +49,4 @@ export function showTooltip(html, event, opts = {}) {
 /** Helper to hide tooltip */
 export function hideTooltip() {
   tooltip.update(t => ({ ...t, visible: false }))
-}
-
-/** Move tooltip (on mousemove) */
-export function moveTooltip(event) {
-  tooltip.update(t => ({ ...t, x: event.clientX, y: event.clientY }))
 }

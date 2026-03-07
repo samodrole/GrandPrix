@@ -25,7 +25,7 @@
     {/each}
   </nav>
 
-  <div class="nav-right">500cc / MOTOGP · 1949–2025</div>
+  <div class="nav-right">500cc / MOTOGP · 1949–2025 | <a href="https://samodrole.com" target="_blank" rel="noopener noreferrer">Created by SamoDrole.</a></div>
 </header>
 
 <style>
@@ -38,7 +38,7 @@
     gap: 1.5rem;
     padding: 0 2rem;
     min-height: 3.25rem;
-    background: var(--bg2);
+    background: var(--bg2-65);
     border-bottom: 1px solid var(--border);
   }
 
@@ -120,5 +120,14 @@
     font-size: 0.52rem;
     color: var(--muted);
     letter-spacing: 0.15em;
+  }
+
+  .nav-right a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .nav-right a:hover {
+    text-decoration: underline;
   }
 </style>

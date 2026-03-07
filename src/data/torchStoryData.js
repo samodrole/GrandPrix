@@ -119,4 +119,166 @@ export function getConstructorWinsMotoGPEra() {
     .sort((a, b) => b.wins - a.wins)
 }
 
+/**
+ * Story 1: Wins per year by nation 1949–1957. Returns { year, British, Italian, Other }.
+ */
+export function getWinsByNation1949_1957() {
+  const range = seasonsInRange(1949, 1957)
+  return range.map((s) => {
+    const buckets = { British: 0, Italian: 0, Other: 0 }
+    for (const c of s.constructors || []) {
+      const nat = getNationality(c.name)
+      const w = c.wins || 0
+      if (nat in buckets) buckets[nat] += w
+      else buckets.Other += w
+    }
+    return { year: s.year, ...buckets }
+  })
+}
+
+const ITALIAN_WAR_NAMES = ['Gilera', 'MV Agusta', 'Moto Guzzi']
+
+/**
+ * Story 1: Wins per constructor per season 1953–1957. Returns { year, constructors: { [name]: wins } }.
+ */
+export function getConstructorWinsPerSeason1953_1957() {
+  const range = seasonsInRange(1953, 1957)
+  return range.map((s) => {
+    const constructors = /** @type {Record<string, number>} */ ({})
+    for (const c of s.constructors || []) {
+      const w = c.wins || 0
+      if (w > 0) constructors[c.name] = w
+    }
+    return { year: s.year, constructors }
+  })
+}
+
+/**
+ * Story 2: All constructor wins per season 1958–1973 for streamgraph/stacked bar.
+ * Returns array of { year, ...constructorWins } and list of constructor names.
+ */
+export function getAllConstructorWinsPerSeason1958_1973() {
+  const range = seasonsInRange(1958, 1973)
+  const names = new Set(/** @type {string[]} */ ([]))
+  const rows = range.map((s) => {
+    const row = /** @type {Record<string, number>} */ { year: s.year }
+    for (const c of s.constructors || []) {
+      const w = c.wins || 0
+      if (w > 0) {
+        names.add(c.name)
+        row[c.name] = w
+      }
+    }
+    return row
+  })
+  return { data: rows, constructorNames: Array.from(names) }
+}
+
+/**
+ * Story 2: MV Agusta vs others (1958–1967). Returns { year, mvAgusta, others }.
+ */
+export function getMVvsOthers1958_1967() {
+  const range = seasonsInRange(1958, 1967)
+  return range.map((s) => {
+    let mvAgusta = 0
+    let total = 0
+    for (const c of s.constructors || []) {
+      const w = c.wins || 0
+      total += w
+      if (c.name === 'MV Agusta') mvAgusta += w
+    }
+    return { year: s.year, mvAgusta, others: total - mvAgusta }
+  })
+}
+
+const JAPANESE_NAMES = ['Honda', 'Yamaha', 'Suzuki', 'Kawasaki']
+
+/**
+ * 500cc two-stroke in premier class: Japanese factories from 1974. Four-stroke: everyone else + pre-1974.
+ */
+function isTwoStroke(constructorName, year) {
+  if (year >= 1974 && JAPANESE_NAMES.includes(constructorName)) return true
+  return false
+}
+
+/**
+ * Story 3: Four-stroke vs two-stroke wins 1970–1978 (inferred from constructor + year).
+ */
+export function getFourStrokeVsTwoStrokeWins1970_1978() {
+  const range = seasonsInRange(1970, 1978)
+  return range.map((s) => {
+    let fourStroke = 0
+    let twoStroke = 0
+    for (const c of s.constructors || []) {
+      const w = c.wins || 0
+      if (isTwoStroke(c.name, s.year)) twoStroke += w
+      else fourStroke += w
+    }
+    return { year: s.year, fourStroke, twoStroke }
+  })
+}
+
+/**
+ * Story 3: Honda, Yamaha, Suzuki, Kawasaki wins per season 1974–2001.
+ * Returns { data: { year, Honda, Yamaha, Suzuki, Kawasaki }[], names }.
+ */
+export function getJapaneseConstructorWinsPerSeason1974_2001() {
+  const range = seasonsInRange(1974, 2001)
+  const data = range.map((s) => {
+    const row = { year: s.year, Honda: 0, Yamaha: 0, Suzuki: 0, Kawasaki: 0 }
+    for (const c of s.constructors || []) {
+      const w = c.wins || 0
+      if (w > 0 && JAPANESE_NAMES.includes(c.name)) row[c.name] = w
+    }
+    return row
+  })
+  return { data, names: JAPANESE_NAMES }
+}
+
+/**
+ * Story 4: Per-season wins per constructor 2002–present. For horizontal bar or dot plot.
+ * Returns { data: { year, constructors: { [name]: wins } }[], constructorNames }.
+ */
+export function getMotoGPConstructorWinsPerSeason2002() {
+  const currentYear = seasons.length ? Math.max(...seasons.map((s) => s.year)) : 2025
+  const range = seasonsInRange(2002, currentYear)
+  const constructorNames = new Set(/** @type {string[]} */ ([]))
+  const data = range.map((s) => {
+    const constructors = /** @type {Record<string, number>} */ ({})
+    for (const c of s.constructors || []) {
+      const w = c.wins || 0
+      if (w > 0) {
+        constructors[c.name] = w
+        constructorNames.add(c.name)
+      }
+    }
+    return { year: s.year, constructors }
+  })
+  return { data, constructorNames: Array.from(constructorNames) }
+}
+
+/**
+ * Story 4: Wins share per constructor per season 2015–present (proxy for points share).
+ * Returns { data: { year, shares: { [name]: 0..1 } }[] }.
+ */
+export function getConstructorWinsSharePerSeason2015() {
+  const currentYear = seasons.length ? Math.max(...seasons.map((s) => s.year)) : 2025
+  const range = seasonsInRange(2015, currentYear)
+  const data = range.map((s) => {
+    let total = 0
+    const wins = /** @type {Record<string, number>} */ ({})
+    for (const c of s.constructors || []) {
+      const w = c.wins || 0
+      wins[c.name] = w
+      total += w
+    }
+    const shares = /** @type {Record<string, number>} */ ({})
+    for (const [name, w] of Object.entries(wins)) {
+      shares[name] = total > 0 ? w / total : 0
+    }
+    return { year: s.year, shares, total }
+  })
+  return data
+}
+
 export { getNationality, getNationalityColor } from './torchNationality.js'

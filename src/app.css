@@ -4,52 +4,54 @@
    ═══════════════════════════════════════════════════════════════ */
 
 :root {
-  /* Palette — monochrome */
-  --neutral-dark:   #000000;
-  --primary-dark:   #e0e0e0;
+  /* Palette — monochrome (2x contrast) */
+  --neutral-dark:   #050505;
+  --primary-dark:   #f0f0f0;
   --primary-light:  #ffffff;
-  --neutral-light:  #F6EEEE;
+  --neutral-light:  #ffffff;
 
   /* Backgrounds */
   --bg:           var(--neutral-dark);
-  --bg2:          #0a0a0a;
-  --panel:        #0d0d0d;
-  --panel2:        #141414;
-  --grid-overlay: rgba(255, 255, 255, 0.06);
+  --bg2:          #050505;
+  --bg2-65:          hsla(0, 0%, 2%, 65%);
+  --panel:        #070707;
+  --panel2:        #0a0a0a;
+  --grid-overlay: rgba(255, 255, 255, 0.12);
 
   /* Borders & structure */
-  --border:       rgba(255, 255, 255, 0.1);
-  --border2:      rgba(255, 255, 255, 0.18);
-  --divider:      rgba(255, 255, 255, 0.2);
+  --border:       rgba(255, 255, 255, 0.2);
+  --border2:      rgba(255, 255, 255, 0.36);
+  --divider:      rgba(255, 255, 255, 0.4);
 
   /* Accent — gray/white */
   --accent:       var(--primary-dark);
-  --accent-dim:   rgba(255, 255, 255, 0.5);
+  --accent-dim:   rgba(255, 255, 255, 0.8);
 
   /* Links / active — same as accent */
   --cyan:         var(--primary-dark);
   --cyan2:        #ffffff;
-  --cyan-dim:     rgba(255, 255, 255, 0.4);
+  --cyan-dim:     rgba(255, 255, 255, 0.8);
   --orange:       var(--primary-dark);
-  --orange2:      rgba(255, 255, 255, 0.7);
-  --orange-dim:   rgba(255, 255, 255, 0.35);
+  --orange2:      rgba(255, 255, 255, 0.95);
+  --orange-dim:   rgba(255, 255, 255, 0.7);
 
   /* Text */
   --text:         var(--neutral-light);
-  --text2:        rgba(246, 238, 238, 0.85);
-  --muted:        rgba(246, 238, 238, 0.55);
-  --muted2:       rgba(246, 238, 238, 0.75);
+  --text2:        rgba(255, 255, 255, 0.95);
+  --muted:        rgba(255, 255, 255, 0.75);
+  --muted2:       rgba(255, 255, 255, 0.9);
 
   /* Status — monochrome */
   --gold:         var(--primary-dark);
-  --gold-dim:     rgba(255, 255, 255, 0.35);
-  --green:        rgba(255, 255, 255, 0.7);
-  --red:          rgba(255, 255, 255, 0.6);
+  --gold-dim:     rgba(255, 255, 255, 0.7);
+  --green:        rgba(255, 255, 255, 0.95);
+  --red:          rgba(255, 255, 255, 0.9);
 
   /* Typography — Cyberpunk Blue stack */
   --font-display: 'Space Mono', 'Courier New', monospace;
   --font-mono:    'Space Mono', 'Courier New', monospace;
   --font-body:    'Inter', 'Segoe UI', system-ui, sans-serif;
+  --font-story-title: 'DM Serif Display', Georgia, serif;
 }
 
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -76,7 +78,7 @@ a:hover { text-decoration: underline; }
 ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
 
 ::selection {
-  background: rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.5);
   color: var(--text);
 }
 

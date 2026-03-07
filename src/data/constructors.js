@@ -11,38 +11,38 @@ import { slug } from './slug.js'
 /** Seasons array: support both { seasons: [...] } and raw array. */
 const mainDataset = Array.isArray(rawDataset) ? rawDataset : (rawDataset.seasons || [])
 
-/** Display meta for constructors: country (ISO), color (hex fill), colorDark (hex for stroke/label). Id must match slug from name. */
+/** Display meta for constructors: country (ISO), color (hex fill), colorDark (hex for stroke/label). 5x contrast. */
 const CONSTRUCTOR_META = {
-  ajs:            { country: 'UK',  color: '#4B7A4A', colorDark: '#274226' },
-  aprilia:        { country: 'ITA', color: '#E20714', colorDark: '#7c040b' },
-  bmw:            { country: 'GER', color: '#0066b1', colorDark: '#003d6b' },
-  bsa:            { country: 'UK',  color: '#c8102e', colorDark: '#7a0a1c' },
-  bianchi:        { country: 'ITA', color: '#50c8a7', colorDark: '#2c6e5c' },
-  bitza:          { country: 'UK',  color: '#607080', colorDark: '#304050' },
-  cagiva:         { country: 'ITA', color: '#8b0002', colorDark: '#610001' },
-  dkw:            { country: 'GER', color: '#708090', colorDark: '#404850' },
-  ducati:         { country: 'ITA', color: '#CC1D21', colorDark: '#7A0D10' },
-  gilera:         { country: 'ITA', color: '#D4AF37', colorDark: '#8B6914' },
-  honda:          { country: 'JPN', color: '#CC0000', colorDark: '#8B0000' },
-  horex:          { country: 'GER', color: '#5a6a7a', colorDark: '#304050' },
-  husqvarna:      { country: 'SWE', color: '#1e2c4d', colorDark: '#151f36' },
-  kawasaki:       { country: 'JPN', color: '#69BD27', colorDark: '#3a6815' },
-  konig:          { country: 'GER', color: '#dd8606', colorDark: '#7a4a03' },
-  ktm:            { country: 'AUT', color: '#FF6600', colorDark: '#8c3800' },
-  matchless:      { country: 'UK',  color: '#e8001c', colorDark: '#80000f' },
-  motoguzzi:      { country: 'ITA', color: '#7a4f2e', colorDark: '#4a3020' },
-  mv:             { country: 'ITA', color: '#B3001B', colorDark: '#6B0010', strokeColor: '#C0C0C0' },
-  norton:         { country: 'UK',  color: '#8B6914', colorDark: '#5C4A1A', strokeColor: '#D4AF37' },
-  paton:          { country: 'ITA', color: '#60935d', colorDark: '#355133' },
-  'phoenix-jap':  { country: 'UK',  color: '#806040', colorDark: '#404030' },
-  rudge:          { country: 'UK',  color: '#6a5a4a', colorDark: '#304050' },
-  'rudge-whitworth': { country: 'UK', color: '#6a5a4a', colorDark: '#304050' },
-  suzuki:         { country: 'JPN', color: '#0033A0', colorDark: '#00205E' },
-  'team-roberts': { country: 'USA', color: '#efe529', colorDark: '#837e17' },
-  triumph:        { country: 'UK',  color: '#cc0000', colorDark: '#8B0000' },
-  velocette:      { country: 'UK',  color: '#8B6914', colorDark: '#5C4A1A', strokeColor: '#D4AF37' },
-  vincent:        { country: 'UK',  color: '#3d5a6a', colorDark: '#304050' },
-  yamaha:         { country: 'JPN', color: '#0A3BAF', colorDark: '#042070' },
+  ajs:            { country: 'UK',  color: '#91ec8f', colorDark: '#040603' },
+  aprilia:        { country: 'ITA', color: '#ff0d26', colorDark: '#0f0001' },
+  bmw:            { country: 'GER', color: '#00b8ff', colorDark: '#00060b' },
+  bsa:            { country: 'UK',  color: '#ff1c52', colorDark: '#0d0103' },
+  bianchi:        { country: 'ITA', color: '#7affff', colorDark: '#020605' },
+  bitza:          { country: 'UK',  color: '#b5d3f1', colorDark: '#040507' },
+  cagiva:         { country: 'ITA', color: '#df0003', colorDark: '#110000' },
+  dkw:            { country: 'GER', color: '#d2f0ff', colorDark: '#050506' },
+  ducati:         { country: 'ITA', color: '#ff363e', colorDark: '#0d0102' },
+  gilera:         { country: 'ITA', color: '#fff94e', colorDark: '#070501' },
+  honda:          { country: 'JPN', color: '#ff0000', colorDark: '#110000' },
+  horex:          { country: 'GER', color: '#a3c0dd', colorDark: '#040507' },
+  husqvarna:      { country: 'SWE', color: '#30467b', colorDark: '#030508' },
+  kawasaki:       { country: 'JPN', color: '#afff41', colorDark: '#040601' },
+  konig:          { country: 'GER', color: '#ffe20a', colorDark: '#080500' },
+  ktm:            { country: 'AUT', color: '#ffb800', colorDark: '#090400' },
+  matchless:      { country: 'UK',  color: '#ff0035', colorDark: '#100002' },
+  motoguzzi:      { country: 'ITA', color: '#d98c52', colorDark: '#070403' },
+  mv:             { country: 'ITA', color: '#ff0031', colorDark: '#100002', strokeColor: '#C0C0C0' },
+  norton:         { country: 'UK',  color: '#dea820', colorDark: '#0d0b04', strokeColor: '#D4AF37' },
+  paton:          { country: 'ITA', color: '#b6ffb1', colorDark: '#040604' },
+  'phoenix-jap':  { country: 'UK',  color: '#e4ab72', colorDark: '#050504' },
+  rudge:          { country: 'UK',  color: '#b3987d', colorDark: '#040507' },
+  'rudge-whitworth': { country: 'UK', color: '#b3987d', colorDark: '#040507' },
+  suzuki:         { country: 'JPN', color: '#005bff', colorDark: '#000510' },
+  'team-roberts': { country: 'USA', color: '#ffff30', colorDark: '#060501' },
+  triumph:        { country: 'UK',  color: '#ff0000', colorDark: '#110000' },
+  velocette:      { country: 'UK',  color: '#dea820', colorDark: '#0d0b04', strokeColor: '#D4AF37' },
+  vincent:        { country: 'UK',  color: '#5d8aa2', colorDark: '#0d1216' },
+  yamaha:         { country: 'JPN', color: '#136eff', colorDark: '#010511' },
 }
 
 /** Build constructor aggregates from a dataset (premier class only). Default: full mainDataset. */
@@ -144,6 +144,30 @@ export function getConstructorsForYearRange (minYear, maxYear) {
     (s) => s.year != null && s.year >= minYear && s.year <= maxYear
   )
   return buildConstructors(seasonsInRange)
+}
+
+/**
+ * Same as getConstructorsForYearRange but each constructor's wins, champs, races are computed
+ * from all historical data up to maxYear [MIN_YEAR, maxYear], not just [minYear, maxYear].
+ * Use when you want to show "career to date" stats for the visible (in-range) constructors.
+ */
+export function getConstructorsForYearRangeWithHistoricalStats (minYear, maxYear) {
+  const seasonsInRange = mainDataset.filter(
+    (s) => s.year != null && s.year >= minYear && s.year <= maxYear
+  )
+  const inRangeList = buildConstructors(seasonsInRange)
+  const idsInRange = new Set(inRangeList.map((c) => c.id))
+  const seasonsForStats = mainDataset.filter(
+    (s) => s.year != null && s.year >= MIN_YEAR && s.year <= maxYear
+  )
+  const withHistorical = buildConstructors(seasonsForStats).filter((c) => idsInRange.has(c.id))
+  const inRangeById = new Map(inRangeList.map((c) => [c.id, c]))
+  return withHistorical.map((c) => ({
+    ...c,
+    winsInRange: inRangeById.get(c.id)?.wins ?? 0,
+    champsInRange: inRangeById.get(c.id)?.champs ?? 0,
+    racesInRange: inRangeById.get(c.id)?.races ?? 0,
+  }))
 }
 
 /** Per-year overview for timeline brush: { year, value } (value = constructor count). */

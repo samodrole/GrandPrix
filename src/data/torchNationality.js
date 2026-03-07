@@ -12,11 +12,12 @@ const BY_NAME = new Map()
 ;[...ITALIAN].forEach((n) => BY_NAME.set(n, 'Italian'))
 ;[...JAPANESE].forEach((n) => BY_NAME.set(n, 'Japanese'))
 
+/** High-contrast palette: British=teal, Italian=red, Japanese=blue, Other=muted (no red/blue confusion). */
 export const NATIONALITY_COLORS = {
-  British: '#6B8E9E',
-  Italian: '#B8222A',
-  Japanese: '#BC002D',
-  Other: 'rgba(255,255,255,0.35)',
+  British: '#3D8B99',
+  Italian: '#C41E3A',
+  Japanese: '#1A5FB4',
+  Other: 'rgba(255,255,255,0.5)',
 }
 
 /** @param {string} constructorName - e.g. "Norton", "MV Agusta" */

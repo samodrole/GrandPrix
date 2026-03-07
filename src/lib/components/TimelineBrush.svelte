@@ -1,7 +1,7 @@
 <script>
   import { onMount, onDestroy } from 'svelte'
   import * as d3 from 'd3'
-  import { yearMin, yearMax } from '../stores/ui.js'
+  import { yearMin, yearMax, timelinePlay, timeRangeResetTrigger } from '../stores/ui.js'
   import { MIN_YEAR, CURRENT_YEAR } from '../../data/index.js'
 
   const MIN_SPAN = 2
@@ -189,7 +189,30 @@
       d3.select(this).attr('x1', i === 0 ? 3 : 11).attr('x2', i === 0 ? 3 : 11)
     })
 
+    // Play mode: vertical tick for current year in view (updated in $effect and resize)
+    const playHeadG = g.append('g').attr('class', 'play-head').attr('pointer-events', 'none').attr('visibility', 'hidden')
+    playHeadG.append('line').attr('class', 'play-head-line').attr('y1', 0).attr('y2', innerHeight)
+
     svg = svgSel
+  }
+
+  function updatePlayHead() {
+    if (!svg) return
+    const width = getWidth()
+    const innerWidth = Math.max(0, width - margin.left - margin.right)
+    const innerHeight = Math.max(0, height - margin.top - margin.bottom)
+    const xScale = d3.scaleLinear().domain(extentX).range([0, innerWidth])
+    const g = svg.select('g')
+    const playHeadG = g.select('.play-head')
+    if (playHeadG.empty()) return
+    const p = $timelinePlay
+    if (p?.active && p?.year != null) {
+      const x = xScale(p.year)
+      playHeadG.attr('transform', `translate(${x}, 0)`).attr('visibility', 'visible')
+      playHeadG.select('.play-head-line').attr('y2', innerHeight)
+    } else {
+      playHeadG.attr('visibility', 'hidden')
+    }
   }
 
   const handleSize = 14
@@ -248,6 +271,12 @@
     }
   })
 
+  $effect(() => {
+    $timelinePlay?.active
+    $timelinePlay?.year
+    updatePlayHead()
+  })
+
   function resize() {
     if (!container || !svg) return
     const width = getWidth()
@@ -272,6 +301,7 @@
     svg.select('.brush').call(brush)
     lastSyncedDomain = null
     setBrushSelection(currentDomain)
+    updatePlayHead()
   }
 
   onMount(() => {
@@ -283,6 +313,9 @@
   onDestroy(() => {
     if (rafId != null) cancelAnimationFrame(rafId)
     if (playbackIntervalId != null) clearInterval(playbackIntervalId)
+    playbackIntervalId = null
+    isPlaying = false
+    timelinePlay.set({ active: false, year: null, rangeStart: null, rangeEnd: null })
     resizeObserver?.disconnect()
     if (container && svg) svg.remove()
   })
@@ -292,6 +325,7 @@
     yearMin.set(MIN_YEAR)
     yearMax.set(CURRENT_YEAR)
     setBrushSelection([MIN_YEAR, CURRENT_YEAR])
+    timeRangeResetTrigger.update((n) => n + 1)
   }
 
   function setYearFromInput(which, e) {
@@ -306,18 +340,14 @@
       if (playbackIntervalId != null) clearInterval(playbackIntervalId)
       playbackIntervalId = null
       isPlaying = false
+      timelinePlay.set({ active: false, year: null, rangeStart: null, rangeEnd: null })
       return
     }
-    const start = yMin
-    const end = yMax
-    if (start > end) {
-      isPlaying = false
-      return
-    }
+    // Play uses full timeline so all data is visible (cumulative, no brush filter)
+    const start = MIN_YEAR
+    const end = CURRENT_YEAR
     isPlaying = true
-    // Each step shows only that year's constructors and riders (non-cumulative).
-    yearMin.set(start)
-    yearMax.set(start)
+    timelinePlay.set({ active: true, year: start, rangeStart: start, rangeEnd: end })
     let current = start
     playbackIntervalId = setInterval(() => {
       current += 1
@@ -325,12 +355,10 @@
         if (playbackIntervalId != null) clearInterval(playbackIntervalId)
         playbackIntervalId = null
         isPlaying = false
-        yearMin.set(start)
-        yearMax.set(end)
+        timelinePlay.set({ active: false, year: null, rangeStart: null, rangeEnd: null })
         return
       }
-      yearMin.set(current)
-      yearMax.set(current)
+      timelinePlay.update((p) => ({ ...p, year: current }))
     }, playbackSpeedMs)
   }
 </script>
@@ -362,14 +390,14 @@
     </label>
     <span class="brush-value">{yMin} – {yMax}</span>
     {#if !isFullRange}
-      <button type="button" class="brush-reset" onclick={setFullRange}>Reset zoom</button>
+      <button type="button" class="brush-reset" onclick={setFullRange}>Reset Time</button>
     {/if}
     <button
       type="button"
       class="brush-playback"
       class:playing={isPlaying}
       onclick={togglePlayback}
-      title={isPlaying ? 'Pause playback' : 'Play through selected range year by year'}
+      title={isPlaying ? 'Pause playback' : 'Play through full timeline (cumulative)'}
       aria-label={isPlaying ? 'Pause' : 'Play'}
     >
       {#if isPlaying}
@@ -504,6 +532,12 @@
     fill: var(--panel);
     stroke: var(--accent);
     stroke-width: 1;
+  }
+
+  .brush-container :global(.play-head-line) {
+    stroke: var(--accent);
+    stroke-width: 2;
+    opacity: 0.95;
   }
 
   .brush-container :global(.handle-grips .grip-line) {
