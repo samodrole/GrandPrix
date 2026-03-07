@@ -79,7 +79,11 @@
 
   $effect(() => {
     if (!containerEl) return
-    width = Math.min(containerEl.clientWidth || 520, 560)
+    const updateWidth = () => (width = containerEl?.clientWidth ?? 520)
+    updateWidth()
+    const ro = new ResizeObserver(updateWidth)
+    ro.observe(containerEl)
+    return () => ro.disconnect()
   })
 </script>
 

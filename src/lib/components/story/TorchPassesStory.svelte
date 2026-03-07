@@ -229,7 +229,7 @@
         <div class="story-float-imgs" aria-hidden="true">
           <img class="story-float-img pos-tl" src={story4Four[0]} alt="" style="transform: translateY({parallaxOffsets[4] * 0.25}px);" />
           <img class="story-float-img pos-mr" src={story4Four[1]} alt="" style="transform: translateY({parallaxOffsets[4] * 0.57}px);" />
-          <img class="story-float-img pos-bl" src={story4Four[2]} alt="" style="transform: translateY({parallaxOffsets[4] * 0.75}px);" />
+          <img class="story-float-img pos-bl2" src={story4Four[2]} alt="" style="transform: translateY({parallaxOffsets[4] * 0.75}px);" />
           <img class="story-float-img pos-ml" src={story4Four[3]} alt="" style="transform: translateY({parallaxOffsets[4] * 0.42}px);" />
         </div>
         <header class="chapter-header">
@@ -343,7 +343,7 @@
 
   .story-float-img.pos-tl {
     top: 3%;
-    left: -42%;
+    left: -36%;
   }
 
   .story-float-img.pos-mr {
@@ -354,6 +354,11 @@
   .story-float-img.pos-bl {
     bottom: 36%;
     left: -38%;
+  }
+
+  .story-float-img.pos-bl2 {
+    bottom: 24%;
+    left: -34%;
   }
 
   .story-float-img.pos-ml {
@@ -398,7 +403,7 @@
 
   .chapter-title {
     font-family: var(--font-story-title);
-    font-size: 2.1rem;
+    font-size: 2.5rem;
     font-weight: 600;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -407,7 +412,7 @@
   }
 
   .chapter-number {
-    font-size: 0.7rem;
+    font-size: 0.8rem;
     font-weight: 400;
     color: var(--muted);
     letter-spacing: 0.15em;
@@ -432,6 +437,9 @@
   .chapter-chart {
     margin: 1.5rem 0;
     min-height: 200px;
+    width: 100%;
+    max-width: 60ch;
+    overflow: hidden;
   }
 
   .chart-caption {
