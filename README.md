@@ -4,6 +4,10 @@
 
 A cyberpunk-styled interactive data visualization dashboard for Grand Prix motorcycle racing constructor history (1949–2025).
 
+**[→ Live project: Machines That Conquered](https://samodrole.com/projects/machines-that-conquered/)**
+
+![Machines That Conquered](machines-that-conquered.png)
+
 Built with **Svelte 4**, **Vite 5**, **D3.js v7**, and **Tabler Icons**.
 
 ---
