@@ -365,9 +365,8 @@
 
 <div class="timeline-brush-wrap">
   <div class="brush-label">
-    <span class="brush-title">Year range</span>
+    <span class="brush-title">Seasons</span>
     <label class="brush-input-wrap">
-      <span class="brush-input-label">From</span>
       <input
         type="number"
         min={MIN_YEAR}
@@ -375,10 +374,10 @@
         value={yMin}
         onchange={(e) => setYearFromInput('min', e)}
         class="brush-input"
+        aria-label="From year"
       />
     </label>
     <label class="brush-input-wrap">
-      <span class="brush-input-label">To</span>
       <input
         type="number"
         min={MIN_YEAR}
@@ -386,9 +385,9 @@
         value={yMax}
         onchange={(e) => setYearFromInput('max', e)}
         class="brush-input"
+        aria-label="To year"
       />
     </label>
-    <span class="brush-value">{yMin} – {yMax}</span>
     {#if !isFullRange}
       <button type="button" class="brush-reset" onclick={setFullRange}>Reset Time</button>
     {/if}
@@ -407,7 +406,7 @@
       {/if}
     </button>
   </div>
-  <div class="brush-container" bind:this={container} role="group" aria-label="Year range brush"></div>
+  <div class="brush-container" bind:this={container} role="group" aria-label="Seasons brush"></div>
 </div>
 
 <style>
@@ -423,6 +422,7 @@
   .brush-label {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 0.75rem;
     font-family: var(--font-mono);
     font-size: 0.6rem;
@@ -433,11 +433,6 @@
   .brush-title {
     text-transform: uppercase;
     color: var(--muted);
-  }
-
-  .brush-value {
-    color: var(--accent);
-    font-weight: 600;
   }
 
   .brush-reset,
@@ -474,11 +469,6 @@
     display: flex;
     align-items: center;
     gap: 0.25rem;
-  }
-  .brush-input-label {
-    font-size: 0.52rem;
-    color: var(--muted);
-    text-transform: uppercase;
   }
   .brush-input {
     width: 3.5rem;
@@ -542,5 +532,32 @@
 
   .brush-container :global(.handle-grips .grip-line) {
     stroke: var(--accent);
+  }
+
+  @media (max-width: 768px) {
+    .timeline-brush-wrap {
+      padding: 0.5rem 0.75rem;
+    }
+
+    .brush-label {
+      gap: 0.5rem;
+    }
+
+    .brush-reset,
+    .brush-playback {
+      min-height: 44px;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.6rem;
+    }
+
+    .brush-input-wrap {
+      min-height: 44px;
+    }
+
+    .brush-input {
+      min-height: 44px;
+      padding: 0.4rem 0.5rem;
+      font-size: 0.65rem;
+    }
   }
 </style>

@@ -134,32 +134,7 @@
 
   @media (max-width: 768px) {
     .story-section-nav {
-      left: 0.75rem;
-    }
-
-    .nav-item .cd-dot {
-      width: 12px;
-      height: 12px;
-    }
-
-    .nav-item .cd-label {
-      font-size: 0.65rem;
-      margin-left: 0.5rem;
-    }
-  }
-
-  @media (max-width: 480px) {
-    .story-section-nav {
-      left: 0.5rem;
-    }
-
-    .nav-item .cd-label {
       display: none;
-    }
-
-    .nav-item .cd-dot {
-      width: 10px;
-      height: 10px;
     }
   }
 </style>

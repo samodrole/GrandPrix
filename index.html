@@ -2,13 +2,31 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Machines That Conquered</title>
     <meta name="description" content="75 years of Grand Prix motorcycle racing told through the machines that won it.">
     <meta name="keywords" content="MotoGP, Machines, History, Visualization, Data, Dashboard">
     <meta name="author" content="Samo Drole">
     <meta name="robots" content="index, follow">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Machines That Conquered">
+    <meta property="og:title" content="Machines That Conquered">
+    <meta property="og:description" content="75 years of Grand Prix motorcycle racing told through the machines that won it.">
+    <meta property="og:image" content="https://samodrole.com/projects/machines-that-conquered/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:url" content="">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Machines That Conquered">
+    <meta name="twitter:description" content="75 years of Grand Prix motorcycle racing told through the machines that won it.">
+    <meta name="twitter:image" content="https://samodrole.com/projects/machines-that-conquered/og-image.png">
+    <meta name="twitter:image:alt" content="Machines That Conquered — 75 years of Grand Prix motorcycle racing">
     <meta name="googlebot" content="index, follow">
     <meta name="bingbot" content="index, follow">
     <meta name="yandexbot" content="index, follow">
@@ -20,8 +38,104 @@
       rel="stylesheet"
     />
   </head>
+
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-C268FZGGQ5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-C268FZGGQ5');
+</script>
+
   <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <div id="app-loader" class="app-loader" aria-live="polite" aria-label="Loading">
+      <div class="app-loader__inner">
+        <div class="app-loader__progress-wrap">
+          <div class="app-loader__progress-bar" id="app-loader-bar"></div>
+        </div>
+        <span class="app-loader__percent" id="app-loader-percent">0%</span>
+      </div>
+    </div>
     <div id="app"></div>
     <script type="module" src="/src/main.js"></script>
+    <style>
+      .app-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 10000;
+        background: #050505;
+        color: #f0f0f0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+        transition: opacity 0.5s ease, visibility 0.5s ease;
+      }
+      .app-loader.hidden {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+      .app-loader__inner {
+        text-align: center;
+        max-width: 60ch;
+        margin: 0 auto;
+      }
+      .app-loader__title {
+        font-family: 'Space Mono', 'Courier New', monospace;
+        font-size: clamp(1.25rem, 4vw, 1.5rem);
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        letter-spacing: 0.02em;
+      }
+      .app-loader__subtitle {
+        font-family: 'Space Mono', 'Courier New', monospace;
+        font-size: 0.75rem;
+        color: rgba(255, 255, 255, 0.75);
+        margin-bottom: 1.5rem;
+        letter-spacing: 0.05em;
+      }
+      .app-loader__progress-wrap {
+        height: 2px;
+        min-width: 60ch;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 1px;
+        overflow: hidden;
+        margin-bottom: 0.5rem;
+      }
+      .app-loader__progress-bar {
+        height: 100%;
+        width: 0%;
+        background: #f0f0f0;
+        border-radius: 1px;
+        transition: width 0.15s ease;
+      }
+      .app-loader__percent {
+        font-family: 'Space Mono', 'Courier New', monospace;
+        font-size: 0.8rem;
+        color: rgba(255, 255, 255, 0.9);
+      }
+    </style>
+    <script>
+      (function () {
+        var bar = document.getElementById('app-loader-bar')
+        var percentEl = document.getElementById('app-loader-percent')
+        if (!bar || !percentEl) return
+        var p = 0
+        var target = 85
+        var start = performance.now()
+        function tick(now) {
+          var t = Math.min((now - start) / 2200, 1)
+          p = Math.round(target * (1 - Math.pow(1 - t, 1.8)))
+          bar.style.width = p + '%'
+          percentEl.textContent = p + '%'
+          if (p < target) requestAnimationFrame(tick)
+        }
+        requestAnimationFrame(tick)
+      })()
+    </script>
   </body>
 </html>

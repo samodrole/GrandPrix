@@ -850,4 +850,32 @@
   .net-panel-key-rider-cell:last-child {
     border-right: none;
   }
+
+  @media (max-width: 768px) {
+    .net-panel {
+      left: 0;
+      right: 0;
+      width: 100% !important;
+      min-width: 0 !important;
+      border-left: none;
+      border-right: none;
+    }
+
+    .net-panel-resize {
+      display: none;
+    }
+
+    .net-panel-columns {
+      flex-direction: column;
+    }
+
+    .net-panel-col {
+      border-right: none;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .net-panel-col:last-child {
+      border-bottom: none;
+    }
+  }
 </style>

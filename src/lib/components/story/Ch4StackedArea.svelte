@@ -97,8 +97,8 @@
   {#if data.length}
     <svg bind:this={svgEl} class="torch-chart"></svg>
     <div class="legend">
-      <span class="legend-swatch" style="background:#4A90B5"></span> European
-      <span class="legend-swatch" style="background:{NATIONALITY_COLORS.Japanese}"></span> Japanese
+      <span class="legend-swatch" style="background-color: #4A90B5"></span> European
+      <span class="legend-swatch" style="background-color: {NATIONALITY_COLORS.Japanese}"></span> Japanese
     </div>
   {:else}
     <p class="no-data">No data for 1970–1990. Dataset currently ends earlier.</p>
@@ -116,7 +116,7 @@
   .legend {
     display: flex;
     gap: 1rem;
-    margin-top: 0.5rem;
+    margin-top: 0;
     font-size: 0.6rem;
     color: var(--muted2);
     font-family: var(--font-mono);

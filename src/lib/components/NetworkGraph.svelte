@@ -194,16 +194,17 @@
     const scale = linkWidthScaleByConstructor[constructorId]
     return scale ? scale(wins) : (wins > 0 ? 6 : 1.5)
   }
+  /** Rider wins in selected timeframe (for filter and histogram). */
+  const riderWinsInRangeList = $derived(riders.map((r) => r.winsInRange ?? r.wins ?? 0))
   const winsHistogram = $derived.by(() => {
-    const max = Math.max(1, dataMaxWins)
+    const max = Math.max(1, effectiveMaxWins)
     const bins = Array.from({ length: max + 1 }, () => 0)
-    for (const w of riderWinsList) bins[Math.min(w, max)] += 1
+    for (const w of riderWinsInRangeList) bins[Math.min(w, max)] += 1
     return bins
   })
   const winsHistogramMax = $derived(Math.max(1, ...winsHistogram))
   let winsMin = $state(0)
   let winsMax = $state(100)
-  let winsRangeInitialized = $state(false)
   let winsTrackWrap = $state(null)
   let winsSliderMinOnTop = $state(true) // which thumb is on top for pointer events (swap based on mouse position)
 
@@ -215,14 +216,16 @@
     winsSliderMinOnTop = pct < midPct
   }
 
+  // When timeline range changes, default rider wins filter to full range for that period so graph shows all data.
   $effect(() => {
-    const rangeMax = effectiveMaxWins
-    // One-time init only. Do not update wins filter when year range changes (e.g. dragging timeline).
-    if (rangeMax > 0 && !winsRangeInitialized) {
+    rangeMin
+    rangeMax
+    const rangeMaxW = effectiveMaxWins
+    if (rangeMaxW > 0) {
       winsMin = 0
-      winsMax = rangeMax
-      winsRangeInitialized = true
+      winsMax = rangeMaxW
     }
+    scheduleDraw()
   })
 
   // Constructor filters: range [min, max] for champs, wins, races (bidirectional sliders)
@@ -258,7 +261,6 @@
     return ridersExcluded + constructorsExcluded
   })
   let selectedConstructorTypes = $state([])
-  let constructorRangeInitialized = $state(false)
   let constructorChampsTrackWrap = $state(null)
   let constructorWinsTrackWrap = $state(null)
   let constructorRacesTrackWrap = $state(null)
@@ -321,23 +323,22 @@
     constructorRacesMinOnTop = pct < midPct
   }
 
+  // When timeline range changes, default constructor filters to full range for that period so graph shows all data.
   $effect(() => {
-    const mc = maxConstructorChamps
-    const mw = maxConstructorWins
-    const mr = maxConstructorRaces
-    const rc = rangeMaxConstructorChamps
-    const rw = rangeMaxConstructorWins
-    const rr = rangeMaxConstructorRaces
-    // One-time init only: set filter ranges to full data range. Do not update filters when year range changes (e.g. dragging timeline).
-    if (rc > 0 && rw > 0 && rr > 0 && !constructorRangeInitialized) {
+    rangeMin
+    rangeMax
+    const emCh = effectiveMaxConstructorChamps
+    const emWi = effectiveMaxConstructorWins
+    const emRa = effectiveMaxConstructorRaces
+    if (emCh >= 0 && emWi >= 0 && emRa >= 0) {
       constructorMinChamps = 0
-      constructorMaxChamps = mc
+      constructorMaxChamps = emCh
       constructorMinWins = 0
-      constructorMaxWins = mw
+      constructorMaxWins = emWi
       constructorMinRaces = 0
-      constructorMaxRaces = mr
-      constructorRangeInitialized = true
+      constructorMaxRaces = emRa
     }
+    scheduleDraw()
   })
 
   // Exclude riders who never finished a race (totalRaces === 0)
@@ -349,12 +350,14 @@
 
   function riderPassesRiderFilter(d) {
     if (d.type !== 'rider') return true // constructors always pass
-    const wins = Number(d.wins) || 0
+    // Use in-range stats for the selected timeframe so filters apply to the period, not career
+    const wins = Number(d.winsInRange ?? d.wins) || 0
+    const champs = Number(d.champsInRange ?? d.champs) || 0
     const minW = Number(winsMin)
     const maxW = Number(winsMax)
     if (wins < minW || wins > maxW) return false
     if (effectiveExcludeZeroFinishes && !(d.everFinished === true)) return false
-    if (filterChampionsOnly && (d.champs || 0) <= 0) return false
+    if (filterChampionsOnly && champs <= 0) return false
     if (filterRodeForNManufacturers) {
       const n = Object.keys(d.racesByConstructor || {}).length
       if (n < riderFilterNVal) return false
@@ -370,6 +373,11 @@
         .map(r => r.id)
     )
   )
+  /** When filters would hide everyone, show all in the selected range so the graph is never empty when data exists. */
+  const effectiveRiderIdsPassingFilter = $derived.by(() => {
+    const passing = riderIdsPassingFilter
+    return passing.size > 0 ? passing : new Set(riders.map((r) => r.id))
+  })
   const constructorMinChampsVal = $derived(Math.max(0, Math.floor(Number(constructorMinChamps)) || 0))
   const constructorMaxChampsVal = $derived((() => { const raw = Math.floor(Number(constructorMaxChamps)); return Math.min(maxConstructorChamps, Math.max(constructorMinChampsVal, Number.isNaN(raw) ? maxConstructorChamps : raw)); })())
   const constructorMinWinsVal = $derived(Math.max(0, Math.floor(Number(constructorMinWins)) || 0))
@@ -384,22 +392,30 @@
     return new Set(effectiveLinks.filter((l) => riderFinishedIds.has(l.source)).map((l) => l.target))
   })
 
-  /** Constructors that pass current filter options (champs/wins/races range, types, exclude zero finishes). Used for graph and for dropdown list. */
-  const constructorsPassingFilters = $derived.by(() =>
-    constructors.filter(
+  /** Constructors that pass current filter options (champs/wins/races range, types, exclude zero finishes). Uses in-range stats for the selected timeframe. */
+  const constructorsPassingFilters = $derived.by(() => {
+    const champsIn = (c) => (c.champsInRange ?? c.champs) ?? 0
+    const winsIn = (c) => (c.winsInRange ?? c.wins) ?? 0
+    const racesIn = (c) => (c.racesInRange ?? c.races) ?? 0
+    return constructors.filter(
       (c) =>
-        (c.champs ?? 0) >= constructorMinChampsVal && (c.champs ?? 0) <= constructorMaxChampsVal &&
-        (c.wins ?? 0) >= constructorMinWinsVal && (c.wins ?? 0) <= constructorMaxWinsVal &&
-        (c.races ?? 0) >= constructorMinRacesVal && (c.races ?? 0) <= constructorMaxRacesVal &&
+        champsIn(c) >= constructorMinChampsVal && champsIn(c) <= constructorMaxChampsVal &&
+        winsIn(c) >= constructorMinWinsVal && winsIn(c) <= constructorMaxWinsVal &&
+        racesIn(c) >= constructorMinRacesVal && racesIn(c) <= constructorMaxRacesVal &&
         (selectedConstructorTypes.length === 0 ||
           (c.types && c.types.length > 0 && c.types.some((t) => selectedConstructorTypes.includes(t)))) &&
         (!effectiveExcludeZeroFinishes || constructorIdsWithFinishedRider.has(c.id))
     )
-  )
+  })
   const constructorIdSet = $derived.by(() => {
     const passing = constructorsPassingFilters
     if (selectedManufacturerIdSet.size === 0) return new Set(passing.map((c) => c.id))
     return new Set(passing.filter((c) => selectedManufacturerIdSet.has(c.id)).map((c) => c.id))
+  })
+  /** When filters would hide everyone, show all constructors in the selected range so the graph is never empty when data exists. */
+  const effectiveConstructorIdSet = $derived.by(() => {
+    const passing = constructorIdSet
+    return passing.size > 0 ? passing : new Set(constructors.map((c) => c.id))
   })
   /** Constructors passing filters, sorted A–Z for dropdown (filter options affect this list) */
   const constructorsSortedByName = $derived([...constructorsPassingFilters].sort((a, b) => (a.name || '').localeCompare(b.name || '')))
@@ -410,18 +426,18 @@
     return constructorsSortedByName.filter((c) => (c.name || '').toLowerCase().includes(q))
   })
 
-  /** True when any graph filter is active (rider type, wins range, constructors, exclude zero finishes) */
+  /** True when any graph filter is active (rider type, wins range, constructors, exclude zero finishes). Uses effective max for selected period. */
   const hasAnyFilterApplied = $derived(
     filterChampionsOnly ||
     filterRodeForNManufacturers ||
     Number(winsMin) > 0 ||
     Number(winsMax) < effectiveMaxWins ||
     constructorMinChampsVal > 0 ||
-    constructorMaxChampsVal < maxConstructorChamps ||
+    constructorMaxChampsVal < effectiveMaxConstructorChamps ||
     constructorMinWinsVal > 0 ||
-    constructorMaxWinsVal < maxConstructorWins ||
+    constructorMaxWinsVal < effectiveMaxConstructorWins ||
     constructorMinRacesVal > 0 ||
-    constructorMaxRacesVal < maxConstructorRaces ||
+    constructorMaxRacesVal < effectiveMaxConstructorRaces ||
     selectedManufacturerIds.length > 0 ||
     selectedConstructorTypes.length > 0 ||
     excludeRidersWithZeroFinishes === true ||
@@ -473,8 +489,8 @@
   function linkPassesRiderFilter(d) {
     const sid = typeof d.source === 'object' ? d.source.id : d.source
     const tid = typeof d.target === 'object' ? d.target.id : d.target
-    const sourcePasses = constructorIdSet.has(sid) || riderIdsPassingFilter.has(sid)
-    const targetPasses = constructorIdSet.has(tid) || riderIdsPassingFilter.has(tid)
+    const sourcePasses = effectiveConstructorIdSet.has(sid) || effectiveRiderIdsPassingFilter.has(sid)
+    const targetPasses = effectiveConstructorIdSet.has(tid) || effectiveRiderIdsPassingFilter.has(tid)
     return sourcePasses && targetPasses
   }
 
@@ -821,9 +837,9 @@
   }
 
   const constructorFilterActive = $derived(
-    constructorMinChampsVal > 0 || constructorMaxChampsVal < maxConstructorChamps ||
-    constructorMinWinsVal > 0 || constructorMaxWinsVal < maxConstructorWins ||
-    constructorMinRacesVal > 0 || constructorMaxRacesVal < maxConstructorRaces ||
+    constructorMinChampsVal > 0 || constructorMaxChampsVal < effectiveMaxConstructorChamps ||
+    constructorMinWinsVal > 0 || constructorMaxWinsVal < effectiveMaxConstructorWins ||
+    constructorMinRacesVal > 0 || constructorMaxRacesVal < effectiveMaxConstructorRaces ||
     selectedManufacturerIds.length > 0 ||
     selectedConstructorTypes.length > 0
   )
@@ -834,7 +850,7 @@
       const sid = typeof l.source === 'object' ? l.source.id : l.source
       const tid = typeof l.target === 'object' ? l.target.id : l.target
       const otherId = sid === riderId ? tid : tid === riderId ? sid : null
-      return otherId != null && constructorIdSet.has(otherId)
+      return otherId != null && effectiveConstructorIdSet.has(otherId)
     })
   }
 
@@ -842,9 +858,9 @@
     if (nodeIdsVisibleInPlayYear != null && !nodeIdsVisibleInPlayYear.has(d.id)) return 0
     if (filterNodeId && !(connectedToFilter && connectedToFilter.has(d.id))) return 0.12
     if (searchTerm && matchingNodeIds && !matchingNodeIds.has(d.id)) return 0.12
-    // Hide (opacity 0) constructors and riders that don't pass filters
-    if (d.type === 'constructor' && !constructorIdSet.has(d.id)) return 0
-    if (d.type === 'rider' && !riderIdsPassingFilter.has(d.id)) return 0
+    // Hide (opacity 0) constructors and riders that don't pass filters (effective sets include fallback when filter would hide everyone)
+    if (d.type === 'constructor' && !effectiveConstructorIdSet.has(d.id)) return 0
+    if (d.type === 'rider' && !effectiveRiderIdsPassingFilter.has(d.id)) return 0
     if (d.type === 'rider' && constructorFilterActive && !riderConnectedToPassingConstructor(d.id)) return 0
     if (!riderPassesRiderFilter(d)) return 0
     return 1
@@ -2239,8 +2255,8 @@
   <div class="net-chart-controls net-chart-controls-left">
     {#if !filterPanelOpen}
       <button class="net-btn" onclick={() => filterPanelOpen = true} title="Open filtering options" aria-label="Open filtering options">
-        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v2.172a2 2 0 0 1-.586 1.414L15 9v7l-2 2V9l-4.414-4.414A2 2 0 0 1 8 6.172V4z"/></svg>
-        FILTERING OPTIONS
+        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M4 6l8 0"/><path d="M16 6l4 0"/><path d="M8 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M4 12l2 0"/><path d="M10 12l10 0"/><path d="M17 18m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M4 18l11 0"/><path d="M19 18l1 0"/></svg>
+        <span class="net-btn-text">FILTERING OPTIONS</span>
       </button>
     {/if}
     <div class="net-manufacturer-dropdown-wrap" class:net-manufacturer-dropdown-active={selectedManufacturerIds.length > 0} bind:this={manufacturerDropdownEl}>
@@ -2251,13 +2267,16 @@
         aria-expanded={manufacturerDropdownOpen}
         aria-haspopup="listbox"
         aria-label="Filter by constructor">
-        {#if selectedManufacturerIds.length === 0}
-          Constructors
-        {:else if selectedManufacturerIds.length === 1}
-          {constructors.find(c => c.id === selectedManufacturerIds[0])?.name ?? '1 selected'}
-        {:else}
-          {selectedManufacturerIds.length} constructors
-        {/if}
+        <svg class="net-manufacturer-dropdown-icon" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
+        <span class="net-btn-text">
+          {#if selectedManufacturerIds.length === 0}
+            Constructors
+          {:else if selectedManufacturerIds.length === 1}
+            {constructors.find(c => c.id === selectedManufacturerIds[0])?.name ?? '1 selected'}
+          {:else}
+            {selectedManufacturerIds.length} constructors
+          {/if}
+        </span>
         <svg class="net-manufacturer-dropdown-chevron" xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
       </button>
       {#if manufacturerDropdownOpen}
@@ -2306,15 +2325,12 @@
     {#if $filterNodeIdStore}
       <button class="net-btn net-btn-filter" onclick={resetFilter} title="Clear node selection">
         <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>
-        RESET SELECTION
+        <span class="net-btn-text">RESET SELECTION</span>
       </button>
     {/if}
     <button class="net-btn" onclick={resetView} title="Reset zoom and pan">
       <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 9l4 0l0 -4"/><path d="M3 3l6 6"/><path d="M5 15l4 0l0 4"/><path d="M3 21l6 -6"/><path d="M19 9l-4 0l0 -4"/><path d="M15 9l6 -6"/><path d="M19 15l-4 0l0 4"/><path d="M15 15l6 6"/></svg>
-      RESET VIEW
-    </button>
-    <button class="net-btn net-btn-fullscreen" onclick={toggleFullscreen} aria-label={isFullscreen ? 'Exit full screen' : 'Full screen'} title={isFullscreen ? 'Exit full screen (Esc)' : 'Full screen'}>
-      {#if isFullscreen} EXIT {:else} FULL SCREEN {/if}
+      <span class="net-btn-text">RESET VIEW</span>
     </button>
   </div>
 
@@ -2328,7 +2344,8 @@
       aria-label="Open legend"
       aria-expanded={legendModalOpen}
     >
-      Legend
+      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18"/><path d="m8 7 4-4 4 4"/><path d="m8 17 4 4 4-4"/><path d="M3 12h2"/><path d="M19 12h2"/><path d="M5 9l2 2"/><path d="M17 9l2 2"/><path d="M5 15l2-2"/><path d="M17 15l2-2"/></svg>
+      <span class="net-btn-text">Legend</span>
     </button>
   </div>
 
@@ -2639,10 +2656,6 @@
     font-size: 0.65rem;
     color: var(--text2);
     font-weight: 500;
-  }
-  .net-slider-max {
-    color: var(--text3, rgba(255, 255, 255, 0.45));
-    font-weight: 400;
   }
   .net-panel-slider-full {
     width: 100%;
@@ -3354,9 +3367,17 @@
     color: var(--text);
   }
 
-  .net-btn-fullscreen:hover {
-    color: var(--orange);
-    border-color: var(--orange);
+  .net-manufacturer-dropdown-icon {
+    display: none;
+  }
+
+  @media (max-width: 768px) {
+    .net-btn-text {
+      display: none;
+    }
+    .net-manufacturer-dropdown-icon {
+      display: inline-block;
+    }
   }
 
   /* Fullscreen: chart fills viewport */

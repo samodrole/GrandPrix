@@ -1,10 +1,12 @@
 <script>
   import * as d3 from 'd3'
   import { getFourStrokeVsTwoStrokeWins1970_1978 } from '../../../data/torchStoryData.js'
-  import { NATIONALITY_COLORS } from '../../../data/torchNationality.js'
   import { showTooltip, hideTooltip } from '../../stores/ui.js'
 
+  let { chartAriaLabelledby } = $props()
+
   const data = $derived(getFourStrokeVsTwoStrokeWins1970_1978())
+  const TWO_STROKE_COLOR = '#E63946'
   let containerEl = $state(null)
   let svgEl = $state(null)
   const MARGIN = { top: 20, right: 20, bottom: 32, left: 52 }
@@ -12,7 +14,7 @@
 
   let width = $state(520)
   let height = $state(200)
-  let selectedKey = $state(null)
+  let selectedKey = $state('Two-stroke')
   let hoveredKey = $state(null)
   const activeKey = $derived(hoveredKey ?? selectedKey)
 
@@ -33,8 +35,8 @@
     if (g.empty()) g = svg.append('g').attr('class', 'chart-inner')
     g.attr('transform', `translate(${MARGIN.left},${MARGIN.top})`)
 
-    g.selectAll('path.line-4').data([data]).join('path').attr('class', 'line-4').attr('fill', 'none').attr('stroke-width', 2).attr('stroke-linecap', 'round').attr('stroke-linejoin', 'round').attr('d', line4).attr('opacity', () => (!activeKey ? 1 : activeKey === 'Four-stroke' ? 1 : 0.35))
-    g.selectAll('path.line-2').data([data]).join('path').attr('class', 'line-2').attr('fill', 'none').attr('stroke', NATIONALITY_COLORS.Japanese).attr('stroke-width', 2).attr('stroke-linecap', 'round').attr('stroke-linejoin', 'round').attr('d', line2).attr('opacity', () => (!activeKey ? 1 : activeKey === 'Two-stroke' ? 1 : 0.35))
+    g.selectAll('path.line-4').data([data]).join('path').attr('class', 'line-4').attr('fill', 'none').attr('stroke-width', 3).attr('stroke-linecap', 'round').attr('stroke-linejoin', 'round').attr('d', line4).attr('opacity', () => (!activeKey ? 1 : activeKey === 'Four-stroke' ? 1 : 0.35))
+    g.selectAll('path.line-2').data([data]).join('path').attr('class', 'line-2').attr('fill', 'none').attr('stroke', TWO_STROKE_COLOR).attr('stroke-width', 3).attr('stroke-linecap', 'round').attr('stroke-linejoin', 'round').attr('d', line2).attr('opacity', () => (!activeKey ? 1 : activeKey === 'Two-stroke' ? 1 : 0.35))
 
     g.selectAll('rect.hit').data(data).join('rect').attr('class', 'hit').attr('x', (d) => xScale(d.year) - 4).attr('y', 0).attr('width', 8).attr('height', innerHeight).attr('fill', 'transparent').on('mouseenter', (event, d) => {
       showTooltip(`<strong>${d.year}</strong><br/>Four-stroke: ${d.fourStroke} wins<br/>Two-stroke: ${d.twoStroke} wins`, event)
@@ -67,29 +69,31 @@
 
 <div class="chart-wrap" bind:this={containerEl}>
   {#if data.length}
-    <svg bind:this={svgEl} class="torch-chart"></svg>
-    <div class="legend">
+    <svg bind:this={svgEl} class="torch-chart" role="img" aria-labelledby={chartAriaLabelledby}></svg>
+    <div class="legend" role="group" aria-label="Filter by engine type">
       <button
         type="button"
         class="legend-item"
         class:selected={activeKey === 'Four-stroke'}
         class:dimmed={activeKey !== null && activeKey !== 'Four-stroke'}
+        aria-pressed={activeKey === 'Four-stroke'}
         onmouseenter={() => (hoveredKey = 'Four-stroke')}
         onmouseleave={() => (hoveredKey = null)}
         onclick={() => (selectedKey = selectedKey === 'Four-stroke' ? null : 'Four-stroke')}
       >
-        <span class="legend-swatch line" style="border-color:rgba(255,255,255,0.7)"></span> Four-stroke
+        <span class="legend-swatch line" aria-hidden="true"></span> Four-stroke
       </button>
       <button
         type="button"
         class="legend-item"
         class:selected={activeKey === 'Two-stroke'}
         class:dimmed={activeKey !== null && activeKey !== 'Two-stroke'}
+        aria-pressed={activeKey === 'Two-stroke'}
         onmouseenter={() => (hoveredKey = 'Two-stroke')}
         onmouseleave={() => (hoveredKey = null)}
         onclick={() => (selectedKey = selectedKey === 'Two-stroke' ? null : 'Two-stroke')}
       >
-        <span class="legend-swatch" style="background:{NATIONALITY_COLORS.Japanese}"></span> Two-stroke
+        <span class="legend-swatch" style="background-color: {TWO_STROKE_COLOR}" aria-hidden="true"></span> Two-stroke
       </button>
     </div>
   {:else}
@@ -104,7 +108,7 @@
   .torch-chart :global(.tick text) { fill: var(--muted); }
   .torch-chart :global(.y-axis-title) { fill: var(--muted); font-size: 10px; font-family: var(--font-mono); }
   .torch-chart :global(.line-4) { stroke: var(--muted); }
-  .legend { display: flex; gap: 1rem; margin-top: 0.5rem; font-size: 0.6rem; color: var(--muted2); font-family: var(--font-mono); }
+  .legend { display: flex; gap: 1rem; margin-top: 0; font-size: 0.6rem; color: var(--muted2); font-family: var(--font-mono); }
   .legend-item { display: inline-flex; align-items: center; gap: 0.35rem; background: none; border: 1px solid transparent; border-radius: 2px; padding: 0.2rem 0.4rem; cursor: pointer; color: inherit; font: inherit; }
   .legend-item:hover { border-color: var(--muted); }
   .legend-item.selected { border-color: var(--muted2); opacity: 1; }

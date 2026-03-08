@@ -3,31 +3,45 @@
   import { getMVvsOthers1958_1967 } from '../../../data/torchStoryData.js'
   import { NATIONALITY_COLORS } from '../../../data/torchNationality.js'
   import { showTooltip, hideTooltip } from '../../stores/ui.js'
-  import { ensureAreaTexture } from '../../storyChartTextures.js'
+  import { ensureBarTextures } from '../../storyChartTextures.js'
 
-  const data = $derived(getMVvsOthers1958_1967())
+  let { chartAriaLabelledby } = $props()
+
+  const raw = $derived(getMVvsOthers1958_1967())
+  const keys = ['MV Agusta', 'Others']
+  const data = $derived(
+    raw.map((d) => ({
+      year: d.year,
+      'MV Agusta': d.mvAgusta,
+      Others: d.others,
+    }))
+  )
+  const colors = [NATIONALITY_COLORS.Italian, NATIONALITY_COLORS.Other]
+
   let containerEl = $state(null)
   let svgEl = $state(null)
   const MARGIN = { top: 20, right: 20, bottom: 32, left: 52 }
   const Y_AXIS_TITLE = 'Wins'
+  const barGapPx = 2
+  const segmentGapPx = 4
 
   let width = $state(520)
   let height = $state(200)
-  let selectedKey = $state(null)
+  let selectedKey = $state('MV Agusta')
   let hoveredKey = $state(null)
   const activeKey = $derived(hoveredKey ?? selectedKey)
 
   $effect(() => {
     if (!svgEl || !data.length) return
-    ensureAreaTexture(svgEl, 's2-mv', NATIONALITY_COLORS.Italian)
+    ensureBarTextures(svgEl, 's2-mv', keys.length, colors, true)
     const innerWidth = width - MARGIN.left - MARGIN.right
     const innerHeight = height - MARGIN.top - MARGIN.bottom
-    const maxY = Math.max(1, ...data.flatMap((d) => [d.mvAgusta, d.others]))
-    const xScale = d3.scaleLinear().domain(d3.extent(data, (d) => d.year)).range([0, innerWidth])
+    const stack = d3.stack().keys(keys).order(d3.stackOrderNone).offset(d3.stackOffsetNone)
+    const stacked = stack(data.map((d) => ({ ...d })))
+    const maxY = d3.max(stacked, (s) => d3.max(s, (d) => d[1])) || 1
+    const xScale = d3.scaleBand().domain(data.map((d) => String(d.year))).range([0, innerWidth]).paddingInner(Math.min(0.99, (barGapPx * data.length) / innerWidth)).paddingOuter(0.05)
     const yScale = d3.scaleLinear().domain([0, maxY]).range([innerHeight, 0])
-
-    const areaMV = d3.area().x((d) => xScale(d.year)).y0(innerHeight).y1((d) => yScale(d.mvAgusta)).curve(d3.curveStepAfter)
-    const lineOthers = d3.line().x((d) => xScale(d.year)).y((d) => yScale(d.others)).curve(d3.curveStepAfter)
+    const keyIndex = (k) => keys.indexOf(k)
 
     const svg = d3.select(svgEl)
     svg.attr('width', width).attr('height', height)
@@ -35,16 +49,40 @@
     if (g.empty()) g = svg.append('g').attr('class', 'chart-inner')
     g.attr('transform', `translate(${MARGIN.left},${MARGIN.top})`)
 
-    g.selectAll('path.mv-area').data([data]).join('path').attr('class', 'mv-area').attr('fill', 'url(#story-s2-mv-area)').attr('fill-opacity', 0.85).attr('d', areaMV).attr('opacity', () => (!activeKey ? 1 : activeKey === 'MV Agusta' ? 1 : 0.35))
-    g.selectAll('path.others-line').data([data]).join('path').attr('class', 'others-line').attr('fill', 'none').attr('stroke-width', 2).attr('stroke-linecap', 'round').attr('stroke-linejoin', 'round').attr('d', lineOthers).attr('opacity', () => (!activeKey ? 1 : activeKey === 'Others' ? 1 : 0.35))
-
-    const hit = g.selectAll('rect.hit').data(data).join('rect').attr('class', 'hit').attr('x', (d) => xScale(d.year) - 4).attr('y', 0).attr('width', 8).attr('height', innerHeight).attr('fill', 'transparent').on('mouseenter', (event, d) => {
-      showTooltip(`<strong>${d.year}</strong><br/>MV Agusta: ${d.mvAgusta} wins<br/>Others: ${d.others} wins`, event)
-    }).on('mouseleave', hideTooltip)
+    const bars = g.selectAll('g.bar-group').data(stacked, (d) => d.key)
+    const enter = bars.enter().append('g').attr('class', 'bar-group')
+    bars.exit().remove()
+    const merge = enter.merge(bars)
+    merge.selectAll('rect').data((d) => d).join('rect')
+      .attr('x', (d) => xScale(String(d.data.year)))
+      .attr('y', (d, i, nodes) => {
+        const ki = keyIndex(d3.select(nodes[i].parentNode).datum().key)
+        const half = segmentGapPx / 2
+        if (ki === 0) return yScale(d[1])
+        return yScale(d[1]) + half
+      })
+      .attr('width', xScale.bandwidth())
+      .attr('height', (d, i, nodes) => {
+        const ki = keyIndex(d3.select(nodes[i].parentNode).datum().key)
+        const pixelHeight = yScale(d[0]) - yScale(d[1])
+        const half = segmentGapPx / 2
+        if (ki === 0) return Math.max(0, pixelHeight - half)
+        if (ki === keys.length - 1) return Math.max(0, pixelHeight - half)
+        return Math.max(0, pixelHeight - segmentGapPx)
+      })
+      .attr('fill', (d, i, nodes) => `url(#story-s2-mv-${keyIndex(d3.select(nodes[i].parentNode).datum().key)})`)
+      .attr('rx', 1)
+      .on('mouseenter', function (event, d) {
+        const key = d3.select(this.parentNode).datum().key
+        const v = d[1] - d[0]
+        if (v > 0) showTooltip(`<strong>${d.data.year}</strong><br/>${key}: ${v} win${v !== 1 ? 's' : ''}`, event)
+      })
+      .on('mouseleave', hideTooltip)
+    merge.attr('opacity', (d) => (!activeKey ? 1 : d.key === activeKey ? 1 : 0.35))
 
     let axisX = g.select('g.axis-x')
     if (axisX.empty()) axisX = g.append('g').attr('class', 'axis-x')
-    axisX.attr('transform', `translate(0,${innerHeight})`).call(d3.axisBottom(xScale).ticks(8).tickFormat(d3.format('d')))
+    axisX.attr('transform', `translate(0,${innerHeight})`).call(d3.axisBottom(xScale).tickFormat((d) => d))
     axisX.selectAll('text').attr('font-size', '10px').attr('font-family', 'var(--font-mono)')
 
     let axisY = g.select('g.axis-y')
@@ -69,30 +107,22 @@
 
 <div class="chart-wrap" bind:this={containerEl}>
   {#if data.length}
-    <svg bind:this={svgEl} class="torch-chart"></svg>
-    <div class="legend">
-      <button
-        type="button"
-        class="legend-item"
-        class:selected={activeKey === 'MV Agusta'}
-        class:dimmed={activeKey !== null && activeKey !== 'MV Agusta'}
-        onmouseenter={() => (hoveredKey = 'MV Agusta')}
-        onmouseleave={() => (hoveredKey = null)}
-        onclick={() => (selectedKey = selectedKey === 'MV Agusta' ? null : 'MV Agusta')}
-      >
-        <span class="legend-swatch" style="background:{NATIONALITY_COLORS.Italian}"></span> MV Agusta
-      </button>
-      <button
-        type="button"
-        class="legend-item"
-        class:selected={activeKey === 'Others'}
-        class:dimmed={activeKey !== null && activeKey !== 'Others'}
-        onmouseenter={() => (hoveredKey = 'Others')}
-        onmouseleave={() => (hoveredKey = null)}
-        onclick={() => (selectedKey = selectedKey === 'Others' ? null : 'Others')}
-      >
-        <span class="legend-swatch line"></span> Others
-      </button>
+    <svg bind:this={svgEl} class="torch-chart" role="img" aria-labelledby={chartAriaLabelledby}></svg>
+    <div class="legend" role="group" aria-label="Filter by constructor">
+      {#each keys as key, i}
+        <button
+          type="button"
+          class="legend-item"
+          class:selected={activeKey === key}
+          class:dimmed={activeKey !== null && activeKey !== key}
+          aria-pressed={activeKey === key}
+          onmouseenter={() => (hoveredKey = key)}
+          onmouseleave={() => (hoveredKey = null)}
+          onclick={() => (selectedKey = selectedKey === key ? null : key)}
+        >
+          <span class="legend-swatch" style="background-color: {colors[i]}" aria-hidden="true"></span> {key}
+        </button>
+      {/each}
     </div>
   {:else}
     <p class="no-data">No data for 1958–1967.</p>
@@ -105,13 +135,11 @@
   .torch-chart :global(.tick line) { stroke: var(--muted); }
   .torch-chart :global(.tick text) { fill: var(--muted); }
   .torch-chart :global(.y-axis-title) { fill: var(--muted); font-size: 10px; font-family: var(--font-mono); }
-  .torch-chart :global(.others-line) { stroke: var(--muted); }
-  .legend { display: flex; gap: 1rem; margin-top: 0.5rem; font-size: 0.6rem; color: var(--muted2); font-family: var(--font-mono); }
+  .legend { display: flex; gap: 1rem; margin-top: 0; font-size: 0.6rem; color: var(--muted2); font-family: var(--font-mono); }
   .legend-item { display: inline-flex; align-items: center; gap: 0.35rem; background: none; border: 1px solid transparent; border-radius: 2px; padding: 0.2rem 0.4rem; cursor: pointer; color: inherit; font: inherit; }
   .legend-item:hover { border-color: var(--muted); }
   .legend-item.selected { border-color: var(--muted2); opacity: 1; }
   .legend-item.dimmed { opacity: 0.4; }
   .legend-swatch { display: inline-block; width: 10px; height: 10px; border-radius: 1px; flex-shrink: 0; }
-  .legend-swatch.line { background: none !important; border: 2px solid var(--muted); }
   .no-data { font-size: 0.75rem; color: var(--muted); padding: 0.5rem 0; }
 </style>

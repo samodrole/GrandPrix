@@ -46,6 +46,8 @@
   const constructors = constructorList
   const effectiveLinks = linksForConstructor
 
+  let { chartAriaLabelledby } = $props()
+
   let containerEl
   let chartAreaEl
   let canvasEl
@@ -67,7 +69,7 @@
   const LABEL_ZOOM_ANCHOR = 1.1
   const DRAW_PALETTE = { pink: '#ff018f', gold: '#ffcc00', purple: '#2a0c62', dark: '#11012e' }
   const DRAW_WHITE = 'rgba(255,255,255,0.95)'
-  const DRAW_LINK_OPACITY = 'rgba(255,255,255,0.06)'
+  const DRAW_LINK_OPACITY = 'rgba(255,255,255,0.4)'
 
   function darken25x(hex) {
     const m = (hex || '').match(/^#?([0-9a-fA-F]{6})$/)
@@ -370,7 +372,7 @@
       } else {
         const isRiderHovered = d.id === hoveredNodeId
         const fillOp = op * (isRiderHovered ? 0.9 : 0.8)
-        const strokeOp = op * (isRiderHovered ? 0.9 : 0.45)
+        const strokeOp = op * (isRiderHovered ? 0.9 : 0.6)
         ctx.fillStyle = `rgba(10,10,10,${fillOp})`
         ctx.strokeStyle = `rgba(255,255,255,${strokeOp})`
         ctx.lineWidth = lw
@@ -484,7 +486,7 @@
           const boxLeft = cx - chipW / 2
           const boxTop = cy - chipH / 2
           ctx.fillStyle = 'rgba(20,20,28,0.92)'
-          ctx.strokeStyle = 'rgba(255,255,255,0.4)'
+          ctx.strokeStyle = 'rgba(255,255,255,0.8)'
           ctx.lineWidth = 1 * chipScale
           ctx.save()
           ctx.translate(cx, cy)
@@ -768,10 +770,10 @@
   })
 </script>
 
-<div class="story5-chart-wrap" bind:this={containerEl}>
-  <p class="chart-caption story5-caption">{constructorName} <span class="story5-season">· Season {season}</span></p>
+<div class="story5-chart-wrap" bind:this={containerEl} role="img" aria-labelledby={chartAriaLabelledby}>
+  <p class="chart-caption story5-caption" id="story5-inner-caption">{constructorName} <span class="story5-season">· Season {season}</span></p>
   <div class="story5-chart-area" bind:this={chartAreaEl}>
-    <canvas bind:this={canvasEl} class="story5-canvas"></canvas>
+    <canvas bind:this={canvasEl} class="story5-canvas" title="{constructorName} rider network, season {season}"></canvas>
   </div>
 </div>
 

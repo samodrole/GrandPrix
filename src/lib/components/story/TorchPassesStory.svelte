@@ -94,10 +94,11 @@
   <StorySectionNav scrollContainer={scrollContainer} activeIndex={activeSectionIndex} />
 
   <div class="story-scroll" bind:this={scrollContainer}>
-    <section id="hero" class="story-section">
+    <section id="hero" class="story-section" aria-label="Introduction">
       <div
         class="section-bg"
         style="background-image: url('{heroImage}'); transform: translateY({parallaxOffsets[0]}px);"
+        aria-hidden="true"
       ></div>
       <div class="section-content hero-content">
         <h1 class="hero-title">Machines That Conquered</h1>
@@ -123,10 +124,10 @@
         <p class="chapter-body">Then Italy arrived.</p>
         <p class="chapter-body">
           Gilera had been racing before the war. MV Agusta had money and ambition in equal measure. Moto Guzzi had engineers who thought about aerodynamics before the word was fashionable in motorsport. By 1952 the Italian factories were not just competitive — they were reorganising the sport around their resources. Norton won its last constructor title in 1951. It would be more than fifty years before a British machine won another.</p>
-        <div class="chapter-chart">
-          <p class="chart-caption">Constructor wins by nation, 1949–1957</p>
-          <Story1WinsByNation1949_57 />
-        </div>
+        <figure id="chart-story1-nation" class="chapter-chart">
+          <figcaption class="chart-caption" id="chart-story1-nation-caption">Constructor wins by nation, 1949–1957</figcaption>
+          <Story1WinsByNation1949_57 chartAriaLabelledby="chart-story1-nation-caption" />
+        </figure>
         <p class="chapter-body">
           What followed was the most concentrated factory war in Grand Prix history. Between 1953 and 1957, three Italian manufacturers — Gilera, MV Agusta and Moto Guzzi — contested every title between themselves. Geoff Duke, the sport's first true superstar, left Norton for Gilera and won three consecutive championships. Moto Guzzi sent their machines to a wind tunnel. MV Agusta hired engineers away from the aircraft industry.</p>
         <p class="chapter-body">The racing was extraordinary. The spending was not sustainable.</p>
@@ -134,10 +135,10 @@
           In the winter of 1957, Gilera, Mondial and Moto Guzzi announced simultaneous withdrawal from Grand Prix racing. The stated reason was cost. The real reason was that three proud Italian manufacturers had looked at each other and realised that none of them could afford to lose — and none of them could afford to keep winning at this rate.</p>
         <p class="chapter-body">
           The war ended not on a racetrack but in a boardroom. The constructors championship had existed for nine seasons. Already it had produced its first crisis: what happens when the machines that define an era simply choose to leave.</p>
-        <div class="chapter-chart">
-          <p class="chart-caption">Wins per constructor, 1953–1957 season-by-season</p>
-          <Story1WinsPerConstructor1953_57 />
-        </div>
+        <figure id="chart-story1-constructor" class="chapter-chart">
+          <figcaption class="chart-caption" id="chart-story1-constructor-caption">Wins per constructor, 1953–1957 season-by-season</figcaption>
+          <Story1WinsPerConstructor1953_57 chartAriaLabelledby="chart-story1-constructor-caption" />
+        </figure>
         <p class="chapter-body">
           MV Agusta stayed. One Italian manufacturer had calculated that withdrawal was the wrong move — or perhaps that the prize of being the last one standing was worth the cost of remaining. That calculation would define the next sixteen years.</p>
       </div>
@@ -163,19 +164,19 @@
         <p class="chapter-body">This is the context that makes what happened in 1961 so significant.</p>
         <p class="chapter-body">
           Honda arrived from Japan with a completely different philosophy of motorcycle engineering. Where European constructors built single-cylinder or twin-cylinder machines, Honda built fours and fives. Where European engineers trusted experience, Honda trusted calculation. They qualified on the front row in their first season. By 1966 they were winning championships.</p>
-        <div class="chapter-chart">
-          <p class="chart-caption">MV Agusta wins vs. all other constructors, 1958–1967</p>
-          <Story2MVvsOthers1958_67 />
-        </div>
+        <figure id="chart-story2-mv" class="chapter-chart">
+          <figcaption class="chart-caption" id="chart-story2-mv-caption">MV Agusta wins vs. all other constructors, 1958–1967</figcaption>
+          <Story2MVvsOthers1958_67 chartAriaLabelledby="chart-story2-mv-caption" />
+        </figure>
         <p class="chapter-body">
           MV Agusta's response was not to match Honda's technology — it was to find the best riders on earth and pay them whatever it took. Giacomo Agostini arrived in 1965. He was twenty-two years old and he was, by some distance, the fastest motorcycle racer alive. For the next eight years he and MV Agusta were effectively the same thing.</p>
         <p class="chapter-body">
           Honda fought back hard in 1966 and 1967. The racing was genuine — two engineering philosophies, two nations, two completely different ideas about what a Grand Prix motorcycle should be. Then Honda withdrew. The stated reason was new regulations restricting cylinder counts. The real reason, as with Gilera a decade earlier, was that the sport had once again become too expensive for a manufacturer whose primary business was selling road motorcycles.</p>
         <p class="chapter-body">MV Agusta was alone again.</p>
-        <div class="chapter-chart">
-          <p class="chart-caption">Season-by-season constructor wins, 1958–1973</p>
-          <Story2ConstructorWins1958_73 />
-        </div>
+        <figure id="chart-story2-constructor" class="chapter-chart">
+          <figcaption class="chart-caption" id="chart-story2-constructor-caption">Season-by-season constructor wins, 1958–1973</figcaption>
+          <Story2ConstructorWins1958_73 chartAriaLabelledby="chart-story2-constructor-caption" />
+        </figure>
         <p class="chapter-body">
           Agostini won eight consecutive 500cc world championships between 1966 and 1973. No rider in any major motorsport series has won that many consecutive titles. For a period stretching across nearly a decade, the outcome of the premier class world championship was not a question — it was an administrative procedure.</p>
         <p class="chapter-body">
@@ -202,18 +203,18 @@
           The rule that changed everything was almost invisible when it passed. A regulation adjustment in 1969 opened the 500cc class to two-stroke engines. Nobody understood immediately what this meant. It took five years for the Japanese factories to understand it. It took one season for everyone else to understand what the Japanese factories had understood.</p>
         <p class="chapter-body">
           The two-stroke engine is simpler, lighter and — when developed with sufficient industrial resources — more powerful than the four-stroke alternative. MV Agusta had spent twenty years perfecting the four-stroke Grand Prix motorcycle. Yamaha, Honda, Suzuki and Kawasaki had spent five years building something that made all that refinement irrelevant.</p>
-        <div class="chapter-chart">
-          <p class="chart-caption">Four-stroke vs. two-stroke wins, 1970–1978</p>
-          <Story3FourVsTwoStroke1970_78 />
-        </div>
+        <figure id="chart-story3-stroke" class="chapter-chart">
+          <figcaption class="chart-caption" id="chart-story3-stroke-caption">Four-stroke vs. two-stroke wins, 1970–1978</figcaption>
+          <Story3FourVsTwoStroke1970_78 chartAriaLabelledby="chart-story3-stroke-caption" />
+        </figure>
         <p class="chapter-body">
           Agostini himself saw what was coming before MV Agusta did. In 1974 he left — the greatest rider of his generation abandoning the greatest team of the previous generation to ride for Yamaha. He won the championship. The metaphor was almost too neat.</p>
         <p class="chapter-body">
           What followed was not a dynasty but a war. Four Japanese factories, all capable of winning, all backed by industrial budgets that made the Italian manufacturers' spending of the 1950s look like a weekend hobby. Yamaha won in 1974 and 1975. Suzuki won in 1976 and 1977. Yamaha won again in 1978 and 1980. Honda returned in 1979 and began the most sustained period of Japanese constructor dominance the sport had seen.</p>
-        <div class="chapter-chart">
-          <p class="chart-caption">Constructor wins by manufacturer, 1974–2001</p>
-          <Story3JapaneseWins1974_2001 />
-        </div>
+        <figure id="chart-story3-japanese" class="chapter-chart">
+          <figcaption class="chart-caption" id="chart-story3-japanese-caption">Constructor wins by manufacturer, 1974–2001</figcaption>
+          <Story3JapaneseWins1974_2001 chartAriaLabelledby="chart-story3-japanese-caption" />
+        </figure>
         <p class="chapter-body">
           What made this era different from MV Agusta's reign was competition. No single manufacturer dominated for more than a few consecutive seasons. The titles moved between factories. Riders moved between factories. The sport developed something it had never quite had during the long European era: genuine, sustained, technically sophisticated rivalry.</p>
         <p class="chapter-body">
@@ -230,7 +231,7 @@
         <div class="story-float-imgs" aria-hidden="true">
           <img class="story-float-img pos-tl" src={story4Four[0]} alt="" style="transform: translateY({parallaxOffsets[4] * 0.25}px);" />
           <img class="story-float-img pos-mr" src={story4Four[1]} alt="" style="transform: translateY({parallaxOffsets[4] * 0.57}px);" />
-          <img class="story-float-img pos-bl" src={story4Four[2]} alt="" style="transform: translateY({parallaxOffsets[4] * 0.75}px);" />
+          <img class="story-float-img pos-bl2" src={story4Four[2]} alt="" style="transform: translateY({parallaxOffsets[4] * 0.75}px);" />
           <img class="story-float-img pos-ml" src={story4Four[3]} alt="" style="transform: translateY({parallaxOffsets[4] * 0.42}px);" />
         </div>
         <header class="chapter-header">
@@ -243,20 +244,20 @@
         <p class="chapter-body">
           Honda and Yamaha adapted instantly. They had industrial resources, development infrastructure and institutional memory stretching back to the 1960s. For the first five years of MotoGP, the title passed between Honda and Yamaha as if the class change had barely registered.</p>
         <p class="chapter-body">Then 2007 happened.</p>
-        <div class="chapter-chart">
-          <p class="chart-caption">MotoGP constructor wins by year, 2002–present</p>
-          <Story4MotoGPWins2002 />
-        </div>
+        <figure id="chart-story4-motogp" class="chapter-chart">
+          <figcaption class="chart-caption" id="chart-story4-motogp-caption">MotoGP constructor wins by year, 2002–present</figcaption>
+          <Story4MotoGPWins2002 chartAriaLabelledby="chart-story4-motogp-caption" />
+        </figure>
         <p class="chapter-body">
           Casey Stoner was twenty-one years old and he rode the Ducati Desmosedici in a way that nobody else could or would. The machine was fast in a straight line and difficult everywhere else. Stoner made it look inevitable. He won ten races that season. An Italian manufacturer had won the premier class for the first time in thirty years.</p>
         <p class="chapter-body">
           It was not the beginning of an Italian dynasty. Stoner himself left Ducati for Honda three years later. But it established something important: MotoGP was not a closed system. The four-stroke formula had reopened the constructor championship to anyone with the engineering ambition and budget to compete.</p>
         <p class="chapter-body">
           KTM arrived as a serious force in the mid-2010s. Aprilia, which had spent years as a midfield manufacturer, developed into a genuine title contender by 2022. Ducati built a machine so technically sophisticated that by 2023 they had effectively flooded the grid — with factory bikes, satellite bikes, and year-old machinery, all faster than most of their rivals' current equipment.</p>
-        <div class="chapter-chart">
-          <p class="chart-caption">Constructor championship points share (wins share), 2015–present</p>
-          <Story4PointsShare2015 />
-        </div>
+        <figure id="chart-story4-points" class="chapter-chart">
+          <figcaption class="chart-caption" id="chart-story4-points-caption">Constructor championship points share (wins share), 2015–present</figcaption>
+          <Story4PointsShare2015 chartAriaLabelledby="chart-story4-points-caption" />
+        </figure>
         <p class="chapter-body">
           Honda has not won a MotoGP constructor title since 2021. Yamaha last won in 2015. The manufacturers who defined fifty years of Grand Prix motorcycle racing are, at the time of writing, no longer the fastest machines on the grid.</p>
         <p class="chapter-body">
@@ -280,9 +281,10 @@
         <p class="chapter-body">The dashboard was built for those.</p>
         <p class="chapter-body">
           At its centre is a network. Every constructor that ever entered the premier class sits as a node. Every rider who ever raced for them connects outward like spokes. Seventy-five years of machine and human relationships, rendered as geometry. Honda's node is vast — thousands of rider connections accumulated across six decades. AJS in 1953 is a single wheel of names most people have never heard. Both are true. Both are the same sport.</p>
-        <div class="chapter-chart">
-          <Story5NetworkChart />
-        </div>
+        <figure id="chart-story5-network" class="chapter-chart">
+          <figcaption class="chart-caption" id="chart-story5-network-caption">Interactive network of constructors and riders, 1949–2025</figcaption>
+          <Story5NetworkChart chartAriaLabelledby="chart-story5-network-caption" />
+        </figure>
         <p class="chapter-body">
           The timeline at the bottom changes everything. Drag it. Watch the network breathe. Constructors appear and disappear. Rider clouds expand during factory wars and contract during lean seasons. The 1957 withdrawal looks like three nodes blinking out simultaneously. The 1974 two-stroke revolution looks like the entire left side of the graph dimming while the right side ignites.</p>
         <p class="chapter-body">
@@ -310,6 +312,18 @@
         </p>
       </div>
     </section>
+
+    <footer id="story-footer" class="story-footer">
+      <div class="footer-content">
+        <h3 class="footer-heading">Sources</h3>
+        <ul class="footer-sources">
+          <li><a href="https://www.motogp.com" target="_blank" rel="noopener noreferrer">MotoGP.com</a> — official results and standings</li>
+          <li><a href="https://en.wikipedia.org/wiki/Grand_Prix_motorcycle_racing" target="_blank" rel="noopener noreferrer">Wikipedia</a> — Grand Prix motorcycle racing history and season articles</li>
+          <li>FIM 500cc / MotoGP World Championship records (1949–2025)</li>
+        </ul>
+        <p class="footer-credit">Created by <a href="https://samodrole.com" target="_blank" rel="noopener noreferrer">SamoDrole</a> / 2025</p>
+      </div>
+    </footer>
   </div>
 </div>
 
@@ -335,6 +349,9 @@
     align-items: center;
     justify-content: center;
     padding: 4rem 2rem;
+  }
+
+  #hero {
     overflow: hidden;
   }
 
@@ -369,7 +386,7 @@
   }
 
   #story-5 .section-bg-story5 {
-    opacity: 0.5;
+    opacity: 0.6;
   }
   #story-5 .section-bg-story5::after {
     background: linear-gradient(to top, rgba(5, 5, 5, 0.7) 0%, rgba(5, 5, 5, 1) 100%);
@@ -386,6 +403,7 @@
     position: absolute;
     width: clamp(180px, 20vw, 420px);
     height: auto;
+    min-height: 200px;
     max-height: 400px;
     object-fit: cover;
     opacity: 0.3;
@@ -395,7 +413,7 @@
 
   .story-float-img.pos-tl {
     top: 3%;
-    right: 89%;
+    right: 86%;
   }
 
   .story-float-img.pos-mr {
@@ -405,6 +423,11 @@
 
   .story-float-img.pos-bl {
     top: 58%;
+    right: 96%;
+  }
+
+  .story-float-img.pos-bl2 {
+    top: 63%;
     right: 96%;
   }
 
@@ -431,7 +454,7 @@
   }
 
   .border-box {
-    border-top: 1px solid rgba(61, 61, 66, 0.4);
+    border-top: 1px solid rgba(61, 61, 66, 0.5);
     height: 1px;
     margin: 2rem 0;
   }
@@ -481,7 +504,7 @@
   }
 
   .chapter-body {
-    font-size: 0.78rem;
+    font-size: 0.85rem;
     line-height: 1.7;
     color: var(--text2);
     font-family: var(--font-mono);
@@ -513,20 +536,88 @@
     margin-bottom: 0;
   }
 
+  @keyframes cta-btn-border-pulse {
+    0%, 100% { border-color: var(--border); }
+    50% { border-color: color-mix(in srgb, var(--accent) 80%, transparent); }
+  }
+
   .cta-btn {
     font-family: var(--font-mono);
-    font-size: 0.8rem;
+    font-size: 0.85rem;
     letter-spacing: 0.08em;
     color: var(--accent);
     background: transparent;
     border: 1px solid var(--border);
-    padding: 0.6rem 1rem;
+    padding: 1rem;
     cursor: pointer;
     transition: background 0.2s, border-color 0.2s;
+    animation: cta-btn-border-pulse 1.5s ease-in-out infinite;
   }
 
   .cta-btn:hover {
     background: rgba(255, 255, 255, 0.06);
     border-color: var(--accent);
+  }
+
+  .story-footer {
+    padding: 4rem 2rem 3rem;
+    border-top: 1px solid var(--border);
+    background: var(--bg2);
+  }
+
+  @media (min-width: 900px) {
+    .story-footer {
+      padding-left: 4rem;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .story-footer {
+      padding: 3rem 1rem 2.5rem;
+    }
+  }
+
+  .footer-content {
+    max-width: 60ch;
+    margin: 0 auto;
+    color: var(--muted);
+  }
+
+  .footer-heading {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .footer-sources {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 2rem;
+    font-size: 0.78rem;
+    line-height: 1.8;
+    font-family: var(--font-mono);
+  }
+
+  .footer-sources li {
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-sources a {
+    color: var(--muted);
+  }
+
+  .footer-sources a:hover {
+    text-decoration: underline;
+  }
+
+  .footer-credit {
+    font-size: 0.75rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    font-family: var(--font-mono);
+    margin: 0;
   }
 </style>

@@ -5,6 +5,8 @@
   import { showTooltip, hideTooltip } from '../../stores/ui.js'
   import { ensureBarTextures } from '../../storyChartTextures.js'
 
+  let { chartAriaLabelledby } = $props()
+
   const data = $derived(getWinsByNation1949_1957())
   let containerEl = $state(null)
   let svgEl = $state(null)
@@ -15,7 +17,7 @@
 
   let width = $state(520)
   let height = $state(200)
-  let selectedKey = $state(null)
+  let selectedKey = $state('British')
   let hoveredKey = $state(null)
   const activeKey = $derived(hoveredKey ?? selectedKey)
 
@@ -28,6 +30,7 @@
     const stacked = stack(data.map((d) => ({ ...d })))
     const maxY = d3.max(stacked, (s) => d3.max(s, (d) => d[1])) || 1
     const barGapPx = 2
+    const segmentGapPx = 4
     const xScale = d3.scaleBand().domain(data.map((d) => String(d.year))).range([0, innerWidth]).paddingInner(Math.min(0.99, (barGapPx * data.length) / innerWidth)).paddingOuter(0.1)
     const yScale = d3.scaleLinear().domain([0, maxY]).range([innerHeight, 0])
 
@@ -43,9 +46,22 @@
     const merge = enter.merge(bars)
     merge.selectAll('rect').data((d) => d).join('rect')
       .attr('x', (d) => xScale(String(d.data.year)))
-      .attr('y', (d) => yScale(d[1]))
+      .attr('y', (d, i, nodes) => {
+        const keyIndex = keys.indexOf(d3.select(nodes[i].parentNode).datum().key)
+        const pixelHeight = yScale(d[0]) - yScale(d[1])
+        const half = segmentGapPx / 2
+        if (keyIndex === 0) return yScale(d[1])
+        return yScale(d[1]) + half
+      })
       .attr('width', xScale.bandwidth())
-      .attr('height', (d) => yScale(d[0]) - yScale(d[1]))
+      .attr('height', (d, i, nodes) => {
+        const keyIndex = keys.indexOf(d3.select(nodes[i].parentNode).datum().key)
+        const pixelHeight = yScale(d[0]) - yScale(d[1])
+        const half = segmentGapPx / 2
+        if (keyIndex === 0) return Math.max(0, pixelHeight - half)
+        if (keyIndex === keys.length - 1) return Math.max(0, pixelHeight - half)
+        return Math.max(0, pixelHeight - segmentGapPx)
+      })
       .attr('fill', (d, i, nodes) => `url(#story-s1-nation-${keys.indexOf(d3.select(nodes[i].parentNode).datum().key)})`)
       .attr('rx', 1)
       .on('mouseenter', function (event, d) {
@@ -83,19 +99,20 @@
 
 <div class="chart-wrap" bind:this={containerEl}>
   {#if data.length}
-    <svg bind:this={svgEl} class="torch-chart"></svg>
-    <div class="legend">
+    <svg bind:this={svgEl} class="torch-chart" role="img" aria-labelledby={chartAriaLabelledby}></svg>
+    <div class="legend" role="group" aria-label="Filter by nationality">
       {#each keys as key, i}
         <button
           type="button"
           class="legend-item"
           class:selected={activeKey === key}
           class:dimmed={activeKey !== null && activeKey !== key}
+          aria-pressed={activeKey === key}
           onmouseenter={() => (hoveredKey = key)}
           onmouseleave={() => (hoveredKey = null)}
           onclick={() => (selectedKey = selectedKey === key ? null : key)}
         >
-          <span class="legend-swatch" style="background:{colors[i]}"></span> {key}
+          <span class="legend-swatch" style="background-color: {colors[i]}" aria-hidden="true"></span> {key}
         </button>
       {/each}
     </div>
@@ -110,7 +127,7 @@
   .torch-chart :global(.tick line) { stroke: var(--muted); }
   .torch-chart :global(.tick text) { fill: var(--muted); }
   .torch-chart :global(.y-axis-title) { fill: var(--muted); font-size: 10px; font-family: var(--font-mono); }
-  .legend { display: flex; gap: 1rem; margin-top: 0.5rem; font-size: 0.6rem; color: var(--muted2); font-family: var(--font-mono); flex-wrap: wrap; }
+  .legend { display: flex; gap: 1rem; margin-top: 0; font-size: 0.6rem; color: var(--muted2); font-family: var(--font-mono); flex-wrap: wrap; }
   .legend-item { display: inline-flex; align-items: center; gap: 0.35rem; background: none; border: 1px solid transparent; border-radius: 2px; padding: 0.2rem 0.4rem; cursor: pointer; color: inherit; font: inherit; }
   .legend-item:hover { border-color: var(--muted); }
   .legend-item.selected { border-color: var(--muted2); opacity: 1; }

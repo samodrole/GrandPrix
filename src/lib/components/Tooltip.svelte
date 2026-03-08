@@ -160,6 +160,9 @@
     class="tooltip"
     class:constructor={$tooltip.kind === 'constructor'}
     bind:this={el}
+    role="status"
+    aria-live="polite"
+    aria-atomic="true"
     style="left: {pos.left}px; top: {pos.top}px; --tooltip-accent: {$tooltip.accent || 'var(--accent)'}"
   >
     <div class="tooltip-kind {$tooltip.kind || ''}">

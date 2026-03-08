@@ -1,4 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" fill="#020a12"/>
-  <text x="4" y="24" font-family="monospace" font-size="20" font-weight="bold" fill="#00d4ff">GP</text>
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="32" height="32" fill="#0E0E0E"/>
+<g clip-path="url(#clip0_5508_28626)">
+<path d="M21 22.25C21 22.913 21.2634 23.5489 21.7322 24.0178C22.2011 24.4866 22.837 24.75 23.5 24.75C24.163 24.75 24.7989 24.4866 25.2678 24.0178C25.7366 23.5489 26 22.913 26 22.25C26 21.587 25.7366 20.9511 25.2678 20.4822C24.7989 20.0134 24.163 19.75 23.5 19.75C22.837 19.75 22.2011 20.0134 21.7322 20.4822C21.2634 20.9511 21 21.587 21 22.25Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7.25 21V22.25C7.25 22.913 7.51339 23.5489 7.98223 24.0178C8.45107 24.4866 9.08696 24.75 9.75 24.75C10.413 24.75 11.0489 24.4866 11.5178 24.0178C11.9866 23.5489 12.25 22.913 12.25 22.25V16H8.5C7.50544 16 6.55161 16.3951 5.84835 17.0983C5.14509 17.8016 4.75 18.7554 4.75 19.75V21H17.25C17.7133 19.6614 18.5462 18.4814 19.6523 17.5966C20.7583 16.7117 22.0924 16.1582 23.5 16V9.75C23.5 9.08696 23.2366 8.45107 22.7678 7.98223C22.2989 7.51339 21.663 7.25 21 7.25H19.75" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8.5 12.25H12.25" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<defs>
+<clipPath id="clip0_5508_28626">
+<rect width="30" height="30" fill="white" transform="translate(1 1)"/>
+</clipPath>
+</defs>
 </svg>

@@ -75,8 +75,8 @@
   {#if data.length}
     <svg bind:this={svgEl} class="torch-chart"></svg>
     <div class="legend">
-      <span class="legend-swatch fill" style="background:{NATIONALITY_COLORS.Italian}"></span> MV Agusta (area)
-      <span class="legend-swatch line" style="border-color:{NATIONALITY_COLORS.Japanese}"></span> Honda (line)
+      <span class="legend-swatch fill" style="background-color: {NATIONALITY_COLORS.Italian}"></span> MV Agusta (area)
+      <span class="legend-swatch line" style="border-color: {NATIONALITY_COLORS.Japanese}"></span> Honda (line)
     </div>
   {:else}
     <p class="no-data">No data for 1958–1973.</p>
@@ -94,7 +94,7 @@
   .legend {
     display: flex;
     gap: 1rem;
-    margin-top: 0.5rem;
+    margin-top: 0;
     font-size: 0.6rem;
     color: var(--muted2);
     font-family: var(--font-mono);

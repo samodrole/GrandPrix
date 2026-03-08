@@ -5,9 +5,9 @@
 <div class="ch">
   <div>
     <div class="ch-title-pre">// MODULE_{moduleId}</div>
-    <div class="ch-title">{title}</div>
+    <h2 class="ch-title">{title}</h2>
     {#if subtitle}
-      <div class="ch-sub">{subtitle}</div>
+      <p class="ch-sub">{subtitle}</p>
     {/if}
   </div>
   {#if children}

@@ -5,6 +5,8 @@
   import { showTooltip, hideTooltip } from '../../stores/ui.js'
   import { ensureBarTextures } from '../../storyChartTextures.js'
 
+  let { chartAriaLabelledby } = $props()
+
   const { data: rawData, constructorNames } = $derived(getMotoGPConstructorWinsPerSeason2002())
   const data = $derived(
     rawData.map((row) => {
@@ -21,7 +23,7 @@
 
   let width = $state(520)
   let height = $state(280)
-  let selectedKey = $state(null)
+  let selectedKey = $state('Ducati')
   let hoveredKey = $state(null)
   const activeKey = $derived(hoveredKey ?? selectedKey)
 
@@ -34,9 +36,11 @@
     const stacked = stack(data.map((d) => ({ ...d })))
     const maxY = d3.max(stacked, (s) => d3.max(s, (d) => d[1])) || 1
     const barGapPx = 2
+    const segmentGapPx = 2
     const xScale = d3.scaleBand().domain(data.map((d) => String(d.year))).range([0, innerWidth]).paddingInner(Math.min(0.99, (barGapPx * data.length) / innerWidth)).paddingOuter(0.05)
     const yScale = d3.scaleLinear().domain([0, maxY]).range([innerHeight, 0])
     const keyIndex = (k) => constructorNames.indexOf(k)
+    const keys = constructorNames
 
     const svg = d3.select(svgEl)
     svg.attr('width', width).attr('height', height)
@@ -46,9 +50,21 @@
 
     g.selectAll('g.bar-group').data(stacked, (d) => d.key).join('g').attr('class', 'bar-group').selectAll('rect').data((d) => d).join('rect')
       .attr('x', (d) => xScale(String(d.data.year)))
-      .attr('y', (d) => yScale(d[1]))
+      .attr('y', (d, i, nodes) => {
+        const ki = keyIndex(d3.select(nodes[i].parentNode).datum().key)
+        const half = segmentGapPx / 2
+        if (ki === 0) return yScale(d[1])
+        return yScale(d[1]) + half
+      })
       .attr('width', xScale.bandwidth())
-      .attr('height', (d) => Math.max(0, yScale(d[0]) - yScale(d[1])))
+      .attr('height', (d, i, nodes) => {
+        const ki = keyIndex(d3.select(nodes[i].parentNode).datum().key)
+        const pixelHeight = yScale(d[0]) - yScale(d[1])
+        const half = segmentGapPx / 2
+        if (ki === 0) return Math.max(0, pixelHeight - half)
+        if (ki === keys.length - 1) return Math.max(0, pixelHeight - half)
+        return Math.max(0, pixelHeight - segmentGapPx)
+      })
       .attr('fill', (d, i, nodes) => `url(#story-s4-motogp-${keyIndex(d3.select(nodes[i].parentNode).datum().key)})`)
       .attr('rx', 1)
       .on('mouseenter', function (event, d) {
@@ -86,19 +102,20 @@
 
 <div class="chart-wrap" bind:this={containerEl}>
   {#if data.length && constructorNames.length}
-    <svg bind:this={svgEl} class="torch-chart"></svg>
-    <div class="legend">
+    <svg bind:this={svgEl} class="torch-chart" role="img" aria-labelledby={chartAriaLabelledby}></svg>
+    <div class="legend" role="group" aria-label="Filter by constructor">
       {#each constructorNames as name, i}
         <button
           type="button"
           class="legend-item"
           class:selected={activeKey === name}
           class:dimmed={activeKey !== null && activeKey !== name}
+          aria-pressed={activeKey === name}
           onmouseenter={() => (hoveredKey = name)}
           onmouseleave={() => (hoveredKey = null)}
           onclick={() => (selectedKey = selectedKey === name ? null : name)}
         >
-          <span class="legend-swatch" style="background:{colors[i]}"></span> {name}
+          <span class="legend-swatch" style="background-color: {colors[i]}" aria-hidden="true"></span> {name}
         </button>
       {/each}
     </div>
@@ -113,7 +130,7 @@
   .torch-chart :global(.tick line) { stroke: var(--muted); }
   .torch-chart :global(.tick text) { fill: var(--muted); }
   .torch-chart :global(.y-axis-title) { fill: var(--muted); font-size: 10px; font-family: var(--font-mono); }
-  .legend { display: flex; gap: 0.5rem; margin-top: 0.5rem; font-size: 0.55rem; color: var(--muted2); font-family: var(--font-mono); flex-wrap: wrap; }
+  .legend { display: flex; gap: 0.5rem; margin-top: 0; font-size: 0.55rem; color: var(--muted2); font-family: var(--font-mono); flex-wrap: wrap; }
   .legend-item { display: inline-flex; align-items: center; gap: 0.35rem; background: none; border: 1px solid transparent; border-radius: 2px; padding: 0.2rem 0.4rem; cursor: pointer; color: inherit; font: inherit; }
   .legend-item:hover { border-color: var(--muted); }
   .legend-item.selected { border-color: var(--muted2); opacity: 1; }
