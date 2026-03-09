@@ -5,40 +5,30 @@
     getConstructorsForYearRangeWithHistoricalStats,
     getNetworkForYearRangeWithLinkYearsAndHistoricalStats,
     getFactoryConstructorsForSeason,
-    MIN_YEAR,
-    CURRENT_YEAR,
   } from '../../../data/index.js'
   import { showTooltip, hideTooltip } from '../../stores/ui.js'
 
-  // Random season + factory constructor (fixed on init)
-  const years = Array.from({ length: CURRENT_YEAR - MIN_YEAR + 1 }, (_, i) => MIN_YEAR + i)
-  const shuffledYears = [...years].sort(() => Math.random() - 0.5)
-  const { season, constructorId, constructorName } = (() => {
-    for (const y of shuffledYears) {
-      const factories = getFactoryConstructorsForSeason(y)
-      if (factories.length > 0) {
-        const pick = factories[Math.floor(Math.random() * factories.length)]
-        return { season: y, constructorId: pick.id, constructorName: pick.name }
-      }
-    }
-    const factories = getFactoryConstructorsForSeason(CURRENT_YEAR)
-    const pick = factories[0] ?? { id: 'honda', name: 'Honda' }
-    return { season: CURRENT_YEAR, constructorId: pick.id, constructorName: pick.name }
-  })()
+  // Random season from fixed set; show all factory constructors in that year
+  const STORY5_SEASONS = [1957, 1966, 1989, 2002, 2019, 2025]
+  const season = STORY5_SEASONS[Math.floor(Math.random() * STORY5_SEASONS.length)]
+  const factoryIds = new Set(getFactoryConstructorsForSeason(season).map((c) => c.id))
 
   const fullNetwork = getNetworkForYearRangeWithLinkYearsAndHistoricalStats(season, season)
   const allConstructors = getConstructorsForYearRangeWithHistoricalStats(season, season)
-  const constructorList = allConstructors.filter((c) => c.id === constructorId)
+  const constructorList = allConstructors.filter((c) => factoryIds.has(c.id))
   const linksForConstructor = fullNetwork.links.filter((l) => {
     const tid = typeof l.target === 'object' ? l.target.id : l.target
-    return tid === constructorId
+    return factoryIds.has(tid)
   })
   const riderIdsInChart = new Set(linksForConstructor.map((l) => (typeof l.source === 'object' ? l.source.id : l.source)))
   const riders = fullNetwork.riders.filter((r) => riderIdsInChart.has(r.id))
   const constructors = constructorList
   const effectiveLinks = linksForConstructor
 
-  let { chartAriaLabelledby } = $props()
+  let { chartAriaLabelledby, selectedSeason = $bindable() } = $props()
+  $effect(() => {
+    selectedSeason = season
+  })
 
   let containerEl
   let chartAreaEl
@@ -54,10 +44,12 @@
   let hoveredNodeId = null
   let hoveredConstructor = null
   let hoveredConstructorTimeout = null
+  /** Set in onMount; resets zoom/pan and unpins nodes. */
+  const resetViewRef = { run: () => {} }
 
-  const CONSTRUCTOR_SCALE = 2.4
+  const CONSTRUCTOR_SCALE = 12
   const CHIP_ZOOM_ANCHOR = 1.5
-  const CHIP_ZOOM_SCALE_BELOW = 0.6
+  const CHIP_ZOOM_SCALE_BELOW = 0.2
   const LABEL_ZOOM_ANCHOR = 1.1
   const DRAW_PALETTE = { pink: '#ff018f', gold: '#ffcc00', purple: '#2a0c62', dark: '#11012e' }
   const DRAW_WHITE = 'rgba(255,255,255,0.95)'
@@ -674,10 +666,10 @@
     const constructorNodes = constructors.map((c) => ({
       id: c.id,
       label: c.name,
-      wins: c.wins,
-      races: c.races,
+      wins: c.winsInRange ?? c.wins ?? 0,
+      races: c.racesInRange ?? c.races ?? 0,
+      champs: c.champsInRange ?? c.champs ?? 0,
       champion: c.champion,
-      champs: c.champs ?? 0,
       color: c.color,
       colorDark: c.colorDark,
       strokeColor: c.strokeColor,
@@ -699,7 +691,7 @@
       scheduleDraw()
     })
     d3.select(canvasEl).call(zoomBehavior)
-    const initialScale = 0.65
+    const initialScale = 0.5
     const initialTransform = d3.zoomIdentity.translate((1 - initialScale) * W / 2, (1 - initialScale) * H / 2).scale(initialScale)
     d3.select(canvasEl).call(zoomBehavior.transform, initialTransform)
     zoomTransform = initialTransform
@@ -729,6 +721,18 @@
     canvasEl.addEventListener('mousemove', handleCanvasPointer)
     canvasEl.addEventListener('mouseleave', handleCanvasLeave)
     draw()
+
+    resetViewRef.run = () => {
+      if (!canvasEl || !zoomBehavior) return
+      const scale = initialScale
+      const t = d3.zoomIdentity.translate((1 - scale) * W / 2, (1 - scale) * H / 2).scale(scale)
+      d3.select(canvasEl).transition().duration(500).call(zoomBehavior.transform, t)
+      if (simulation) {
+        simulation.nodes().forEach((n) => { n.fx = null; n.fy = null })
+        simulation.alpha(0.3).restart()
+      }
+      scheduleDraw()
+    }
 
     let resizeTimeout = null
     function onResize() {
@@ -763,9 +767,12 @@
 </script>
 
 <div class="story5-chart-wrap" bind:this={containerEl} role="img" aria-labelledby={chartAriaLabelledby}>
-  <p class="chart-caption story5-caption" id="story5-inner-caption">{constructorName} <span class="story5-season">· Season {season}</span></p>
   <div class="story5-chart-area" bind:this={chartAreaEl}>
-    <canvas bind:this={canvasEl} class="story5-canvas" title="{constructorName} rider network, season {season}"></canvas>
+    <button type="button" class="story5-reset-btn" onclick={() => resetViewRef.run()} title="Reset zoom and pan" aria-label="Reset view">
+      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.06 13a9 9 0 1 0 .49 -4.087"/><path d="M3 4.001v5h5"/><path d="M12 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/></svg>
+      <span class="story5-reset-btn-text">RESET VIEW</span>
+    </button>
+    <canvas bind:this={canvasEl} class="story5-canvas" title="Constructor–rider network, season {season}"></canvas>
   </div>
 </div>
 
@@ -777,11 +784,6 @@
     width: 100%;
     min-height: 320px;
   }
-  .story5-caption {
-    margin: 0;
-    font-size: 0.95rem;
-    opacity: 0.85;
-  }
   .story5-chart-area {
     flex: 1;
     min-height: 280px;
@@ -789,12 +791,41 @@
     border-radius: 8px;
     overflow: hidden;
   }
+  .story5-reset-btn {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    height: 28px;
+    box-sizing: border-box;
+    padding: 0 0.5rem;
+    background: var(--panel2);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    color: var(--muted2);
+    font-size: 0.65rem;
+    font-family: var(--font-mono);
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .story5-reset-btn:hover {
+    border-color: var(--muted);
+    color: var(--text);
+  }
+  .story5-reset-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .story5-reset-btn svg {
+    flex-shrink: 0;
+  }
   .story5-canvas {
     width: 100%;
     height: 100%;
     display: block;
-  }
-  .story5-season {
-    color: var(--muted);
   }
 </style>

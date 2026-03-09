@@ -43,6 +43,9 @@
   /** @type {HTMLDivElement | null} */
   let scrollContainer = $state(null)
 
+  /** Season shown in Story 5 network chart (set by child). */
+  let story5Season = $state(undefined)
+
   const SECTION_IDS = ['hero', 'story-1', 'story-2', 'story-3', 'story-4', 'story-5']
   const PARALLAX_FACTOR = 0.4
 
@@ -171,7 +174,7 @@
           <img class="story-float-img pos-ml" src={story1Four[3]} alt="" style="transform: translateY({parallaxOffsets[1] * 0.45}px);" />
         </div>
         <header class="chapter-header">
-          <span class="chapter-range">Story 1</span>
+          <span class="chapter-range">Chapter I</span>
           <h2 class="chapter-title">The Founding Wars</h2>
           <span class="chapter-range">1949–1957</span>
         </header>
@@ -209,7 +212,7 @@
           <img class="story-float-img pos-ml" src={story2Four[3]} alt="" style="transform: translateY({parallaxOffsets[2] * 0.45}px);" />
         </div>
         <header class="chapter-header">
-          <span class="chapter-range">Story 2</span>
+          <span class="chapter-range">Chapter II</span>
           <h2 class="chapter-title">The Long Reign</h2>
           <span class="chapter-range">1958–1973</span>
         </header>
@@ -251,7 +254,7 @@
           <img class="story-float-img pos-ml" src={story3Four[3]} alt="" style="transform: translateY({parallaxOffsets[3] * 0.42}px);" />
         </div>
         <header class="chapter-header">
-          <span class="chapter-range">Story 3</span>
+          <span class="chapter-range">Chapter III</span>
           <h2 class="chapter-title">The Japanese Century</h2>
           <span class="chapter-range">1974–2001</span>
         </header>
@@ -291,7 +294,7 @@
           <img class="story-float-img pos-ml" src={story4Four[3]} alt="" style="transform: translateY({parallaxOffsets[4] * 0.42}px);" />
         </div>
         <header class="chapter-header">
-          <span class="chapter-range">Story 4</span>
+          <span class="chapter-range">Chapter IV</span>
           <h2 class="chapter-title">The New Game</h2>
           <span class="chapter-range">2002–2025</span>
         </header>
@@ -301,7 +304,7 @@
           Honda and Yamaha adapted instantly. They had industrial resources, development infrastructure and institutional memory stretching back to the 1960s. For the first five years of MotoGP, the title passed between Honda and Yamaha as if the class change had barely registered.</p>
         <p class="chapter-body">Then 2007 happened.</p>
         <figure id="chart-story4-motogp" class="chapter-chart">
-          <figcaption class="chart-caption" id="chart-story4-motogp-caption">MotoGP constructor wins by year, 2002–present</figcaption>
+          <figcaption class="chart-caption" id="chart-story4-motogp-caption">MotoGP constructor wins by year, 2002–2025</figcaption>
           <Story4MotoGPWins2002 chartAriaLabelledby="chart-story4-motogp-caption" />
         </figure>
         <p class="chapter-body">
@@ -311,7 +314,7 @@
         <p class="chapter-body">
           KTM arrived as a serious force in the mid-2010s. Aprilia, which had spent years as a midfield manufacturer, developed into a genuine title contender by 2022. Ducati built a machine so technically sophisticated that by 2023 they had effectively flooded the grid — with factory bikes, satellite bikes, and year-old machinery, all faster than most of their rivals' current equipment.</p>
         <figure id="chart-story4-points" class="chapter-chart">
-          <figcaption class="chart-caption" id="chart-story4-points-caption">Constructor championship points share (wins share), 2015–present</figcaption>
+          <figcaption class="chart-caption" id="chart-story4-points-caption">Constructor Wins Share, 2015–2025</figcaption>
           <Story4PointsShare2015 chartAriaLabelledby="chart-story4-points-caption" />
         </figure>
         <p class="chapter-body">
@@ -328,7 +331,7 @@
       ></div>
       <div class="section-content">
         <header class="chapter-header">
-          <span class="chapter-range">Story 5</span>
+          <span class="chapter-range">Chapter V</span>
           <h2 class="chapter-title">Your story</h2>
           <span class="chapter-range">1949–2025</span>
         </header>
@@ -338,8 +341,8 @@
         <p class="chapter-body">
           At its centre is a network. Every constructor that ever entered the premier class sits as a node. Every rider who ever raced for them connects outward like spokes. Seventy-five years of machine and human relationships, rendered as geometry. Honda's node is vast — thousands of rider connections accumulated across six decades. AJS in 1953 is a single wheel of names most people have never heard. Both are true. Both are the same sport.</p>
         <figure id="chart-story5-network" class="chapter-chart">
-          <figcaption class="chart-caption" id="chart-story5-network-caption">Interactive network of constructors and riders, 1949–2025</figcaption>
-          <Story5NetworkChart chartAriaLabelledby="chart-story5-network-caption" />
+          <figcaption class="chart-caption" id="chart-story5-network-caption">Interactive network of constructors and riders, Season {story5Season ?? '…'}</figcaption>
+          <Story5NetworkChart bind:selectedSeason={story5Season} chartAriaLabelledby="chart-story5-network-caption" />
         </figure>
         <p class="chapter-body">
           The timeline at the bottom changes everything. Drag it. Watch the network breathe. Constructors appear and disappear. Rider clouds expand during factory wars and contract during lean seasons. The 1957 withdrawal looks like three nodes blinking out simultaneously. The 1974 two-stroke revolution looks like the entire left side of the graph dimming while the right side ignites.</p>
@@ -378,7 +381,7 @@
         </ul>
         <p class="footer-credit">Created by <a href="https://samodrole.com" target="_blank" rel="noopener noreferrer">SamoDrole</a> / 2025</p>
         <p class="footer-credit footer-kofi">
-          Like this? <a href="https://ko-fi.com/samodrole" target="_blank" rel="noopener noreferrer" title="Buy me a coffee"><img src="https://storage.ko-fi.com/cdn/fullLogoKofi.png" alt="Ko-fi" width="auto" height="13" /> Support it with a coffee</a>
+          <a href="https://ko-fi.com/samodrole" target="_blank" rel="noopener noreferrer">Support the work — buy me a coffee</a>
         </p>
       </div>
     </footer>
@@ -660,31 +663,38 @@
   }
 
   .chapter-cta {
-    margin-top: 2rem;
+    margin-top: 3rem;
     margin-bottom: 0;
   }
 
   @keyframes cta-btn-border-pulse {
-    0%, 100% { border-color: var(--border); }
-    50% { border-color: color-mix(in srgb, var(--accent) 80%, transparent); }
+    0%, 100% { border-color: var(--muted); }
+    50% { border-color: color-mix(in srgb, var(--accent) 70%, var(--muted)); }
   }
 
   .cta-btn {
     font-family: var(--font-mono);
-    font-size: 0.85rem;
+    font-size: 1rem;
     letter-spacing: 0.08em;
-    color: var(--accent);
+    color: var(--text);
     background: transparent;
-    border: 1px solid var(--border);
-    padding: 1rem;
+    border: 2px solid var(--muted);
+    border-radius: 6px;
+    padding: 1rem 1.75rem;
     cursor: pointer;
-    transition: background 0.2s, border-color 0.2s;
-    animation: cta-btn-border-pulse 1.5s ease-in-out infinite;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    animation: cta-btn-border-pulse 2s ease-in-out infinite;
   }
 
   .cta-btn:hover {
-    background: rgba(255, 255, 255, 0.06);
+    background: rgba(255, 255, 255, 0.1);
     border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .cta-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
   }
 
   .story-footer {
@@ -751,10 +761,5 @@
 
   .footer-kofi {
     margin-top: 0.25rem;
-  }
-
-  .footer-kofi img {
-    vertical-align: middle;
-    margin: 0 0.2em;
   }
 </style>

@@ -8,7 +8,11 @@
   let { chartAriaLabelledby } = $props()
 
   const raw = $derived(getConstructorWinsSharePerSeason2015())
-  const names = $derived(raw.length ? Array.from(new Set(raw.flatMap((r) => Object.keys(r.shares || {})))).filter((n) => n) : [])
+  const names = $derived(
+    raw.length
+      ? Array.from(new Set(raw.flatMap((r) => Object.keys(r.shares || {})))).filter((n) => n && raw.some((r) => (r.shares[n] || 0) > 0))
+      : []
+  )
   const data = $derived(
     raw.map((row) => {
       const r = { year: row.year }
@@ -105,6 +109,7 @@
   {#if data.length && names.length}
     <svg bind:this={svgEl} class="torch-chart" role="img" aria-labelledby={chartAriaLabelledby}></svg>
     <div class="legend" role="group" aria-label="Filter by constructor">
+      <span class="legend-hint">Click to filter</span>
       {#each names as name, i}
         <button
           type="button"
@@ -121,7 +126,7 @@
       {/each}
     </div>
   {:else}
-    <p class="no-data">No data for 2015–present.</p>
+    <p class="no-data">No data for 2015–2025.</p>
   {/if}
 </div>
 
@@ -131,7 +136,8 @@
   .torch-chart :global(.tick line) { stroke: var(--muted); }
   .torch-chart :global(.tick text) { fill: var(--muted); }
   .torch-chart :global(.y-axis-title) { fill: var(--muted); font-size: 10px; font-family: var(--font-mono); }
-  .legend { display: flex; gap: 0.5rem; margin-top: 0; font-size: 0.55rem; color: var(--muted2); font-family: var(--font-mono); flex-wrap: wrap; }
+  .legend { display: flex; align-items: center; gap: 0.5rem; margin-top: 0; font-size: 0.55rem; color: var(--muted2); font-family: var(--font-mono); flex-wrap: wrap; }
+  .legend-hint { font-size: 0.5rem; color: var(--muted); }
   .legend-item { display: inline-flex; align-items: center; gap: 0.35rem; background: none; border: 1px solid transparent; border-radius: 2px; padding: 0.2rem 0.4rem; cursor: pointer; color: inherit; font: inherit; }
   .legend-item:hover { border-color: var(--muted); }
   .legend-item.selected { border-color: var(--muted2); opacity: 1; }
