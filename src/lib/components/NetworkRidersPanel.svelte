@@ -6,6 +6,8 @@
     getConstructorChampionshipYears,
     getRiderChampionshipYearsWithConstructor,
     getRiderSeasonsWithConstructor,
+    MIN_YEAR,
+    CURRENT_YEAR,
   } from '../../data/index.js'
   import constructorDescriptionsData from '../../data/constructor_descriptions.json'
 
@@ -54,41 +56,77 @@
   })
 
   const overlayChart = $derived.by(() => {
-    const pts = overlayPoints
+    const ptsAll = overlayPoints
+    let pts = ptsAll
+    const segs = profile?.segments ?? []
+    if (segs.length > 0 && pts.length > 0) {
+      /** Only years when constructor was in championship (same source as Gantt). */
+      const inParticipation = (yr) => segs.some(([s, e]) => yr >= s && yr <= e)
+      const clipped = pts.filter((p) => inParticipation(p.year))
+      if (clipped.length > 0) pts = clipped
+    }
     const w = chartWidth
     if (!pts.length || w <= 0) return null
-    const years = pts.map((p) => p.year)
-    const minYear = Math.min(...years)
-    const maxYear = Math.max(...years)
-    const maxWins = Math.max(1, ...pts.map((p) => p.wins))
+    const minYear = MIN_YEAR
+    const maxYear = CURRENT_YEAR
     const span = maxYear - minYear || 1
-    const M = { left: 44, right: 12, top: 14, bottom: 32 }
+    const maxWins = Math.max(1, ...pts.map((p) => p.wins))
+    const M = { left: CHART_MARGIN_LEFT, right: CHART_MARGIN_RIGHT, top: 14, bottom: 32 }
     const innerW = w - M.left - M.right
     const innerH = chartHeight - M.top - M.bottom
     const x = (yr) => M.left + (innerW * (yr - minYear)) / span
-    const y = (v) => M.top + innerH - (innerH * v) / maxWins
-    const linePath = 'M' + pts.map((p) => `${x(p.year)} ${y(p.wins)}`).join(' L')
-    const areaPath =
-      'M' + x(minYear) + ' ' + y(0) + ' L' + pts.map((p) => `${x(p.year)} ${y(p.wins)}`).join(' L') + ' L' + x(maxYear) + ' ' + y(0) + ' Z'
+    const yScale = d3.scaleLinear().domain([0, maxWins]).nice()
+    const y = (v) => M.top + innerH - (innerH * v) / (yScale.domain()[1] || maxWins)
+    /** One subpath per participation segment so the line doesn’t span absence years. */
+    const linePath = (() => {
+      if (segs.length === 0) return 'M' + pts.map((p) => `${x(p.year)} ${y(p.wins)}`).join(' L')
+      const parts = []
+      for (const [s, e] of segs) {
+        const sub = pts.filter((p) => p.year >= s && p.year <= e)
+        if (sub.length === 0) continue
+        parts.push('M' + sub.map((p) => `${x(p.year)} ${y(p.wins)}`).join(' L'))
+      }
+      return parts.length ? parts.join(' ') : 'M' + pts.map((p) => `${x(p.year)} ${y(p.wins)}`).join(' L')
+    })()
+    const areaPath = (() => {
+      if (segs.length === 0) {
+        return 'M' + x(minYear) + ' ' + y(0) + ' L' + pts.map((p) => `${x(p.year)} ${y(p.wins)}`).join(' L') + ' L' + x(maxYear) + ' ' + y(0) + ' Z'
+      }
+      const parts = []
+      for (const [s, e] of segs) {
+        const sub = pts.filter((p) => p.year >= s && p.year <= e)
+        if (sub.length === 0) continue
+        parts.push(
+          'M' + x(s) + ' ' + y(0) + ' L' + sub.map((p) => `${x(p.year)} ${y(p.wins)}`).join(' L') + ' L' + x(e) + ' ' + y(0) + ' Z'
+        )
+      }
+      return parts.join(' ')
+    })()
     const xTicks = (() => {
-      const minSpacing = 32
-      const maxTicks = Math.max(3, Math.floor(innerW / minSpacing))
-      const rawStep = span <= 1 ? 1 : span / (maxTicks - 1)
-      const nice = [1, 2, 5, 10, 20, 25, 50]
-      const step = nice.find((s) => s >= rawStep) ?? nice[nice.length - 1]
-      const out = []
-      for (let yr = Math.ceil(minYear / step) * step; yr <= maxYear; yr += step) out.push(yr)
-      if (out[0] !== minYear) out.unshift(minYear)
-      if (out[out.length - 1] !== maxYear) out.push(maxYear)
-      return [...new Set(out)].sort((a, b) => a - b)
+      if (span <= 0) return [minYear]
+      const step = span / 4
+      return [...new Set([minYear, Math.round(minYear + step), Math.round(minYear + 2 * step), Math.round(minYear + 3 * step), maxYear])].sort((a, b) => a - b)
     })()
-    const yTicks = (() => {
-      const n = 5
-      const out = []
-      for (let i = 0; i <= n; i++) out.push(Math.round((maxWins * i) / n))
-      return [...new Set(out)].sort((a, b) => a - b)
-    })()
-    return { minYear, maxYear, maxWins, points: pts, linePath, areaPath, xTicks, yTicks, x, y, innerW, innerH, M, W: w, H: chartHeight }
+    const yTicks = yScale.ticks(5)
+    const yMax = yScale.domain()[1] ?? maxWins
+    return {
+      minYear,
+      maxYear,
+      maxWins: yMax,
+      points: pts,
+      pointsAll: ptsAll,
+      linePath,
+      areaPath,
+      xTicks,
+      yTicks,
+      x,
+      y,
+      innerW,
+      innerH,
+      M,
+      W: w,
+      H: chartHeight,
+    }
   })
 
   /** Hover state for overlay chart: { point, champion } or null */
@@ -130,14 +168,55 @@
   /** SVG ref for overlay chart (to inject lines texture) */
   let overlaySvgEl = $state(null)
 
-  /** Chart container width for responsive overlay chart */
+  /** Chart container width for responsive overlay and gantt (shared alignment). */
   let overlayChartWrap = $state(null)
+  let ganttChartWrap = $state(null)
   let chartWidth = $state(360)
   const chartHeight = 280
+  /** Shared margins so both charts’ left/right (y-axis) align. */
+  const CHART_MARGIN_LEFT = 44
+  const CHART_MARGIN_RIGHT = 12
+
+  /** Hover year from Gantt chart (when not hovering overlay). Enables shared vertical line across both charts. */
+  let ganttHoverYear = $state(/** @type {number | null} */ (null))
+  const sharedChartsHoverYear = $derived(overlayHover?.point?.year ?? ganttHoverYear ?? null)
+
+  /** Gantt chart: when this constructor was in the championship (all history). Uses same left/right margins as overlay for y-axis alignment. */
+  const ganttChart = $derived.by(() => {
+    const segs = profile?.segments ?? []
+    const w = chartWidth
+    if (!segs.length || w <= 0) return null
+    const minYear = MIN_YEAR
+    const maxYear = CURRENT_YEAR
+    const span = maxYear - minYear || 1
+    const M = { left: CHART_MARGIN_LEFT, right: CHART_MARGIN_RIGHT, top: 4, bottom: 20 }
+    const innerW = w - M.left - M.right
+    const barH = 20
+    const x = (yr) => M.left + (innerW * (yr - minYear)) / span
+    const xTicks = (() => {
+      if (span <= 0) return [minYear]
+      const step = span / 4
+      return [...new Set([minYear, Math.round(minYear + step), Math.round(minYear + 2 * step), Math.round(minYear + 3 * step), maxYear])].sort((a, b) => a - b)
+    })()
+    const H = M.top + barH + M.bottom
+    return {
+      minYear,
+      maxYear,
+      segments: segs,
+      x,
+      innerW,
+      barH,
+      M,
+      W: w,
+      H,
+      xTicks,
+      color: profile?.color ?? 'rgba(255,255,255,0.5)',
+    }
+  })
 
   $effect(() => {
-    if (!overlayChartWrap) return
-    const el = overlayChartWrap
+    const el = overlayChartWrap || ganttChartWrap
+    if (!el) return
     const update = () => {
       const w = el.clientWidth
       if (typeof w === 'number' && w > 0) chartWidth = w
@@ -158,6 +237,20 @@
       .stroke('rgba(255,255,255,0.28)')
       .id('overlay-lines-bg')
     d3.select(overlaySvgEl).call(linesTexture)
+  })
+
+  /** Gantt SVG ref for injecting lines texture into bar background */
+  let ganttSvgEl = $state(null)
+  $effect(() => {
+    if (!ganttSvgEl || !ganttChart) return
+    if (ganttSvgEl.querySelector('#gantt-lines-bg')) return
+    const linesTexture = textures
+      .lines()
+      .size(4)
+      .strokeWidth(1)
+      .stroke('rgba(255,255,255,0.2)')
+      .id('gantt-lines-bg')
+    d3.select(ganttSvgEl).call(linesTexture)
   })
 
   function handleOverlayMouseMove(e, chart, champYears) {
@@ -184,6 +277,27 @@
 
   function handleOverlayMouseLeave() {
     overlayHover = null
+  }
+
+  function handleGanttMouseMove(e) {
+    const g = ganttChart
+    if (!g || !e.currentTarget) {
+      ganttHoverYear = null
+      return
+    }
+    const svg = e.currentTarget
+    const rect = svg.getBoundingClientRect()
+    const px = e.clientX - rect.left
+    const year = g.minYear + ((px - g.M.left) / g.innerW) * (g.maxYear - g.minYear)
+    if (year < g.minYear || year > g.maxYear) {
+      ganttHoverYear = null
+      return
+    }
+    ganttHoverYear = Math.round(year)
+  }
+
+  function handleGanttMouseLeave() {
+    ganttHoverYear = null
   }
 
   /** Look up constructor description by label (e.g. "Honda", "MV Agusta") */
@@ -317,7 +431,7 @@
             {@const W = chart.W}
             {@const H = chart.H}
             <div class="net-panel-overlay-chart-wrap" bind:this={overlayChartWrap}>
-              <div class="net-panel-overlay-label">
+              <div class="net-panel-chart-label">
                 {#if overlayHover}
                   <span>Year: <strong>{overlayHover.point.year}</strong> · {Math.round(overlayHover.point.wins)} wins</span>
                   {#if overlayHover.champion}
@@ -326,6 +440,8 @@
                       Champion
                     </span>
                   {/if}
+                {:else if sharedChartsHoverYear != null}
+                  <span>Year: <strong>{sharedChartsHoverYear}</strong></span>
                 {:else}
                   <span class="net-panel-overlay-label-muted">Hover over chart</span>
                 {/if}
@@ -401,8 +517,10 @@
                   {/each}
                   <path class="net-panel-overlay-area" d={chart.areaPath} fill="url(#overlay-lines-bg)" fill-opacity="1" mask="url(#overlay-bg-fade-mask)" />
                   <path class="net-panel-overlay-line" d={chart.linePath} fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                  {#if sharedChartsHoverYear != null}
+                    <line class="net-panel-charts-hover-v" x1={chart.x(sharedChartsHoverYear)} x2={chart.x(sharedChartsHoverYear)} y1={M.top} y2={H - M.bottom} />
+                  {/if}
                   {#if overlayHover}
-                    <line class="net-panel-overlay-hover-v" x1={chart.x(overlayHover.point.year)} x2={chart.x(overlayHover.point.year)} y1={M.top} y2={H - M.bottom} />
                     <line class="net-panel-overlay-hover-h" x1={M.left} x2={W - M.right} y1={chart.y(overlayHover.point.wins)} y2={chart.y(overlayHover.point.wins)} />
                     <path
                       class="net-panel-overlay-hover-dot"
@@ -411,7 +529,7 @@
                     />
                   {/if}
                   {#each championshipYears as yr}
-                    {@const pt = chart.points.find((p) => p.year === yr) ?? { year: yr, wins: 0 }}
+                    {@const pt = (chart.pointsAll ?? chart.points).find((p) => p.year === yr) ?? { year: yr, wins: 0 }}
                     {@const isRiderChampYear = highlightedChampYears.includes(yr)}
                     {@const r = isRiderChampYear ? 8 : 6}
                     {@const riderHighlightActive = keyRiderRowHover !== null || keyRiderChartHighlight?.part === 'championships'}
@@ -439,6 +557,59 @@
             </div>
           {:else}
             <p class="net-panel-overlay-empty">No win data.</p>
+          {/if}
+          {#if ganttChart}
+            {@const g = ganttChart}
+            <div class="net-panel-gantt-wrap" bind:this={ganttChartWrap}>
+              <div class="net-panel-chart-label">When in championship</div>
+              <svg
+                bind:this={ganttSvgEl}
+                class="net-panel-gantt-svg"
+                width={g.W}
+                height={g.H}
+                role="img"
+                aria-label="Constructor participation timeline from {g.minYear} to {g.maxYear}."
+                onmousemove={handleGanttMouseMove}
+                onmouseleave={handleGanttMouseLeave}
+              >
+                <rect
+                  class="net-panel-gantt-bar-bg"
+                  x={g.M.left}
+                  y={g.M.top}
+                  width={g.innerW}
+                  height={g.barH}
+                  fill="url(#gantt-lines-bg)"
+                  rx="2"
+                />
+                {#each g.segments as [start, end]}
+                  {@const xStart = g.x(Math.max(start, g.minYear))}
+                  {@const xEnd = g.x(Math.min(end, g.maxYear))}
+                  {#if xEnd > xStart}
+                    <rect
+                      class="net-panel-gantt-bar"
+                      x={xStart}
+                      y={g.M.top}
+                      width={xEnd - xStart}
+                      height={g.barH}
+                      fill={g.color}
+                      fill-opacity="0.5"
+                      stroke="var(--panel)"
+                      stroke-width="1"
+                      rx="2"
+                    />
+                  {/if}
+                {/each}
+                {#if sharedChartsHoverYear != null}
+                  <line class="net-panel-charts-hover-v" x1={g.x(sharedChartsHoverYear)} x2={g.x(sharedChartsHoverYear)} y1={g.M.top} y2={g.H - g.M.bottom} />
+                {/if}
+                <line class="net-panel-gantt-axis" x1={g.M.left} y1={g.H - g.M.bottom} x2={g.W - g.M.right} y2={g.H - g.M.bottom} stroke="rgba(255,255,255,0.25)" stroke-width="1" />
+                {#each g.xTicks as tick}
+                  <line class="net-panel-gantt-tick" x1={g.x(tick)} y1={g.H - g.M.bottom} x2={g.x(tick)} y2={g.H - g.M.bottom + 4} stroke="rgba(255,255,255,0.25)" stroke-width="1" />
+                  <text class="net-panel-gantt-axis-label" x={g.x(tick)} y={g.H - 2} text-anchor="middle">{tick}</text>
+                {/each}
+                <rect class="net-panel-gantt-hit" x={g.M.left} y={g.M.top} width={g.innerW} height={g.barH} fill="transparent" />
+              </svg>
+            </div>
           {/if}
           {#if overlayStats}
             <div class="net-panel-overlay-grid" role="grid" aria-label="Constructor stats">
@@ -686,7 +857,7 @@
     font-weight: 600;
     color: var(--text2);
   }
-  .net-panel-overlay-label {
+  .net-panel-chart-label {
     font-family: var(--font-mono);
     font-size: 0.75rem;
     letter-spacing: 0.04em;
@@ -745,7 +916,7 @@
     fill: rgba(200, 153, 26, 0.12);
     pointer-events: none;
   }
-  .net-panel-overlay-hover-v,
+  .net-panel-charts-hover-v,
   .net-panel-overlay-hover-h {
     stroke: var(--cyan);
     stroke-width: 1;
@@ -778,6 +949,35 @@
     font-size: 0.75rem;
     color: var(--muted2);
     margin: 0;
+  }
+
+  .net-panel-gantt-wrap {
+    margin-top: 1rem;
+    width: 100%;
+    min-width: 0;
+  }
+  .net-panel-gantt-wrap .net-panel-chart-label {
+    margin-bottom: 0.35rem;
+  }
+  .net-panel-gantt-svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+  .net-panel-gantt-bar {
+    vector-effect: non-scaling-stroke;
+  }
+  .net-panel-gantt-axis,
+  .net-panel-gantt-tick {
+    vector-effect: non-scaling-stroke;
+  }
+  .net-panel-gantt-hit {
+    cursor: crosshair;
+    pointer-events: auto;
+  }
+  .net-panel-gantt-axis-label {
+    font-size: 0.6rem;
+    fill: var(--muted2);
   }
 
   .net-panel-description {
@@ -857,8 +1057,11 @@
       right: 0;
       width: 100% !important;
       min-width: 0 !important;
+      max-width: 100vw;
       border-left: none;
       border-right: none;
+      /* Allow inner columns area to scroll; avoids body scroll lock clipping content */
+      overflow: hidden;
     }
 
     .net-panel-resize {
@@ -867,15 +1070,33 @@
 
     .net-panel-columns {
       flex-direction: column;
+      flex: 1 1 0;
+      min-height: 0;
+      /* Single scroll container for all stacked sections */
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
     }
 
     .net-panel-col {
+      flex: 0 0 auto;
+      min-height: 0;
       border-right: none;
       border-bottom: 1px solid var(--border);
+      /* Section height follows content so parent can scroll */
+      overflow: visible;
     }
 
     .net-panel-col:last-child {
       border-bottom: none;
+    }
+
+    /* Optional: long lists still scroll inside section without double scroll */
+    .net-panel-col-body-scroll {
+      overflow: visible;
+      flex: 0 0 auto;
+      max-height: none;
     }
   }
 </style>

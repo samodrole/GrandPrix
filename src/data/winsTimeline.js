@@ -40,7 +40,11 @@ function buildWinKeypoints () {
 export const winKeypoints = buildWinKeypoints()
 
 /**
- * Interpolates keypoints into per-year data points for charting.
+ * Expands keypoints into per-year data points for charting.
+ * Between keypoints the constructor may have been absent; cumulative wins stay flat
+ * until the next season they compete (no linear interpolation across gaps).
+ * Matches seasons in buildConstructors / profile.segments.
+ *
  * @param {string} id - constructor id
  * @returns {{ year: number, wins: number }[]}
  */
@@ -48,14 +52,14 @@ export function interpolateWins (id) {
   const keys = winKeypoints[id]
   if (!keys || keys.length === 0) return []
   const pts = []
-  for (let i = 0; i < keys.length - 1; i++) {
-    const [y0, v0] = keys[i]
-    const [y1, v1] = keys[i + 1]
-    for (let yr = y0; yr < y1; yr++) {
-      pts.push({ year: yr, wins: v0 + (v1 - v0) * (yr - y0) / (y1 - y0) })
+  for (let i = 0; i < keys.length; i++) {
+    const [yi, vi] = keys[i]
+    if (i > 0) {
+      const [yp, vp] = keys[i - 1]
+      // Gap years: not in dataset; cumulative stays at vp until next keypoint
+      for (let yr = yp + 1; yr < yi; yr++) pts.push({ year: yr, wins: vp })
     }
+    pts.push({ year: yi, wins: vi })
   }
-  const last = keys[keys.length - 1]
-  pts.push({ year: last[0], wins: last[1] })
   return pts
 }

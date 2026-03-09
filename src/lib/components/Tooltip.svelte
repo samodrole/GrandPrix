@@ -166,7 +166,12 @@
     style="left: {pos.left}px; top: {pos.top}px; --tooltip-accent: {$tooltip.accent || 'var(--accent)'}"
   >
     <div class="tooltip-kind {$tooltip.kind || ''}">
-      {#if $tooltip.kind === 'constructor'}Constructor{:else if $tooltip.kind === 'rider'}Rider{:else}Data{/if}
+      {#if $tooltip.kind === 'constructor'}
+        <span>Constructor</span>
+        {#if $tooltip.badge}
+          <span class="tooltip-kind-badge">{$tooltip.badge}</span>
+        {/if}
+      {:else if $tooltip.kind === 'rider'}Rider{:else}Data{/if}
     </div>
     {@html $tooltip.html}
   </div>
@@ -189,12 +194,21 @@
   }
 
   .tooltip-kind {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
     font-size: 0.48rem;
     color: var(--muted);
     letter-spacing: 0.22em;
     margin-bottom: 0.35rem;
     text-transform: uppercase;
+  }
+  .tooltip-kind-badge {
+    font-size: 0.45rem;
+    letter-spacing: 0.12em;
+    color: var(--green);
+    flex-shrink: 0;
   }
 
   @keyframes fadein {

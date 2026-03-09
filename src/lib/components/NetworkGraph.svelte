@@ -250,6 +250,8 @@
     })
     return counts
   })
+  /** Count of constructors that are active (running in current year). */
+  const activeConstructorCount = $derived(constructors.filter((c) => (c.segments || []).some(([s, e]) => e >= CURRENT_YEAR)).length)
   const championsOnlyCount = $derived(riders.filter((r) => (r.champs || 0) > 0).length)
   const rodeForNCount = $derived(riders.filter((r) => Object.keys(r.racesByConstructor || {}).length >= riderFilterNVal).length)
   /** Riders with no finish + constructors with no rider who ever finished (excluded when "Exclude zero finishes" is on). */
@@ -261,6 +263,8 @@
     return ridersExcluded + constructorsExcluded
   })
   let selectedConstructorTypes = $state([])
+  /** When true, only show constructors that are active (running in current year). */
+  let constructorActiveOnly = $state(false)
   let constructorChampsTrackWrap = $state(null)
   let constructorWinsTrackWrap = $state(null)
   let constructorRacesTrackWrap = $state(null)
@@ -404,6 +408,7 @@
         racesIn(c) >= constructorMinRacesVal && racesIn(c) <= constructorMaxRacesVal &&
         (selectedConstructorTypes.length === 0 ||
           (c.types && c.types.length > 0 && c.types.some((t) => selectedConstructorTypes.includes(t)))) &&
+        (!constructorActiveOnly || (c.segments && c.segments.some(([s, e]) => e >= CURRENT_YEAR))) &&
         (!effectiveExcludeZeroFinishes || constructorIdsWithFinishedRider.has(c.id))
     )
   })
@@ -440,6 +445,7 @@
     constructorMaxRacesVal < effectiveMaxConstructorRaces ||
     selectedManufacturerIds.length > 0 ||
     selectedConstructorTypes.length > 0 ||
+    constructorActiveOnly === true ||
     excludeRidersWithZeroFinishes === true ||
     displayOnlyTimeframeConnections === true
   )
@@ -458,6 +464,7 @@
     constructorMaxRaces = effectiveMaxConstructorRaces
     selectedManufacturerIds = []
     selectedConstructorTypes = []
+    constructorActiveOnly = false
     excludeRidersWithZeroFinishes = true
     displayOnlyTimeframeConnections = false
     scheduleDraw()
@@ -511,6 +518,7 @@
     constructorMaxRacesVal
     selectedManufacturerIds
     selectedConstructorTypes
+    constructorActiveOnly
     excludeRidersWithZeroFinishes
     scheduleDraw()
   })
@@ -841,7 +849,8 @@
     constructorMinWinsVal > 0 || constructorMaxWinsVal < effectiveMaxConstructorWins ||
     constructorMinRacesVal > 0 || constructorMaxRacesVal < effectiveMaxConstructorRaces ||
     selectedManufacturerIds.length > 0 ||
-    selectedConstructorTypes.length > 0
+    selectedConstructorTypes.length > 0 ||
+    constructorActiveOnly
   )
 
   function riderConnectedToPassingConstructor(riderId) {
@@ -1340,6 +1349,9 @@
       const showWins = hasInRange ? winsInRange : wins
       const showRaces = hasInRange ? racesInRange : races
       const champChip = showChamps > 0 ? `<div class="tt-sub"><span class="gold">${showChamps}× Champion</span></div>` : ''
+      const con = constructorsById.get(node.id)
+      const segments = con?.segments ?? []
+      const isActive = segments.some(([start, end]) => end >= CURRENT_YEAR)
       const html =
         timeRangeHeader +
         `<div class="tt-name">${node.label ?? node.name}</div>` +
@@ -1352,7 +1364,7 @@
             `<div class="tt-k">Races</div><div class="tt-v">${showRaces}</div>` +
           `</div>` +
         `</div>`
-      return { html, kind: 'constructor', accent: node.color || 'var(--accent)' }
+      return { html, kind: 'constructor', accent: node.color || 'var(--accent)', badge: isActive ? 'Active' : '' }
     }
 
     const wins = node.wins ?? 0
@@ -1527,6 +1539,7 @@
     showTooltip(tip.html, null, {
       kind: tip.kind,
       accent: tip.accent,
+      badge: tip.badge,
       anchorX,
       anchorY,
       bounds: { left: rect.left, top: rect.top, right: rect.right, bottom: rect.bottom },
@@ -1650,6 +1663,7 @@
         showTooltip(tip.html, event, {
           kind: tip.kind,
           accent: tip.accent,
+          badge: tip.badge,
           anchorX,
           anchorY,
           bounds: rect ? { left: rect.left, top: rect.top, right: rect.right, bottom: rect.bottom } : null,
@@ -2111,6 +2125,18 @@
               <span class="net-panel-row-label">{type === 'semi-factory' ? 'Semi-factory' : type.charAt(0).toUpperCase() + type.slice(1)} ({constructorCountByType[type] ?? 0})</span>
             </label>
           {/each}
+          <label class="net-panel-row net-panel-row-switch net-switch-row">
+            <span class="net-switch net-panel-row-control" class:on={constructorActiveOnly}>
+              <input
+                type="checkbox"
+                class="net-switch-input"
+                bind:checked={constructorActiveOnly}
+                aria-label="Active only (running in current year)"
+              />
+              <span class="net-switch-track"><span class="net-switch-thumb"></span></span>
+            </span>
+            <span class="net-panel-row-label">Active ({activeConstructorCount})</span>
+          </label>
         </div>
         <div class="net-panel-wins-range">
           <div class="net-panel-slider-block">
