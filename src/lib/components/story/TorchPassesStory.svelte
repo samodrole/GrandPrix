@@ -1,7 +1,5 @@
 <script>
   import StorySectionNav from './StorySectionNav.svelte'
-  import { heroImagePool, story1Images, story2Images, story3Images, story4Images } from '../../../data/storyImages.js'
-  import { currentPage } from '../../stores/ui.js'
   import Story1WinsByNation1949_57 from './Story1WinsByNation1949_57.svelte'
   import Story1WinsPerConstructor1953_57 from './Story1WinsPerConstructor1953_57.svelte'
   import Story2MVvsOthers1958_67 from './Story2MVvsOthers1958_67.svelte'
@@ -11,6 +9,36 @@
   import Story4MotoGPWins2002 from './Story4MotoGPWins2002.svelte'
   import Story4PointsShare2015 from './Story4PointsShare2015.svelte'
   import Story5NetworkChart from './Story5NetworkChart.svelte'
+  import { heroImagePool, story1Images, story2Images, story3Images, story4Images } from '../../../data/storyImages.js'
+  import { currentPage, navMenuOpen } from '../../stores/ui.js'
+
+  const STORY_FULLSCREEN_ID = 'story-fullscreen-target'
+  let isFullscreen = $state(false)
+
+  function toggleStoryFullscreen() {
+    const el = document.getElementById(STORY_FULLSCREEN_ID)
+    if (!el) return
+    const inFs = !!(document.fullscreenElement ?? document.webkitFullscreenElement)
+    const reqFs = el.requestFullscreen ?? el.webkitRequestFullscreen
+    const exitFs = document.exitFullscreen ?? document.webkitExitFullscreen
+    if (inFs) {
+      exitFs?.call(document)
+    } else {
+      reqFs?.call(el)
+    }
+  }
+
+  $effect(() => {
+    function onFullscreenChange() {
+      isFullscreen = !!(document.fullscreenElement ?? document.webkitFullscreenElement)
+    }
+    document.addEventListener('fullscreenchange', onFullscreenChange)
+    document.addEventListener('webkitfullscreenchange', onFullscreenChange)
+    return () => {
+      document.removeEventListener('fullscreenchange', onFullscreenChange)
+      document.removeEventListener('webkitfullscreenchange', onFullscreenChange)
+    }
+  })
 
   /** @type {HTMLDivElement | null} */
   let scrollContainer = $state(null)
@@ -91,6 +119,34 @@
 </script>
 
 <div class="torch-passes">
+  <div class="sticky-nav" class:fullscreen={isFullscreen}>
+    {#if !isFullscreen}
+      <div class="nav-left">
+        <button
+          type="button"
+          class="nav-icon-btn"
+          aria-label="Open menu"
+          aria-expanded={$navMenuOpen}
+          onclick={() => navMenuOpen.set(true)}
+        >
+          <span class="nav-icon icon-menu" aria-hidden="true"></span>
+        </button>
+      </div>
+    {/if}
+    <div class="nav-right">
+      <button
+        type="button"
+        class="nav-icon-btn"
+        aria-label={isFullscreen ? 'Exit full screen' : 'Full screen'}
+        onclick={toggleStoryFullscreen}
+      >
+        <span
+          class="nav-icon {isFullscreen ? 'icon-arrows-minimize' : 'icon-arrows-maximize'}"
+          aria-hidden="true"
+        ></span>
+      </button>
+    </div>
+  </div>
   <StorySectionNav scrollContainer={scrollContainer} activeIndex={activeSectionIndex} />
 
   <div class="story-scroll" bind:this={scrollContainer}>
@@ -322,6 +378,9 @@
           <li>FIM 500cc / MotoGP World Championship records (1949–2025)</li>
         </ul>
         <p class="footer-credit">Created by <a href="https://samodrole.com" target="_blank" rel="noopener noreferrer">SamoDrole</a> / 2025</p>
+        <p class="footer-credit footer-kofi">
+          Like this? <a href="https://ko-fi.com/samodrole" target="_blank" rel="noopener noreferrer" title="Buy me a coffee"><img src="https://storage.ko-fi.com/cdn/fullLogoKofi.png" alt="Ko-fi" width="auto" height="13" /> Support it with a coffee</a>
+        </p>
       </div>
     </footer>
   </div>
@@ -334,6 +393,76 @@
     display: flex;
     flex-direction: column;
     min-height: 0;
+  }
+
+  .sticky-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0; 
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem;
+    min-height: 42px;
+  }
+
+  .sticky-nav .nav-left {
+    display: flex;
+    align-items: center;
+  }
+
+  .sticky-nav .nav-right {
+    display: flex;
+    align-items: center;
+  }
+
+  .sticky-nav .nav-icon-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem;
+    background: none;
+    border: none;
+    color: var(--muted2);
+    cursor: pointer;
+    background-color: rgb(255 255 255 / 8%);
+    border-radius: 4px;
+    transition: background-color 0.2s, color 0.2s;
+  }
+
+  .sticky-nav .nav-icon-btn:hover {
+    background-color: rgb(255 255 255 / 20%);
+    color: var(--text);
+  }
+
+  .sticky-nav .nav-icon-btn .nav-icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .sticky-nav .nav-icon {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    background-color: currentColor;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    flex-shrink: 0;
+    color: inherit;
+  }
+
+  .sticky-nav .icon-menu { -webkit-mask-image: url("https://cdn.jsdelivr.net/npm/@tabler/icons@3.31.0/icons/outline/menu.svg"); mask-image: url("https://cdn.jsdelivr.net/npm/@tabler/icons@3.31.0/icons/outline/menu.svg"); }
+  .sticky-nav .icon-arrows-maximize { -webkit-mask-image: url("https://cdn.jsdelivr.net/npm/@tabler/icons@3.31.0/icons/outline/arrows-maximize.svg"); mask-image: url("https://cdn.jsdelivr.net/npm/@tabler/icons@3.31.0/icons/outline/arrows-maximize.svg"); }
+  .sticky-nav .icon-arrows-minimize { -webkit-mask-image: url("https://cdn.jsdelivr.net/npm/@tabler/icons@3.31.0/icons/outline/arrows-minimize.svg"); mask-image: url("https://cdn.jsdelivr.net/npm/@tabler/icons@3.31.0/icons/outline/arrows-minimize.svg"); }
+
+  .sticky-nav.fullscreen .nav-right {
+    margin-left: auto;
   }
 
   .story-scroll {
@@ -618,6 +747,15 @@
     color: var(--muted);
     letter-spacing: 0.08em;
     font-family: var(--font-mono);
-    margin: 0;
+    margin: 0 0 0.5rem;
+  }
+
+  .footer-kofi {
+    margin-top: 0.25rem;
+  }
+
+  .footer-kofi img {
+    vertical-align: middle;
+    margin: 0 0.2em;
   }
 </style>

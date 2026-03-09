@@ -72,7 +72,7 @@
     border: none;
     cursor: pointer;
     font: inherit;
-    padding: 5px 0 5px 0;
+    padding: 5px 0;
   }
 
   .nav-item span {

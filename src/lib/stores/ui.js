@@ -3,6 +3,9 @@ import { writable } from 'svelte/store'
 /** Current page: 'story' (scrolling dataviz) or 'dashboard' (rider network) */
 export const currentPage = writable('story')
 
+/** Nav overlay open (menu Story/Dashboard); can be opened from AppNav or NetworkGraph */
+export const navMenuOpen = writable(false)
+
 /** Active filter on the Cards view */
 export const cardFilter = writable('all')
 
@@ -34,7 +37,12 @@ export const tooltip = writable({
   avoidRects: null, // [{ left, top, right, bottom }] in client px (optional)
 })
 
-/** Helper to show tooltip */
+/**
+ * Show tooltip at anchor position.
+ * @param {string} html - HTML content for the tooltip
+ * @param {MouseEvent} [event] - Optional event for clientX/clientY
+ * @param {{ kind?: string, type?: string, accent?: string, anchorX?: number, anchorY?: number, bounds?: { left, top, right, bottom }, avoidSegments?: Array<{x1,y1,x2,y2}>, avoidRects?: Array<{left,top,right,bottom}> }} [opts]
+ */
 export function showTooltip(html, event, opts = {}) {
   const kind = opts.kind || opts.type || ''
   const accent = opts.accent || ''

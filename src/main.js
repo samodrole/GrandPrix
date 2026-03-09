@@ -21,16 +21,20 @@ if (!target) {
   console.error('Mount target #app not found')
   hideLoader()
 } else {
-  mount(App, { target })
-  hideLoader()
-  // #main-content is rendered by Svelte; scroll/focus it when landing with #main-content
-  if (window.location.hash === '#main-content') {
-    requestAnimationFrame(() => {
-      const main = document.getElementById('main-content')
-      if (main) {
-        main.focus({ preventScroll: false })
-        main.scrollIntoView({ behavior: 'instant', block: 'start' })
-      }
-    })
+  try {
+    mount(App, { target })
+    hideLoader()
+    if (window.location.hash === '#main-content') {
+      requestAnimationFrame(() => {
+        const main = document.getElementById('main-content')
+        if (main) {
+          main.focus({ preventScroll: false })
+          main.scrollIntoView({ behavior: 'instant', block: 'start' })
+        }
+      })
+    }
+  } catch (err) {
+    console.error('App mount failed', err)
+    hideLoader()
   }
 }

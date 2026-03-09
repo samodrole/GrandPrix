@@ -13,26 +13,18 @@
   // Random season + factory constructor (fixed on init)
   const years = Array.from({ length: CURRENT_YEAR - MIN_YEAR + 1 }, (_, i) => MIN_YEAR + i)
   const shuffledYears = [...years].sort(() => Math.random() - 0.5)
-  let season = null
-  let constructorId = null
-  let constructorName = null
-  for (const y of shuffledYears) {
-    const factories = getFactoryConstructorsForSeason(y)
-    if (factories.length > 0) {
-      season = y
-      const pick = factories[Math.floor(Math.random() * factories.length)]
-      constructorId = pick.id
-      constructorName = pick.name
-      break
+  const { season, constructorId, constructorName } = (() => {
+    for (const y of shuffledYears) {
+      const factories = getFactoryConstructorsForSeason(y)
+      if (factories.length > 0) {
+        const pick = factories[Math.floor(Math.random() * factories.length)]
+        return { season: y, constructorId: pick.id, constructorName: pick.name }
+      }
     }
-  }
-  if (season == null) {
-    season = CURRENT_YEAR
-    const factories = getFactoryConstructorsForSeason(season)
+    const factories = getFactoryConstructorsForSeason(CURRENT_YEAR)
     const pick = factories[0] ?? { id: 'honda', name: 'Honda' }
-    constructorId = pick.id
-    constructorName = pick.name
-  }
+    return { season: CURRENT_YEAR, constructorId: pick.id, constructorName: pick.name }
+  })()
 
   const fullNetwork = getNetworkForYearRangeWithLinkYearsAndHistoricalStats(season, season)
   const allConstructors = getConstructorsForYearRangeWithHistoricalStats(season, season)

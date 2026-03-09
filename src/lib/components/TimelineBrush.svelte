@@ -1,12 +1,13 @@
 <script>
   import { onMount, onDestroy } from 'svelte'
   import * as d3 from 'd3'
+  import textures from 'textures'
   import { yearMin, yearMax, timelinePlay, timeRangeResetTrigger } from '../stores/ui.js'
   import { MIN_YEAR, CURRENT_YEAR } from '../../data/index.js'
 
   const MIN_SPAN = 2
   const margin = { top: 8, right: 8, bottom: 8, left: 8 }
-  const height = 48
+  const height = 40
 
   let container
   let svg
@@ -101,17 +102,38 @@
       .attr('y', -10)
       .attr('width', 0)
       .attr('height', innerHeight + 20)
+    const brushSelectionTexture = textures
+      .lines()
+      .size(4)
+      .strokeWidth(1)
+      .background('rgba(255,255,255,0.4)')
+      .stroke('rgba(255,255,255,0.5)')
+      .id('brush-selection-texture')
+    defs.call(brushSelectionTexture)
 
     // X-axis in the middle of the chart
-    g.append('g')
+    const xAxisG = g.append('g')
       .attr('class', 'x-axis')
       .attr('transform', `translate(0,${midY})`)
-      .call(
-        d3.axisBottom(xScale)
-          .ticks(Math.min(10, CURRENT_YEAR - MIN_YEAR + 1))
-          .tickSizeOuter(0)
-          .tickFormat(d3.format('d'))
-      )
+    xAxisG.call(
+      d3.axisBottom(xScale)
+        .ticks(Math.min(10, CURRENT_YEAR - MIN_YEAR + 1))
+        .tickSize(0)
+        .tickSizeOuter(0)
+        .tickFormat(d3.format('d'))
+    )
+    xAxisG.selectAll('.tick text').attr('y', -3)
+    xAxisG.selectAll('.tick').each(function () {
+      const text = d3.select(this).select('text')
+      if (text.empty()) return
+      const bbox = text.node().getBBox()
+      d3.select(this).insert('rect', 'text')
+        .attr('class', 'tick-text-bg')
+        .attr('x', bbox.x - 1)
+        .attr('y', bbox.y)
+        .attr('width', bbox.width + 2)
+        .attr('height', bbox.height)
+    })
 
     const brushG = g.append('g').attr('class', 'brush')
 
@@ -286,14 +308,28 @@
     const xScale = d3.scaleLinear().domain(extentX).range([0, innerWidth])
 
     svg.attr('width', width).attr('viewBox', [0, 0, width, height])
-    svg.select('.x-axis')
+    const xAxisG = svg.select('.x-axis')
       .attr('transform', `translate(0,${midY})`)
-      .call(
-        d3.axisBottom(xScale)
-          .ticks(Math.min(10, CURRENT_YEAR - MIN_YEAR + 1))
-          .tickSizeOuter(0)
-          .tickFormat(d3.format('d'))
-      )
+    xAxisG.call(
+      d3.axisBottom(xScale)
+        .ticks(Math.min(10, CURRENT_YEAR - MIN_YEAR + 1))
+        .tickSize(0)
+        .tickSizeOuter(0)
+        .tickFormat(d3.format('d'))
+    )
+    xAxisG.selectAll('.tick text').attr('y', -2)
+    xAxisG.selectAll('.tick .tick-text-bg').remove()
+    xAxisG.selectAll('.tick').each(function () {
+      const text = d3.select(this).select('text')
+      if (text.empty()) return
+      const bbox = text.node().getBBox()
+      d3.select(this).insert('rect', 'text')
+        .attr('class', 'tick-text-bg')
+        .attr('x', bbox.x - 1)
+        .attr('y', bbox.y)
+        .attr('width', bbox.width + 2)
+        .attr('height', bbox.height)
+    })
     brush.extent([
       [0, 0],
       [innerWidth, innerHeight]
@@ -503,8 +539,8 @@
   .brush-container :global(.x-axis path) {
     stroke: var(--border);
   }
-  .brush-container :global(.x-axis .tick line) {
-    stroke: var(--border);
+  .brush-container :global(.x-axis .tick-text-bg) {
+    fill: var(--bg2);
   }
   .brush-container :global(.x-axis .tick text) {
     fill: var(--muted);
@@ -513,8 +549,8 @@
   }
 
   .brush-container :global(.brush .selection) {
-    fill: rgba(255, 255, 255, 0.15);
-    stroke: var(--accent);
+    fill: url(#brush-selection-texture);
+    stroke: var(--border);
     stroke-width: 1;
   }
 

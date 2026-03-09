@@ -15,9 +15,10 @@
     if ($yearMax === null) yearMax.set(CURRENT_YEAR)
   })
 
+  const MOBILE_BREAKPOINT = '(max-width: 768px)'
   $effect(() => {
-    const mq = typeof window !== 'undefined' && window.matchMedia('(max-width: 768px)')
-    if (!mq) return
+    if (typeof window === 'undefined') return
+    const mq = window.matchMedia(MOBILE_BREAKPOINT)
     const update = () => { isMobile = mq.matches }
     update()
     mq.addEventListener('change', update)
@@ -49,7 +50,7 @@
 
   <main id="main-content" class="main" class:story={$currentPage === 'story'} class:dashboard={$currentPage === 'dashboard'} tabindex="-1">
     {#if $currentPage === 'story'}
-      <div class="story-page">
+      <div id="story-fullscreen-target" class="story-page">
         <TorchPassesStory />
       </div>
     {:else}
@@ -101,10 +102,7 @@
     overflow: auto;
   }
 
-  .main.story {
-    padding: 0;
-  }
-
+  .main.story,
   .main.dashboard {
     padding: 0;
   }
@@ -115,6 +113,13 @@
     flex-direction: column;
     min-height: 0;
     overflow: hidden;
+  }
+
+  #story-fullscreen-target:fullscreen,
+  #story-fullscreen-target:-webkit-full-screen {
+    background: var(--bg);
+    width: 100%;
+    height: 100%;
   }
 
   .dashboard-mobile-overlay {

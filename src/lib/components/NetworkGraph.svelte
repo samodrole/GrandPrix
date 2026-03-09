@@ -3,7 +3,7 @@
   import { writable, get } from 'svelte/store'
   import * as d3 from 'd3'
   import { getConstructorsForYearRange, getConstructorsForYearRangeWithHistoricalStats, getNetworkForYearRange, getNetworkForYearRangeWithLinkYears, getNetworkForYearRangeWithLinkYearsAndHistoricalStats, MIN_YEAR, CURRENT_YEAR } from '../../data/index.js'
-  import { yearMin, yearMax, timelinePlay, timeRangeResetTrigger, showTooltip, hideTooltip } from '../stores/ui.js'
+  import { yearMin, yearMax, timelinePlay, timeRangeResetTrigger, navMenuOpen, showTooltip, hideTooltip } from '../stores/ui.js'
   import SectionHeader from './SectionHeader.svelte'
   import NetworkRidersPanel from './NetworkRidersPanel.svelte'
   import TimelineBrush from './TimelineBrush.svelte'
@@ -2253,9 +2253,21 @@
         <div class="net-chart-area" bind:this={chartAreaEl}>
 
   <div class="net-chart-controls net-chart-controls-left">
+    {#if !isFullscreen}
+      <button
+        type="button"
+        class="net-btn net-nav-menu-btn"
+        onclick={() => navMenuOpen.set(true)}
+        title="Open menu"
+        aria-label="Open menu"
+        aria-expanded={$navMenuOpen}
+      >
+        <span class="net-nav-menu-btn-icon icon-menu" aria-hidden="true"></span>
+      </button>
+    {/if}
     {#if !filterPanelOpen}
       <button class="net-btn" onclick={() => filterPanelOpen = true} title="Open filtering options" aria-label="Open filtering options">
-        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M4 6l8 0"/><path d="M16 6l4 0"/><path d="M8 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M4 12l2 0"/><path d="M10 12l10 0"/><path d="M17 18m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M4 18l11 0"/><path d="M19 18l1 0"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v2.172a2 2 0 0 1 -.586 1.414l-4.414 4.414v7l-6 2v-8.5l-4.48 -4.928a2 2 0 0 1 -.52 -1.345v-2.227z"/></svg>
         <span class="net-btn-text">FILTERING OPTIONS</span>
       </button>
     {/if}
@@ -2329,9 +2341,25 @@
       </button>
     {/if}
     <button class="net-btn" onclick={resetView} title="Reset zoom and pan">
-      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 9l4 0l0 -4"/><path d="M3 3l6 6"/><path d="M5 15l4 0l0 4"/><path d="M3 21l6 -6"/><path d="M19 9l-4 0l0 -4"/><path d="M15 9l6 -6"/><path d="M19 15l-4 0l0 4"/><path d="M15 15l6 6"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.06 13a9 9 0 1 0 .49 -4.087"/><path d="M3 4.001v5h5"/><path d="M12 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/></svg>
       <span class="net-btn-text">RESET VIEW</span>
     </button>
+    {#if maximizeChart}
+      <button
+        type="button"
+        class="net-btn net-fullscreen-btn"
+        onclick={toggleFullscreen}
+        aria-label={isFullscreen ? 'Exit full screen' : 'Full screen'}
+        title={isFullscreen ? 'Exit full screen' : 'Full screen'}
+      >
+        <span
+          class="net-fullscreen-btn-icon"
+          class:icon-arrows-maximize={!isFullscreen}
+          class:icon-arrows-minimize={isFullscreen}
+          aria-hidden="true"
+        ></span>
+      </button>
+    {/if}
   </div>
 
   <canvas bind:this={canvasEl}></canvas>
@@ -2344,7 +2372,7 @@
       aria-label="Open legend"
       aria-expanded={legendModalOpen}
     >
-      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18"/><path d="m8 7 4-4 4 4"/><path d="m8 17 4 4 4-4"/><path d="M3 12h2"/><path d="M19 12h2"/><path d="M5 9l2 2"/><path d="M17 9l2 2"/><path d="M5 15l2-2"/><path d="M17 15l2-2"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.986 3.51a9 9 0 1 0 1.514 16.284c2.489 -1.437 4.181 -3.978 4.5 -6.794"/><path d="M10 10h.01"/><path d="M14 8h.01"/><path d="M12 15c1 -1.333 2 -2 3 -2"/><path d="M20 9v.01"/><path d="M20 6a2.003 2.003 0 0 0 .914 -3.782a1.98 1.98 0 0 0 -2.414 .483"/></svg>
       <span class="net-btn-text">Legend</span>
     </button>
   </div>
@@ -2388,7 +2416,10 @@
         onkeydown={(e) => { if (e.key === 'Escape') closeLegendModal(); e.stopPropagation(); }}
       >
         <header class="net-legend-modal-header">
-          <h2 id="net-legend-modal-title" class="net-legend-modal-title">Legend</h2>
+          <div class="net-legend-modal-title-wrap">
+            <h2 id="net-legend-modal-title" class="net-legend-modal-title">How to read the network</h2>
+            <p class="net-legend-modal-subtitle">Riders are linked to constructors they raced for. Line style shows how successful that partnership was.</p>
+          </div>
           <button
             type="button"
             class="net-legend-modal-close"
@@ -2400,23 +2431,14 @@
         </header>
         <div class="net-legend-modal-body">
           <section class="net-legend-section">
-            <h3 class="net-legend-section-title">Edge styles</h3>
-            <div class="net-legend-row">
-              <svg class="net-legend-preview net-legend-line" width="48" height="12" viewBox="0 0 48 12" fill="none">
-                <line x1="2" y1="6" x2="46" y2="6" stroke="rgba(255,255,255,0.55)" stroke-width="1" stroke-dasharray="4 4"/>
-              </svg>
-              <div class="net-legend-text">
-                <span class="net-legend-label">Dotted line</span>
-                <span class="net-legend-desc">Never won a race with this constructor</span>
-              </div>
-            </div>
+            <h3 class="net-legend-section-title">Connections</h3>
             <div class="net-legend-row">
               <svg class="net-legend-preview net-legend-line" width="48" height="12" viewBox="0 0 48 12" fill="none">
                 <line x1="2" y1="6" x2="46" y2="6" stroke="rgba(255,255,255,0.55)" stroke-width="1"/>
               </svg>
               <div class="net-legend-text">
-                <span class="net-legend-label">Solid line</span>
-                <span class="net-legend-desc">Won races + constructor won championship in at least one shared season</span>
+                <span class="net-legend-label">Solid</span>
+                <span class="net-legend-desc">Rider won races and constructor won at least one title in their shared seasons</span>
               </div>
             </div>
             <div class="net-legend-row">
@@ -2424,8 +2446,8 @@
                 <path d="M 2 6 Q 8 2 14 6 Q 20 10 26 6 Q 32 2 38 6 Q 44 10 46 6" stroke="rgba(255,255,255,0.55)" stroke-width="1" fill="none"/>
               </svg>
               <div class="net-legend-text">
-                <span class="net-legend-label">Wavy line</span>
-                <span class="net-legend-desc">Won races + constructor never won championship in shared seasons</span>
+                <span class="net-legend-label">Wavy</span>
+                <span class="net-legend-desc">Rider won races but constructor never won the title in their shared seasons</span>
               </div>
             </div>
             <div class="net-legend-row">
@@ -2433,54 +2455,54 @@
                 <line x1="2" y1="6" x2="46" y2="6" stroke="rgba(255,255,255,0.55)" stroke-width="1" stroke-dasharray="4 4"/>
               </svg>
               <div class="net-legend-text">
-                <span class="net-legend-label">Dotted line</span>
-                <span class="net-legend-desc">Podiums but no wins with this constructor (when data available)</span>
+                <span class="net-legend-label">Dotted — no wins</span>
+                <span class="net-legend-desc">Rider never won a race with this constructor</span>
               </div>
             </div>
           </section>
           <section class="net-legend-section">
-            <h3 class="net-legend-section-title">Node types</h3>
+            <h3 class="net-legend-section-title">Nodes</h3>
             <div class="net-legend-row net-legend-constructor-row">
-              <svg class="net-legend-constructor-preview" viewBox="0 0 220 90" aria-hidden="true">
-                <!-- Constructor node (left): center at (50, 45), outer r=24, inner r=15 -->
+              <svg class="net-legend-constructor-preview" viewBox="0 0 80 80" aria-hidden="true">
                 <polygon
-                  points="50,21 74,33 74,57 50,69 26,57 26,33"
+                  points="40,16 61,28 61,52 40,64 19,52 19,28"
                   fill="rgba(96,128,144,0.6)"
                   stroke="#2a0c62"
                   stroke-width="2"
                 />
                 <polygon
-                  points="50,30 65,37 65,53 50,60 35,53 35,37"
+                  points="40,25 53,32.5 53,47.5 40,55 27,47.5 27,32.5"
                   fill="#608090"
                   stroke="#2a0c62"
                   stroke-width="1.5"
                 />
-                <text x="50" y="45" text-anchor="middle" dominant-baseline="central" fill="#ffffff" font-size="11" font-family="var(--font-mono), monospace">5</text>
-                <!-- Labels (separate lines) -->
-                <text x="92" y="28" fill="var(--muted2)" font-size="1em" font-family="var(--font-mono), monospace">Outer hexagon = total races</text>
-                <text x="92" y="45" fill="var(--muted2)" font-size="1em" font-family="var(--font-mono), monospace">Inner hexagon = total wins</text>
-                <text x="92" y="62" fill="var(--muted2)" font-size="1em" font-family="var(--font-mono), monospace">Number = constructor championships</text>
-                <text x="92" y="76" fill="var(--muted2)" font-size="1em" font-family="var(--font-mono), monospace">Color = brand</text>
+                <text x="40" y="40" text-anchor="middle" dominant-baseline="central" fill="#ffffff" font-size="11" font-family="var(--font-mono), monospace">5</text>
               </svg>
+              <ul class="net-legend-constructor-list">
+                <li><strong>Outer hex</strong> — total races for this constructor</li>
+                <li><strong>Inner hex</strong> — total wins</li>
+                <li><strong>Number</strong> — constructor championships won</li>
+                <li><strong>Color</strong> — brand / constructor</li>
+              </ul>
             </div>
             <div class="net-legend-row">
               <svg class="net-legend-preview" width="32" height="32" viewBox="0 0 32 32">
                 <circle cx="16" cy="16" r="8" fill="rgba(10,10,10,0.9)" stroke="rgba(255,255,255,0.45)" stroke-width="1"/>
                 <circle cx="16" cy="16" r="10" fill="none" stroke="#ffcc00" stroke-width="1.5"/>
-                <text x="16" y="16" text-anchor="middle" dominant-baseline="central" fill="rgba(255,255,255,0.95)" font-size="8" font-family="var(--font-mono), monospace">3</text>
+                <text x="16" y="16" text-anchor="middle" dominant-baseline="central" fill="rgba(255,255,255,0.95)" font-size="8" font-family="var(--font-mono), monospace">1</text>
               </svg>
               <div class="net-legend-text">
-                <span class="net-legend-label">Circle with outer ring</span>
-                <span class="net-legend-desc">Champion rider — number inside is total riders' championships won</span>
+                <span class="net-legend-label">Champion (gold ring)</span>
+                <span class="net-legend-desc">World champion rider; number = total riders’ titles</span>
               </div>
             </div>
             <div class="net-legend-row">
               <svg class="net-legend-preview" width="32" height="32" viewBox="0 0 32 32">
-                <circle cx="16" cy="16" r="4" fill="rgba(10,10,10,0.9)" stroke="rgba(255,255,255,0.55)" stroke-width="1"/>
+                <circle cx="16" cy="16" r="8" fill="rgba(10,10,10,0.9)" stroke="rgba(255,255,255,0.55)" stroke-width="1"/>
               </svg>
               <div class="net-legend-text">
-                <span class="net-legend-label">Small dot</span>
-                <span class="net-legend-desc">Non-champion rider</span>
+                <span class="net-legend-label">Other riders</span>
+                <span class="net-legend-desc">Raced in the class but did not win a championship</span>
               </div>
             </div>
           </section>
@@ -3106,7 +3128,7 @@
     right: 1rem;
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: 0.2rem;
     z-index: 10;
   }
   .net-chart-controls-left {
@@ -3158,6 +3180,7 @@
 
   .net-legend-btn {
     flex-shrink: 0;
+    display: none; /* visible only on mobile */
   }
 
   .net-legend-backdrop {
@@ -3189,19 +3212,31 @@
   .net-legend-modal-header {
     flex-shrink: 0;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
     gap: 0.5rem;
-    padding: 0.6rem 0.75rem;
+    padding: 0.75rem 0.85rem;
     border-bottom: 1px solid var(--border2);
   }
 
+  .net-legend-modal-title-wrap {
+    min-width: 0;
+  }
+
   .net-legend-modal-title {
-    margin: 0;
-    font-size: 0.7rem;
+    margin: 0 0 0.25rem 0;
+    font-size: 0.8rem;
     font-weight: 600;
     letter-spacing: 0.02em;
     color: var(--text);
+  }
+
+  .net-legend-modal-subtitle {
+    margin: 0;
+    font-size: 0.65rem;
+    line-height: 1.4;
+    color: var(--muted2);
+    font-weight: 400;
   }
 
   .net-legend-modal-close {
@@ -3253,7 +3288,7 @@
     display: flex;
     align-items: flex-start;
     gap: 0.6rem;
-    margin-bottom: 0.5rem;
+    margin-bottom: 1rem;
   }
 
   .net-legend-row:last-child {
@@ -3262,18 +3297,45 @@
 
   .net-legend-preview {
     flex-shrink: 0;
+    min-width: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .net-legend-constructor-row {
-    display: block;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
     margin-bottom: 0.75rem;
   }
 
   .net-legend-constructor-preview {
-    display: block;
-    width: 100%;
-    max-width: 14rem;
-    height: auto;
+    flex-shrink: 0;
+    width: 64px;
+    height: 64px;
+  }
+
+  .net-legend-constructor-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.65rem;
+    line-height: 1.5;
+    color: var(--muted2);
+  }
+
+  .net-legend-constructor-list li {
+    margin-bottom: 0.25rem;
+  }
+
+  .net-legend-constructor-list li:last-child {
+    margin-bottom: 0;
+  }
+
+  .net-legend-constructor-list strong {
+    color: var(--text2);
+    font-weight: 600;
   }
 
   .net-legend-line {
@@ -3375,9 +3437,53 @@
     .net-btn-text {
       display: none;
     }
-    .net-manufacturer-dropdown-icon {
-      display: inline-block;
+    .net-manufacturer-dropdown-btn .net-btn-text {
+      display: inline-block; /* constructor filter: same on all sizes */
     }
+    .net-legend-btn {
+      display: flex;
+    }
+    .net-fullscreen-btn {
+      display: none;
+    }
+  }
+
+  .net-fullscreen-btn .net-fullscreen-btn-icon {
+    width: 1.125rem;
+    height: 1.125rem;
+    background-color: currentColor;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    flex-shrink: 0;
+  }
+  .net-fullscreen-btn .net-fullscreen-btn-icon.icon-arrows-maximize {
+    -webkit-mask-image: url("https://cdn.jsdelivr.net/npm/@tabler/icons@3.31.0/icons/outline/arrows-maximize.svg");
+    mask-image: url("https://cdn.jsdelivr.net/npm/@tabler/icons@3.31.0/icons/outline/arrows-maximize.svg");
+  }
+  .net-fullscreen-btn .net-fullscreen-btn-icon.icon-arrows-minimize {
+    -webkit-mask-image: url("https://cdn.jsdelivr.net/npm/@tabler/icons@3.31.0/icons/outline/arrows-minimize.svg");
+    mask-image: url("https://cdn.jsdelivr.net/npm/@tabler/icons@3.31.0/icons/outline/arrows-minimize.svg");
+  }
+
+  .net-nav-menu-btn .net-nav-menu-btn-icon {
+    width: 1.125rem;
+    height: 1.125rem;
+    background-color: currentColor;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    flex-shrink: 0;
+  }
+  .net-nav-menu-btn .net-nav-menu-btn-icon.icon-menu {
+    -webkit-mask-image: url("https://cdn.jsdelivr.net/npm/@tabler/icons@3.31.0/icons/outline/menu.svg");
+    mask-image: url("https://cdn.jsdelivr.net/npm/@tabler/icons@3.31.0/icons/outline/menu.svg");
   }
 
   /* Fullscreen: chart fills viewport */
@@ -3391,7 +3497,7 @@
     border: none;
   }
 
-  .net-btn-filter {
+  /* .net-btn-filter {
     border-color: var(--gold-dim);
     color: var(--gold);
   }
@@ -3399,19 +3505,21 @@
     border-color: var(--gold);
     color: var(--gold);
     box-shadow: 0 0 10px var(--gold-dim);
-  }
+  } */
 
   .net-btn {
     display: flex;
     align-items: center;
     gap: 0.4rem;
+    height: 28px;
+    box-sizing: border-box;
     background: var(--panel2);
     border: 1px solid var(--border2);
     color: var(--muted2);
     font-family: var(--font-mono);
     font-size: 0.6rem;
     letter-spacing: 0.12em;
-    padding: 0.4rem 0.8rem;
+    padding: 0 0.5rem;
     cursor: pointer;
     transition: all 0.2s;
     text-transform: uppercase;
