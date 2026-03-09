@@ -3,7 +3,7 @@
 
   const pages = [
     { id: 'story', label: 'Story' },
-    { id: 'dashboard', label: 'Dashboard' },
+    { id: 'explorer', label: 'Explorer' },
   ]
 
   function closeMenu() {

@@ -8,7 +8,7 @@
   import TorchPassesStory from './lib/components/story/TorchPassesStory.svelte'
 
   let isMobile = $state(false)
-  let dashboardOverlayDismissed = $state(false)
+  let explorerOverlayDismissed = $state(false)
 
   $effect(() => {
     if ($yearMin === null) yearMin.set(MIN_YEAR)
@@ -26,16 +26,16 @@
   })
 
   $effect(() => {
-    if ($currentPage !== 'dashboard') dashboardOverlayDismissed = false
+    if ($currentPage !== 'explorer') explorerOverlayDismissed = false
   })
 
-  const showDashboardOverlay = $derived($currentPage === 'dashboard' && isMobile && !dashboardOverlayDismissed)
+  const showExplorerOverlay = $derived($currentPage === 'explorer' && isMobile && !explorerOverlayDismissed)
 
   $effect(() => {
-    if (!showDashboardOverlay) return
+    if (!showExplorerOverlay) return
     document.body.style.overflow = 'hidden'
     function onKeydown(e) {
-      if (e.key === 'Escape') dashboardOverlayDismissed = true
+      if (e.key === 'Escape') explorerOverlayDismissed = true
     }
     window.addEventListener('keydown', onKeydown)
     return () => {
@@ -48,7 +48,7 @@
 <div class="app-root">
   <AppNav />
 
-  <main id="main-content" class="main" class:story={$currentPage === 'story'} class:dashboard={$currentPage === 'dashboard'} tabindex="-1">
+  <main id="main-content" class="main" class:story={$currentPage === 'story'} class:explorer={$currentPage === 'explorer'} tabindex="-1">
     {#if $currentPage === 'story'}
       <div id="story-fullscreen-target" class="story-page">
         <TorchPassesStory />
@@ -60,26 +60,26 @@
 
   <Tooltip />
 
-  {#if showDashboardOverlay}
+  {#if showExplorerOverlay}
     <div
-      class="dashboard-mobile-overlay"
+      class="explorer-mobile-overlay"
       role="dialog"
       aria-modal="true"
-      aria-labelledby="dashboard-overlay-title"
+      aria-labelledby="explorer-overlay-title"
     >
       <div
-        class="dashboard-mobile-overlay-backdrop"
+        class="explorer-mobile-overlay-backdrop"
         role="button"
         tabindex="0"
-        aria-label="Continue to dashboard"
-        onclick={() => (dashboardOverlayDismissed = true)}
-        onkeydown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); dashboardOverlayDismissed = true; } }}
+        aria-label="Continue to explorer"
+        onclick={() => (explorerOverlayDismissed = true)}
+        onkeydown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); explorerOverlayDismissed = true; } }}
       ></div>
-      <div class="dashboard-mobile-overlay-content">
-        <p id="dashboard-overlay-title" class="dashboard-mobile-overlay-message">
+      <div class="explorer-mobile-overlay-content">
+        <p id="explorer-overlay-title" class="explorer-mobile-overlay-message">
           75 years of Grand Prix racing, hundreds of constructors, thousands of riders. It fits on your phone — but it comes alive on a larger screen.
         </p>
-        <button type="button" class="dashboard-mobile-overlay-btn" onclick={() => (dashboardOverlayDismissed = true)}>
+        <button type="button" class="explorer-mobile-overlay-btn" onclick={() => (explorerOverlayDismissed = true)}>
           Continue
         </button>
       </div>
@@ -103,7 +103,7 @@
   }
 
   .main.story,
-  .main.dashboard {
+  .main.explorer {
     padding: 0;
   }
 
@@ -122,7 +122,7 @@
     height: 100%;
   }
 
-  .dashboard-mobile-overlay {
+  .explorer-mobile-overlay {
     position: fixed;
     inset: 0;
     z-index: 200;
@@ -132,13 +132,13 @@
     padding: 2rem;
   }
 
-  .dashboard-mobile-overlay-backdrop {
+  .explorer-mobile-overlay-backdrop {
     position: absolute;
     inset: 0;
     background: rgba(0, 0, 0, 0.75);
   }
 
-  .dashboard-mobile-overlay-content {
+  .explorer-mobile-overlay-content {
     position: relative;
     z-index: 1;
     max-width: 36ch;
@@ -149,7 +149,7 @@
     align-items: center;
   }
 
-  .dashboard-mobile-overlay-message {
+  .explorer-mobile-overlay-message {
     font-family: var(--font-story-title);
     font-size: 1.5rem;
     font-weight: 400;
@@ -158,7 +158,7 @@
     margin: 0;
   }
 
-  .dashboard-mobile-overlay-btn {
+  .explorer-mobile-overlay-btn {
     font-family: var(--font-mono);
     font-size: 0.8rem;
     letter-spacing: 0.1em;
@@ -171,7 +171,7 @@
     transition: background 0.2s, border-color 0.2s;
   }
 
-  .dashboard-mobile-overlay-btn:hover {
+  .explorer-mobile-overlay-btn:hover {
     background: rgba(255, 255, 255, 0.06);
     border-color: var(--accent);
   }

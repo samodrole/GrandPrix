@@ -337,7 +337,7 @@
         </header>
         <p class="chapter-body">
           Every story told so far was written from the outside. Championships counted, eras named, dynasties declared. But the numbers that produced those stories contain hundreds of other stories — smaller, stranger, more personal — that no single narrative can hold.</p>
-        <p class="chapter-body">The dashboard was built for those.</p>
+        <p class="chapter-body">The explorer was built for those.</p>
         <p class="chapter-body">
           At its centre is a network. Every constructor that ever entered the premier class sits as a node. Every rider who ever raced for them connects outward like spokes. Seventy-five years of machine and human relationships, rendered as geometry. Honda's node is vast — thousands of rider connections accumulated across six decades. AJS in 1953 is a single wheel of names most people have never heard. Both are true. Both are the same sport.</p>
         <figure id="chart-story5-network" class="chapter-chart">
@@ -364,9 +364,9 @@
         </p>
         <div class="border-box"></div>
         <p class="chapter-body">
-          The four stories before this one described what happened. The dashboard is where you decide what it means.</p>
+          The four stories before this one described what happened. The explorer is where you decide what it means.</p>
         <p class="chapter-cta">
-          <button type="button" class="cta-btn" onclick={() => currentPage.set('dashboard')}>Enter the dashboard</button>
+          <button type="button" class="cta-btn" onclick={() => currentPage.set('explorer')}>Enter the explorer</button>
         </p>
       </div>
     </section>

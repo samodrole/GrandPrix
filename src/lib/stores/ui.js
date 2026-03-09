@@ -1,9 +1,9 @@
 import { writable } from 'svelte/store'
 
-/** Current page: 'story' (scrolling dataviz) or 'dashboard' (rider network) */
+/** Current page: 'story' (scrolling dataviz) or 'explorer' (rider network) */
 export const currentPage = writable('story')
 
-/** Nav overlay open (menu Story/Dashboard); can be opened from AppNav or NetworkGraph */
+/** Nav overlay open (menu Story/Explorer); can be opened from AppNav or NetworkGraph */
 export const navMenuOpen = writable(false)
 
 /** Active filter on the Cards view */

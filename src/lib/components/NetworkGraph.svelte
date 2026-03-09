@@ -9,7 +9,7 @@
   import TimelineBrush from './TimelineBrush.svelte'
   import Tooltip from './Tooltip.svelte'
 
-  /** When true (dashboard page), hide header/search/controls/legend/brush to maximize chart area */
+  /** When true (explorer page), hide header/search/controls/legend/brush to maximize chart area */
   let { maximizeChart = false } = $props()
 
   const rangeMin = $derived($yearMin ?? MIN_YEAR)

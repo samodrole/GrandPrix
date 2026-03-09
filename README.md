@@ -2,7 +2,7 @@
 
 75 years of Grand Prix motorcycle racing told through the machines that won it.
 
-A cyberpunk-styled interactive data visualization dashboard for Grand Prix motorcycle racing constructor history (1949–2025).
+A cyberpunk-styled interactive data visualization explorer for Grand Prix motorcycle racing constructor history (1949–2025).
 
 **[→ Live project: Machines That Conquered](https://samodrole.com/projects/machines-that-conquered/)**
 
