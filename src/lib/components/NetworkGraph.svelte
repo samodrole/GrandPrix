@@ -2266,7 +2266,13 @@
       </button>
     {/if}
     {#if !filterPanelOpen}
-      <button class="net-btn" onclick={() => filterPanelOpen = true} title="Open filtering options" aria-label="Open filtering options">
+      <button
+        type="button"
+        class="net-btn net-filter-options-btn"
+        class:net-filter-options-btn-active={hasAnyFilterApplied}
+        onclick={() => filterPanelOpen = true}
+        title="Open filtering options"
+        aria-label="Open filtering options">
         <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v2.172a2 2 0 0 1 -.586 1.414l-4.414 4.414v7l-6 2v-8.5l-4.48 -4.928a2 2 0 0 1 -.52 -1.345v-2.227z"/></svg>
         <span class="net-btn-text">FILTERING OPTIONS</span>
       </button>
@@ -2864,6 +2870,12 @@
     flex-shrink: 0;
   }
 
+  /* Filter options button: highlight when any sidepanel filter is applied */
+  .net-filter-options-btn.net-filter-options-btn-active {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 12%, var(--panel));
+  }
+
   /* Manufacturers dropdown on canvas */
   .net-manufacturer-dropdown-wrap {
     position: relative;
@@ -2871,7 +2883,6 @@
   .net-manufacturer-dropdown-wrap.net-manufacturer-dropdown-active .net-manufacturer-dropdown-btn {
     border-color: var(--accent);
     background: color-mix(in srgb, var(--accent) 12%, var(--panel));
-    box-shadow: 0 0 0 1px var(--accent);
   }
   .net-manufacturer-dropdown-btn {
     display: inline-flex;
