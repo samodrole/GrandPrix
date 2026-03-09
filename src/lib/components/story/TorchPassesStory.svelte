@@ -177,7 +177,7 @@
         </header>
         <p class="chapter-body">
           The world championship began not with a fanfare but with a footnote. Nine races in 1949, mostly on British circuits, mostly won by British machines. Norton and AJS were the benchmark — reliable, fast, built by men who had spent the war years making engines for a different purpose. Nobody called it a golden age at the time. It was simply what motorcycle racing looked like.</p>
-        <p class="chapter-body">Then Italy arrived.</p>
+        <p class="chapter-body">Then the Italians entered the scene.</p>
         <p class="chapter-body">
           Gilera had been racing before the war. MV Agusta had money and ambition in equal measure. Moto Guzzi had engineers who thought about aerodynamics before the word was fashionable in motorsport. By 1952 the Italian factories were not just competitive — they were reorganising the sport around their resources. Norton won its last constructor title in 1951. It would be more than fifty years before a British machine won another.</p>
         <figure id="chart-story1-nation" class="chapter-chart">
@@ -362,7 +362,6 @@
         <div class="border-box"></div>
         <p class="chapter-body">
           The four stories before this one described what happened. The dashboard is where you decide what it means.</p>
-        <div class="border-box"></div>
         <p class="chapter-cta">
           <button type="button" class="cta-btn" onclick={() => currentPage.set('dashboard')}>Enter the dashboard</button>
         </p>

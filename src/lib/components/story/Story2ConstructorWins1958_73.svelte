@@ -7,14 +7,21 @@
 
   let { chartAriaLabelledby } = $props()
 
-  const { data: rawData, constructorNames } = $derived(getAllConstructorWinsPerSeason1958_1973())
+  const DISPLAY_KEYS = ['MV Agusta', 'Honda', 'Others']
+  const { data: rawData, constructorNames: rawConstructorNames } = $derived(getAllConstructorWinsPerSeason1958_1973())
   const data = $derived(
     rawData.map((row) => {
       const r = { year: row.year }
-      constructorNames.forEach((n) => (r[n] = row[n] || 0))
+      const othersSum = rawConstructorNames
+        .filter((n) => n !== 'MV Agusta' && n !== 'Honda')
+        .reduce((sum, n) => sum + (row[n] || 0), 0)
+      r['MV Agusta'] = row['MV Agusta'] || 0
+      r['Honda'] = row['Honda'] || 0
+      r['Others'] = othersSum
       return r
     })
   )
+  const constructorNames = $derived(DISPLAY_KEYS)
   const colors = $derived(constructorNames.map((n) => getNationalityColor(n)))
   let containerEl = $state(null)
   let svgEl = $state(null)
