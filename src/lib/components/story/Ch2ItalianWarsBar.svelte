@@ -129,11 +129,13 @@
   }
   .legend {
     display: flex;
-    gap: 1rem;
+    align-items: center;
+    gap: 0rem;
     margin-top: 0;
-    font-size: 0.6rem;
+    font-size: 0.55rem;
     color: var(--muted2);
     font-family: var(--font-mono);
+    flex-wrap: wrap;
   }
   .legend span {
     display: inline-block;

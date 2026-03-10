@@ -436,9 +436,9 @@
       aria-label={isPlaying ? 'Pause' : 'Play'}
     >
       {#if isPlaying}
-        <span class="playback-icon pause">■</span> Pause
+        <span class="playback-icon icon-player-pause" aria-hidden="true"></span> Pause
       {:else}
-        <span class="playback-icon play">▶</span> Play
+        <span class="playback-icon icon-player-play" aria-hidden="true"></span> Play
       {/if}
     </button>
   </div>
@@ -494,12 +494,28 @@
   }
 
   .playback-icon {
-    font-size: 0.5rem;
     display: inline-block;
-    margin-right: 0.2rem;
+    width: 0.65rem;
+    height: 0.65rem;
+    margin-right: 0.25rem;
+    vertical-align: middle;
+    background-color: currentColor;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    flex-shrink: 0;
   }
-  .playback-icon.play { opacity: 0.9; }
-  .playback-icon.pause { font-size: 0.45rem; }
+  .playback-icon.icon-player-play {
+    -webkit-mask-image: url("https://cdn.jsdelivr.net/npm/@tabler/icons@3.31.0/icons/outline/player-play.svg");
+    mask-image: url("https://cdn.jsdelivr.net/npm/@tabler/icons@3.31.0/icons/outline/player-play.svg");
+  }
+  .playback-icon.icon-player-pause {
+    -webkit-mask-image: url("https://cdn.jsdelivr.net/npm/@tabler/icons@3.31.0/icons/outline/player-pause.svg");
+    mask-image: url("https://cdn.jsdelivr.net/npm/@tabler/icons@3.31.0/icons/outline/player-pause.svg");
+  }
 
   .brush-input-wrap {
     display: flex;

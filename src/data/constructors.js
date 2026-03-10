@@ -190,6 +190,20 @@ export function getFactoryConstructorsForSeason (year) {
     .map((c) => ({ id: slug(c.name), name: c.name }))
 }
 
+/**
+ * Type (factory | privateer | …) for a constructor in a given season, from dataset.
+ * Returns null if that constructor did not appear in that year.
+ */
+export function getConstructorTypeForYear (constructorId, year) {
+  if (constructorId == null || year == null) return null
+  const season = mainDataset.find((s) => s.year === year)
+  if (!season?.constructors) return null
+  const c = season.constructors.find((x) => slug(x.name) === constructorId)
+  if (!c) return null
+  const t = (c.type || '').trim()
+  return t || null
+}
+
 /** Years when this constructor won the constructor championship (position 1). */
 export function getConstructorChampionshipYears (constructorId) {
   if (!constructorId) return []

@@ -15,6 +15,7 @@ export const story1Images = [
   path('story 1/story1-5.webp'),
   path('story 1/story1-6.webp'),
   path('story 1/story1-7.webp'),
+  path('story 1/story1-8.webp'),
 ]
 
 export const story2Images = [

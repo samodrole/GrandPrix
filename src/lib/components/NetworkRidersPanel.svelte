@@ -4,6 +4,7 @@
   import {
     interpolateWins,
     getConstructorChampionshipYears,
+    getConstructorTypeForYear,
     getRiderChampionshipYearsWithConstructor,
     getRiderSeasonsWithConstructor,
     MIN_YEAR,
@@ -176,6 +177,8 @@
   /** Shared margins so both charts’ left/right (y-axis) align. */
   const CHART_MARGIN_LEFT = 44
   const CHART_MARGIN_RIGHT = 12
+  /** Same as NetworkGraph constructor node fill fallback: d.color || DRAW_PALETTE.pink */
+  const CONSTRUCTOR_NODE_FILL_FALLBACK = '#ff018f'
 
   /** Hover year from Gantt chart (when not hovering overlay). Enables shared vertical line across both charts. */
   let ganttHoverYear = $state(/** @type {number | null} */ (null))
@@ -199,6 +202,9 @@
       return [...new Set([minYear, Math.round(minYear + step), Math.round(minYear + 2 * step), Math.round(minYear + 3 * step), maxYear])].sort((a, b) => a - b)
     })()
     const H = M.top + barH + M.bottom
+    const rawColor = profile?.color
+    const color =
+      rawColor && String(rawColor).trim() !== '' ? String(rawColor).trim() : CONSTRUCTOR_NODE_FILL_FALLBACK
     return {
       minYear,
       maxYear,
@@ -210,7 +216,7 @@
       W: w,
       H,
       xTicks,
-      color: profile?.color ?? 'rgba(255,255,255,0.5)',
+      color,
     }
   })
 
@@ -259,12 +265,17 @@
       return
     }
     const svg = e.currentTarget
-    const rect = svg.getBoundingClientRect()
+    const svgRect = svg.getBoundingClientRect()
     const M = chart.M || { left: 44, right: 12, top: 14, bottom: 32 }
     const innerW = chart.innerW
-    const px = e.clientX - rect.left
-    const year = chart.minYear + ((px - M.left) / innerW) * (chart.maxYear - chart.minYear)
-    if (year < chart.minYear || year > chart.maxYear) {
+    // Map entire SVG surface to year axis so hover works over margins/empty areas too
+    const px = e.clientX - svgRect.left
+    const xLeft = M.left
+    const xRight = M.left + innerW
+    const clampedPx = Math.max(xLeft, Math.min(xRight, px))
+    const spanYear = chart.maxYear - chart.minYear || 1
+    const year = chart.minYear + ((clampedPx - xLeft) / innerW) * spanYear
+    if (!chart.points.length) {
       overlayHover = null
       return
     }
@@ -431,20 +442,23 @@
             {@const W = chart.W}
             {@const H = chart.H}
             <div class="net-panel-overlay-chart-wrap" bind:this={overlayChartWrap}>
-              <div class="net-panel-chart-label">
-                {#if overlayHover}
-                  <span>Year: <strong>{overlayHover.point.year}</strong> · {Math.round(overlayHover.point.wins)} wins</span>
-                  {#if overlayHover.champion}
-                    <span class="net-panel-overlay-champ-accent">
-                      <svg class="net-panel-legend-hex" viewBox="-1.1 -1.1 2.2 2.2" width="12" height="12" aria-hidden="true"><path d="M 0 -1 L 0.866 -0.5 L 0.866 0.5 L 0 1 L -0.866 0.5 L -0.866 -0.5 Z" fill="currentColor"/></svg>
-                      Champion
+              <div class="net-panel-chart-label net-panel-chart-label-first">
+                <span class="net-panel-chart-label-title">Cumulative wins &amp; Champion years</span>
+                <div class="net-panel-chart-label-hover-slot">
+                  {#if overlayHover}
+                    <span class="net-panel-chart-label-hover">
+                      Year: <strong>{overlayHover.point.year}</strong> · {Math.round(overlayHover.point.wins)} wins
+                      {#if overlayHover.champion}
+                        <span class="net-panel-overlay-champ-accent">
+                          <svg class="net-panel-legend-hex" viewBox="-1.1 -1.1 2.2 2.2" width="12" height="12" aria-hidden="true"><path d="M 0 -1 L 0.866 -0.5 L 0.866 0.5 L 0 1 L -0.866 0.5 L -0.866 -0.5 Z" fill="currentColor"/></svg>
+                          Champion
+                        </span>
+                      {/if}
                     </span>
+                  {:else if sharedChartsHoverYear != null}
+                    <span class="net-panel-chart-label-hover">Year: <strong>{sharedChartsHoverYear}</strong></span>
                   {/if}
-                {:else if sharedChartsHoverYear != null}
-                  <span>Year: <strong>{sharedChartsHoverYear}</strong></span>
-                {:else}
-                  <span class="net-panel-overlay-label-muted">Hover over chart</span>
-                {/if}
+                </div>
               </div>
               <svg
                 bind:this={overlaySvgEl}
@@ -452,7 +466,7 @@
                 width={W}
                 height={H}
                 role="img"
-                aria-label="Cumulative wins over time."
+                aria-label="Cumulative wins and champion years."
                 onmousemove={(e) => handleOverlayMouseMove(e, overlayChart, championshipYears)}
                 onmouseleave={handleOverlayMouseLeave}
               >
@@ -546,7 +560,8 @@
                     />
                   {/each}
                 </g>
-                <rect class="net-panel-overlay-hit" x={M.left} y={M.top} width={chart.innerW} height={chart.innerH} fill="transparent" />
+                <!-- Full-SVG hit layer on top so hover works over whole chart (not only filled area/line) -->
+                <rect class="net-panel-overlay-hit" x="0" y="0" width={W} height={H} fill="transparent" />
               </svg>
               <p class="net-panel-overlay-caption">
                 <span class="net-panel-overlay-champ-accent">
@@ -560,8 +575,24 @@
           {/if}
           {#if ganttChart}
             {@const g = ganttChart}
+            {@const ganttHoverYr = sharedChartsHoverYear ?? ganttHoverYear}
+            {@const typeAtHoverYear =
+              profile?.id != null && ganttHoverYr != null
+                ? getConstructorTypeForYear(profile.id, ganttHoverYr)
+                : null}
+            {@const typeAtHoverDisplay =
+              typeAtHoverYear
+                ? typeAtHoverYear.charAt(0).toUpperCase() + typeAtHoverYear.slice(1).toLowerCase()
+                : null}
             <div class="net-panel-gantt-wrap" bind:this={ganttChartWrap}>
-              <div class="net-panel-chart-label">When in championship</div>
+              <div class="net-panel-chart-label net-panel-chart-label-gantt">
+                <div class="net-panel-chart-label-row">
+                  <span class="net-panel-chart-label-title">When in championship</span>
+                  {#if typeAtHoverDisplay}
+                    <span class="net-panel-chart-label-type" aria-hidden="true">{typeAtHoverDisplay}</span>
+                  {/if}
+                </div>
+              </div>
               <svg
                 bind:this={ganttSvgEl}
                 class="net-panel-gantt-svg"
@@ -866,8 +897,53 @@
     display: flex;
     align-items: center;
   }
-  .net-panel-overlay-label-muted {
+  .net-panel-chart-label-first {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+    min-height: auto;
+    width: 100%;
+  }
+  .net-panel-chart-label-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    width: 100%;
+    min-width: 0;
+  }
+  .net-panel-chart-label-title {
+    color: var(--text2);
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .net-panel-chart-label-type {
+    flex: 0 0 auto;
+    margin-left: auto;
+    text-align: right;
+    font-size: 0.65rem;
+    letter-spacing: 0.06em;
     color: var(--muted2);
+    text-transform: capitalize;
+    white-space: nowrap;
+  }
+  /* Fixed-height row so chart doesn’t jump when hover text appears */
+  .net-panel-chart-label-hover-slot {
+    min-height: 1.35rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    align-content: flex-start;
+  }
+  .net-panel-chart-label-hover {
+    font-size: 0.7rem;
+    color: var(--muted2);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    line-height: 1.35;
   }
   .net-panel-overlay-chart-wrap {
     width: 100%;
@@ -881,19 +957,23 @@
   .net-panel-overlay-area {
     vector-effect: non-scaling-stroke;
     opacity: 0.9;
+    pointer-events: none;
   }
   .net-panel-overlay-line {
     vector-effect: non-scaling-stroke;
+    pointer-events: none;
   }
   .net-panel-overlay-axis,
   .net-panel-overlay-tick {
     vector-effect: non-scaling-stroke;
+    pointer-events: none;
   }
   .net-panel-overlay-axis-label {
     font-family: var(--font-mono);
     font-size: 0.6rem;
     fill: rgba(255, 255, 255, 0.8);
     letter-spacing: 0.03em;
+    pointer-events: none;
   }
   .net-panel-overlay-axis-x {
     dominant-baseline: auto;
@@ -904,6 +984,7 @@
   }
   .net-panel-overlay-champ-dot {
     vector-effect: non-scaling-stroke;
+    pointer-events: none;
   }
   .net-panel-overlay-champ-dot-dimmed {
     opacity: 0.35;
@@ -958,6 +1039,9 @@
   }
   .net-panel-gantt-wrap .net-panel-chart-label {
     margin-bottom: 0.35rem;
+  }
+  .net-panel-chart-label-gantt {
+    width: 100%;
   }
   .net-panel-gantt-svg {
     display: block;
@@ -1049,6 +1133,21 @@
   }
   .net-panel-key-rider-cell:last-child {
     border-right: none;
+  }
+
+
+  @media (max-width: 1200px) {
+    .net-panel {
+      left: 0;
+      right: 0;
+      width: 100% !important;
+      min-width: 0 !important;
+      max-width: 100vw;
+      border-left: none;
+      border-right: none;
+      /* Allow inner columns area to scroll; avoids body scroll lock clipping content */
+      overflow: hidden;
+    }
   }
 
   @media (max-width: 768px) {

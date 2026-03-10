@@ -98,7 +98,7 @@
               "wins": 0
             },
             {
-              "name": "László Szabó",
+              "name": "L\u00e1szl\u00f3 Szab\u00f3",
               "championship_position": 48,
               "wins": 0
             },
@@ -782,7 +782,7 @@
               "wins": 0
             },
             {
-              "name": "Väinö Hollming",
+              "name": "V\u00e4in\u00f6 Hollming",
               "championship_position": 51,
               "wins": 0
             },
@@ -912,12 +912,12 @@
               "wins": 0
             },
             {
-              "name": "Léon Martin",
+              "name": "L\u00e9on Martin",
               "championship_position": null,
               "wins": 0
             },
             {
-              "name": "Robert Müller",
+              "name": "Robert M\u00fcller",
               "championship_position": null,
               "wins": 0
             },
@@ -1159,7 +1159,7 @@
               "wins": 0
             },
             {
-              "name": "Eugéne Cordang",
+              "name": "Eug\u00e9ne Cordang",
               "championship_position": null,
               "wins": 0
             },
@@ -1407,7 +1407,7 @@
               "wins": 0
             },
             {
-              "name": "Roger Montané",
+              "name": "Roger Montan\u00e9",
               "championship_position": 16,
               "wins": 0
             },
@@ -1462,7 +1462,7 @@
               "wins": 0
             },
             {
-              "name": "Väinö Hollming",
+              "name": "V\u00e4in\u00f6 Hollming",
               "championship_position": 35,
               "wins": 0
             },
@@ -1542,7 +1542,7 @@
               "wins": 0
             },
             {
-              "name": "Sven Sørensen",
+              "name": "Sven S\u00f8rensen",
               "championship_position": 72,
               "wins": 0
             },
@@ -1642,7 +1642,7 @@
               "wins": 0
             },
             {
-              "name": "Roger Ergé",
+              "name": "Roger Erg\u00e9",
               "championship_position": null,
               "wins": 0
             },
@@ -1760,7 +1760,7 @@
               "wins": 0
             },
             {
-              "name": "Léon Martin",
+              "name": "L\u00e9on Martin",
               "championship_position": 54,
               "wins": 0
             },
@@ -2096,7 +2096,7 @@
               "wins": 0
             },
             {
-              "name": "Eugéne Cordang",
+              "name": "Eug\u00e9ne Cordang",
               "championship_position": null,
               "wins": 0
             },
@@ -4806,7 +4806,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Triumph",
@@ -4847,7 +4847,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         }
       ]
     },
@@ -5460,7 +5460,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "BMW",
@@ -5516,7 +5516,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "BSA",
@@ -5735,7 +5735,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Triumph",
@@ -6316,7 +6316,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "BMW",
@@ -6354,7 +6354,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "AJS",
@@ -6377,7 +6377,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "BSA",
@@ -6614,7 +6614,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Pike-BSA",
@@ -6640,7 +6640,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         }
       ]
     },
@@ -7178,7 +7178,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "BMW",
@@ -7226,7 +7226,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "AJS",
@@ -7254,7 +7254,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "BSA",
@@ -7370,7 +7370,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         }
       ]
     },
@@ -7462,7 +7462,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Norton",
@@ -7880,7 +7880,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "AJS",
@@ -7933,7 +7933,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "BSA",
@@ -7956,7 +7956,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Gilera",
@@ -7984,7 +7984,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Matchless",
@@ -8032,7 +8032,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Moto Guzzi",
@@ -8050,7 +8050,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         }
       ]
     },
@@ -8137,7 +8137,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Norton",
@@ -8565,7 +8565,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "AJS",
@@ -8598,7 +8598,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "BSA",
@@ -8616,7 +8616,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Gilera",
@@ -8654,7 +8654,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Matchless",
@@ -8717,7 +8717,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Norton Dunstall",
@@ -8743,7 +8743,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Norton",
@@ -8761,7 +8761,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         }
       ]
     },
@@ -9238,7 +9238,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "BMW",
@@ -9286,7 +9286,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "AJS",
@@ -9304,7 +9304,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "BSA",
@@ -9337,7 +9337,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Gilera",
@@ -9375,7 +9375,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Horex",
@@ -9486,7 +9486,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Munch",
@@ -9512,7 +9512,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Norton",
@@ -9525,7 +9525,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         }
       ]
     },
@@ -9977,7 +9977,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Matchless",
@@ -10100,7 +10100,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "BMW",
@@ -10133,7 +10133,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "AJS",
@@ -10161,7 +10161,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "BSA",
@@ -10199,7 +10199,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Gilera",
@@ -10237,7 +10237,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         }
       ]
     },
@@ -10434,7 +10434,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Norton",
@@ -10847,7 +10847,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Jawa",
@@ -10903,7 +10903,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Bianchi",
@@ -10949,7 +10949,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Gilera",
@@ -10972,7 +10972,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Moto Guzzi",
@@ -10985,7 +10985,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Triumph",
@@ -10998,7 +10998,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         }
       ]
     },
@@ -11050,7 +11050,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "semi-factory"
         },
         {
           "name": "Matchless",
@@ -11228,7 +11228,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Norton",
@@ -11591,7 +11591,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Bianchi",
@@ -11627,7 +11627,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "CKB",
@@ -11676,7 +11676,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Moto Morini",
@@ -11728,7 +11728,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         }
       ]
     },
@@ -12215,7 +12215,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Matchless",
@@ -12433,7 +12433,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Bianchi",
@@ -12474,7 +12474,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "BMW",
@@ -12517,7 +12517,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "BSA",
@@ -12545,7 +12545,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "CKEB",
@@ -12617,7 +12617,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Honda",
@@ -12681,7 +12681,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Velocette",
@@ -12694,7 +12694,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         }
       ]
     },
@@ -12896,7 +12896,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Norton",
@@ -13354,7 +13354,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Jawa",
@@ -13385,7 +13385,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Bianchi",
@@ -13431,7 +13431,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "BSA",
@@ -13449,7 +13449,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "BSA-Norton",
@@ -13498,7 +13498,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Horex",
@@ -13537,7 +13537,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Paton",
@@ -13586,7 +13586,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Triton",
@@ -13880,7 +13880,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Jawa-CZ",
@@ -14271,7 +14271,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "AJS",
@@ -14284,7 +14284,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Bianchi",
@@ -14315,7 +14315,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "BSA",
@@ -14328,7 +14328,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Husqvarna",
@@ -14390,7 +14390,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Velocette",
@@ -14403,7 +14403,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Vincent HRD",
@@ -14721,7 +14721,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Norton",
@@ -15144,7 +15144,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Aermacchi",
@@ -15206,7 +15206,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "BSA",
@@ -15239,7 +15239,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Gilera",
@@ -15252,7 +15252,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Hannah-Paton",
@@ -15342,7 +15342,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Norton-BSA",
@@ -15434,7 +15434,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Velocette",
@@ -15447,7 +15447,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Vincent HRD",
@@ -15697,7 +15697,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Norton",
@@ -16015,7 +16015,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Linto",
@@ -16125,7 +16125,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "BSA",
@@ -16143,7 +16143,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Bultaco",
@@ -16361,7 +16361,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Velocette",
@@ -16374,7 +16374,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Vincent HRD",
@@ -16673,7 +16673,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Paton",
@@ -16762,7 +16762,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Bultaco",
@@ -17064,7 +17064,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Metisse",
@@ -17090,7 +17090,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Seeley",
@@ -17131,7 +17131,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Velocette",
@@ -17154,7 +17154,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Vostok",
@@ -17494,7 +17494,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Paton",
@@ -17512,7 +17512,7 @@
               "wins": 0
             },
             {
-              "name": "André-Luc Appietto",
+              "name": "Andr\u00e9-Luc Appietto",
               "championship_position": 46,
               "wins": 0
             },
@@ -17653,7 +17653,7 @@
               "wins": 0
             },
             {
-              "name": "Jupp Tröblinger",
+              "name": "Jupp Tr\u00f6blinger",
               "championship_position": 108,
               "wins": 0
             },
@@ -17713,10 +17713,10 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
-          "name": "Münch-URS",
+          "name": "M\u00fcnch-URS",
           "championship_position": 21,
           "wins": 0,
           "riders": [
@@ -17782,7 +17782,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "BMW",
@@ -17800,7 +17800,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Triumph",
@@ -17823,7 +17823,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Moto Guzzi",
@@ -17836,7 +17836,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Benelli",
@@ -17973,7 +17973,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Selwyn Griffiths",
@@ -18017,7 +18017,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Oakley-Matchless",
@@ -18420,7 +18420,7 @@
               "wins": 0
             },
             {
-              "name": "Jöram Blom",
+              "name": "J\u00f6ram Blom",
               "championship_position": null,
               "wins": 0
             },
@@ -18514,7 +18514,7 @@
               "wins": 0
             },
             {
-              "name": "Pentti Lehtelä",
+              "name": "Pentti Lehtel\u00e4",
               "championship_position": 44,
               "wins": 0
             },
@@ -18585,7 +18585,7 @@
           "wins": 0,
           "riders": [
             {
-              "name": "Hans-Rudolf Brünger",
+              "name": "Hans-Rudolf Br\u00fcnger",
               "championship_position": 19,
               "wins": 0
             },
@@ -18789,7 +18789,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Matchless",
@@ -18837,7 +18837,7 @@
               "wins": 0
             },
             {
-              "name": "Ari Heikkilä",
+              "name": "Ari Heikkil\u00e4",
               "championship_position": null,
               "wins": 0
             },
@@ -18847,7 +18847,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "BMW",
@@ -18875,10 +18875,10 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
-          "name": "König",
+          "name": "K\u00f6nig",
           "championship_position": 49,
           "wins": 0,
           "riders": [
@@ -18893,7 +18893,7 @@
               "wins": 0
             },
             {
-              "name": "Jupp Tröblinger",
+              "name": "Jupp Tr\u00f6blinger",
               "championship_position": null,
               "wins": 0
             },
@@ -18939,7 +18939,7 @@
               "wins": 0
             },
             {
-              "name": "Börje Andersson",
+              "name": "B\u00f6rje Andersson",
               "championship_position": null,
               "wins": 0
             },
@@ -19028,7 +19028,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Geoff Barry",
@@ -19189,7 +19189,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         }
       ]
     },
@@ -19221,7 +19221,7 @@
           "wins": 0,
           "riders": [
             {
-              "name": "Bruno Kneubühler",
+              "name": "Bruno Kneub\u00fchler",
               "championship_position": 3,
               "wins": 0
             },
@@ -19271,7 +19271,7 @@
               "wins": 0
             },
             {
-              "name": "Pentti Lehtelä",
+              "name": "Pentti Lehtel\u00e4",
               "championship_position": null,
               "wins": 0
             },
@@ -19341,7 +19341,7 @@
               "wins": 0
             },
             {
-              "name": "Hans-Jürgen Rothbrust",
+              "name": "Hans-J\u00fcrgen Rothbrust",
               "championship_position": 85,
               "wins": 0
             },
@@ -19482,12 +19482,12 @@
               "wins": 0
             },
             {
-              "name": "André-Luc Appietto",
+              "name": "Andr\u00e9-Luc Appietto",
               "championship_position": null,
               "wins": 0
             },
             {
-              "name": "Gérard Debrock",
+              "name": "G\u00e9rard Debrock",
               "championship_position": null,
               "wins": 0
             },
@@ -19517,7 +19517,7 @@
               "wins": 0
             },
             {
-              "name": "Jerôme van Haeltert",
+              "name": "Jer\u00f4me van Haeltert",
               "championship_position": 78,
               "wins": 0
             },
@@ -19562,12 +19562,12 @@
               "wins": 0
             },
             {
-              "name": "Ewald Hüttlin",
+              "name": "Ewald H\u00fcttlin",
               "championship_position": null,
               "wins": 0
             },
             {
-              "name": "René Guilli",
+              "name": "Ren\u00e9 Guilli",
               "championship_position": null,
               "wins": 0
             },
@@ -19577,7 +19577,7 @@
               "wins": 0
             },
             {
-              "name": "Gérard Chamard",
+              "name": "G\u00e9rard Chamard",
               "championship_position": null,
               "wins": 0
             },
@@ -19625,7 +19625,7 @@
           "type": "factory"
         },
         {
-          "name": "König",
+          "name": "K\u00f6nig",
           "championship_position": 10,
           "wins": 0,
           "riders": [
@@ -19650,7 +19650,7 @@
               "wins": 0
             },
             {
-              "name": "Jupp Tröblinger",
+              "name": "Jupp Tr\u00f6blinger",
               "championship_position": null,
               "wins": 0
             },
@@ -19713,7 +19713,7 @@
               "wins": 0
             },
             {
-              "name": "Gustavo Cerdeña",
+              "name": "Gustavo Cerde\u00f1a",
               "championship_position": 63,
               "wins": 0
             },
@@ -19738,7 +19738,7 @@
               "wins": 0
             },
             {
-              "name": "Claes-Göran Samuelsson",
+              "name": "Claes-G\u00f6ran Samuelsson",
               "championship_position": null,
               "wins": 0
             },
@@ -19753,7 +19753,7 @@
               "wins": 0
             },
             {
-              "name": "André Pogolotti",
+              "name": "Andr\u00e9 Pogolotti",
               "championship_position": 27,
               "wins": 0
             },
@@ -19884,7 +19884,7 @@
               "wins": 0
             },
             {
-              "name": "Gérard Chaperon",
+              "name": "G\u00e9rard Chaperon",
               "championship_position": null,
               "wins": 0
             },
@@ -19970,7 +19970,7 @@
               "wins": 0
             },
             {
-              "name": "Arpád Juhos",
+              "name": "Arp\u00e1d Juhos",
               "championship_position": 42,
               "wins": 0
             },
@@ -19993,7 +19993,7 @@
               "wins": 0
             },
             {
-              "name": "Börje Andersson",
+              "name": "B\u00f6rje Andersson",
               "championship_position": 72,
               "wins": 0
             },
@@ -20048,7 +20048,7 @@
               "wins": 0
             },
             {
-              "name": "Rudolf Fröhling",
+              "name": "Rudolf Fr\u00f6hling",
               "championship_position": null,
               "wins": 0
             },
@@ -20104,7 +20104,7 @@
               "wins": 0
             },
             {
-              "name": "Josef Özelt",
+              "name": "Josef \u00d6zelt",
               "championship_position": 49,
               "wins": 0
             },
@@ -20119,7 +20119,7 @@
               "wins": 0
             },
             {
-              "name": "Ari Heikkilä",
+              "name": "Ari Heikkil\u00e4",
               "championship_position": null,
               "wins": 0
             },
@@ -20144,7 +20144,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "Rotax",
@@ -20290,7 +20290,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "BMW",
@@ -20308,7 +20308,7 @@
               "wins": 0
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "CZ",
@@ -20482,7 +20482,7 @@
           "type": "factory"
         },
         {
-          "name": "König",
+          "name": "K\u00f6nig",
           "championship_position": 2,
           "wins": 1,
           "riders": [
@@ -20519,7 +20519,7 @@
               "points": 44
             },
             {
-              "name": "Bruno Kneubühler",
+              "name": "Bruno Kneub\u00fchler",
               "championship_position": 6,
               "wins": 0,
               "points": 34
@@ -20611,7 +20611,7 @@
               "points": null
             },
             {
-              "name": "André Pogolotti",
+              "name": "Andr\u00e9 Pogolotti",
               "championship_position": null,
               "wins": 0,
               "points": null
@@ -20629,7 +20629,7 @@
               "points": null
             },
             {
-              "name": "J. Francois Baldé",
+              "name": "J. Francois Bald\u00e9",
               "championship_position": null,
               "wins": 0,
               "points": null
@@ -20827,7 +20827,7 @@
               "points": null
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         },
         {
           "name": "B.W. Nielsen",
@@ -20914,7 +20914,7 @@
         {
           "round": 2,
           "name": "West German Grand Prix",
-          "circuit": "Nürburgring Nordschleife",
+          "circuit": "N\u00fcrburgring Nordschleife",
           "date": "27 Apr 1974",
           "winner": "Edmund Czihak",
           "winner_manufacturer": "Yamaha",
@@ -21331,10 +21331,10 @@
           "type": "factory"
         },
         {
-          "name": "König",
+          "name": "K\u00f6nig",
           "championship_position": 4,
           "wins": 0,
-          "notes": "1973 was König's last serious GP season; Eickelberg continued as privateer in 1974",
+          "notes": "1973 was K\u00f6nig's last serious GP season; Eickelberg continued as privateer in 1974",
           "riders": [
             {
               "name": "Paul Eickelberg",
@@ -21385,7 +21385,7 @@
               "points": 8
             }
           ],
-          "type": "factory"
+          "type": "privateer"
         }
       ]
     },
@@ -21771,7 +21771,7 @@
               "points": 1
             },
             {
-              "name": "Jean-François Baldé",
+              "name": "Jean-Fran\u00e7ois Bald\u00e9",
               "championship_position": 49,
               "wins": 0,
               "points": 1
@@ -21892,7 +21892,7 @@
           "type": "factory"
         },
         {
-          "name": "König",
+          "name": "K\u00f6nig",
           "championship_position": 5,
           "wins": 0,
           "riders": [
@@ -22103,7 +22103,7 @@
         {
           "round": 11,
           "name": "West German Grand Prix",
-          "circuit": "Nürburgring Nordschleife",
+          "circuit": "N\u00fcrburgring Nordschleife",
           "date": "29 Aug 1976",
           "winner": "Giacomo Agostini",
           "winner_manufacturer": "MV Agusta",
@@ -22112,7 +22112,7 @@
         {
           "round": 12,
           "name": "Spanish Grand Prix",
-          "circuit": "Circuito del Montjuïc, Barcelona",
+          "circuit": "Circuito del Montju\u00efc, Barcelona",
           "date": "19 Sep 1976",
           "winner": "Barry Sheene",
           "winner_manufacturer": "Suzuki"
@@ -22501,7 +22501,7 @@
           "date": "3 Jul 1977",
           "winner": "Barry Sheene",
           "winner_manufacturer": "Suzuki",
-          "note": "Record average race speed of 135.067 mph / 217.369 kph — a record that could never be broken when the road course was replaced"
+          "note": "Record average race speed of 135.067 mph / 217.369 kph \u2014 a record that could never be broken when the road course was replaced"
         },
         {
           "round": 10,
@@ -23218,7 +23218,7 @@
             },
             {
               "position": 10,
-              "rider": "Bruno Kneubühler",
+              "rider": "Bruno Kneub\u00fchler",
               "manufacturer": "Suzuki",
               "gap": "+0.000"
             }
@@ -23235,7 +23235,7 @@
         {
           "round": 11,
           "name": "West German Grand Prix",
-          "circuit": "Nürburgring Nordschleife",
+          "circuit": "N\u00fcrburgring Nordschleife",
           "date": "20 Aug 1978",
           "winner": "Virginio Ferrari",
           "winner_manufacturer": "Suzuki",
@@ -23552,7 +23552,7 @@
               "nationality": "Italy"
             },
             {
-              "name": "Bruno Kneubühler",
+              "name": "Bruno Kneub\u00fchler",
               "championship_position": 29,
               "wins": 0,
               "points": 2,
@@ -24288,7 +24288,7 @@
               }
             },
             {
-              "name": "Peter Sjöström",
+              "name": "Peter Sj\u00f6str\u00f6m",
               "championship_position": 31,
               "wins": 0,
               "points": 1,
@@ -24508,7 +24508,7 @@
         {
           "round": 10,
           "name": "West German Grand Prix",
-          "circuit": "Nürburgring Nordschleife",
+          "circuit": "N\u00fcrburgring Nordschleife",
           "date": "24 Aug 1980",
           "winner": "Marco Lucchinelli",
           "winner_manufacturer": "Suzuki"
@@ -25784,7 +25784,7 @@
           "name": "Cagiva",
           "championship_position": null,
           "wins": 0,
-          "note": "Cagiva's first season in GP racing with Virginio Ferrari on the GP500 — beginning of the Italian manufacturer's long GP campaign",
+          "note": "Cagiva's first season in GP racing with Virginio Ferrari on the GP500 \u2014 beginning of the Italian manufacturer's long GP campaign",
           "riders": [
             {
               "name": "Virginio Ferrari",
@@ -26634,7 +26634,7 @@
           "date": "3 Apr 1983",
           "winner": "Freddie Spencer",
           "winner_manufacturer": "Honda",
-          "note": "Michel Frutschi fatally injured in practice (†)"
+          "note": "Michel Frutschi fatally injured in practice (\u2020)"
         },
         {
           "round": 3,
@@ -26715,7 +26715,7 @@
           "date": "4 Sep 1983",
           "winner": "Kenny Roberts",
           "winner_manufacturer": "Yamaha",
-          "note": "Title decider — Spencer finished 2nd to secure championship by 2 points"
+          "note": "Title decider \u2014 Spencer finished 2nd to secure championship by 2 points"
         }
       ],
       "constructors": [
@@ -26897,10 +26897,10 @@
               "team": "Honda Switzerland",
               "bike": "RS500",
               "nationality": "Switzerland",
-              "note": "Fatally injured in practice at French GP (†)",
+              "note": "Fatally injured in practice at French GP (\u2020)",
               "race_results": {
                 "RSA": "Ret",
-                "FRA": "Ret†"
+                "FRA": "Ret\u2020"
               }
             }
           ],
@@ -27257,7 +27257,7 @@
         {
           "round": 5,
           "name": "West German Grand Prix",
-          "circuit": "Nürburgring",
+          "circuit": "N\u00fcrburgring",
           "date": "27 May 1984",
           "winner": "Freddie Spencer",
           "winner_manufacturer": "Honda"
@@ -27302,7 +27302,7 @@
           "date": "5 Aug 1984",
           "winner": "Randy Mamola",
           "winner_manufacturer": "Honda",
-          "note": "Kevin Wrettom fatally injured (†DNS)"
+          "note": "Kevin Wrettom fatally injured (\u2020DNS)"
         },
         {
           "round": 11,
@@ -27515,7 +27515,7 @@
               }
             },
             {
-              "name": "Didier de Radiguès",
+              "name": "Didier de Radigu\u00e8s",
               "championship_position": 9,
               "wins": 0,
               "points": 24,
@@ -27591,7 +27591,7 @@
               "championship_position": 15,
               "wins": 0,
               "points": 14,
-              "team": "Römer Racing Team",
+              "team": "R\u00f6mer Racing Team",
               "bike": "RS500",
               "nationality": "Germany",
               "race_results": {
@@ -27864,7 +27864,7 @@
               }
             },
             {
-              "name": "Eero Hyvärinen",
+              "name": "Eero Hyv\u00e4rinen",
               "championship_position": 26,
               "wins": 0,
               "points": 2,
@@ -27913,10 +27913,10 @@
               "wins": 0,
               "points": 0,
               "bike": "RG500",
-              "note": "Fatally injured at British GP (†DNS)",
+              "note": "Fatally injured at British GP (\u2020DNS)",
               "race_results": {
                 "NED": "DNQ",
-                "GBR": "DNS†"
+                "GBR": "DNS\u2020"
               }
             }
           ],
@@ -28166,7 +28166,7 @@
               }
             },
             {
-              "name": "Didier de Radiguès",
+              "name": "Didier de Radigu\u00e8s",
               "championship_position": 8,
               "wins": 0,
               "points": 47,
@@ -28274,7 +28274,7 @@
               }
             },
             {
-              "name": "Thierry Espié",
+              "name": "Thierry Espi\u00e9",
               "championship_position": 20,
               "wins": 0,
               "points": 3,
@@ -28656,7 +28656,7 @@
         {
           "round": 3,
           "name": "West German Grand Prix",
-          "circuit": "Nürburgring",
+          "circuit": "N\u00fcrburgring",
           "date": "25 May 1986",
           "winner": "Eddie Lawson",
           "winner_manufacturer": "Yamaha"
@@ -28725,11 +28725,11 @@
           "date": "24 Aug 1986",
           "winner": "Eddie Lawson",
           "winner_manufacturer": "Yamaha",
-          "note": "Kevin Schwantz 10th — scored first championship points"
+          "note": "Kevin Schwantz 10th \u2014 scored first championship points"
         },
         {
           "round": 12,
-          "name": "Baden-Württemberg Grand Prix",
+          "name": "Baden-W\u00fcrttemberg Grand Prix",
           "circuit": "Hockenheim",
           "date": "28 Sep 1986",
           "winner": null,
@@ -28895,7 +28895,7 @@
               }
             },
             {
-              "name": "Didier de Radiguès",
+              "name": "Didier de Radigu\u00e8s",
               "championship_position": 7,
               "wins": 0,
               "points": 42,
@@ -29899,10 +29899,10 @@
           "name": "Cagiva",
           "championship_position": 4,
           "wins": 0,
-          "note": "Best season yet for Cagiva — both riders scored championship points",
+          "note": "Best season yet for Cagiva \u2014 both riders scored championship points",
           "riders": [
             {
-              "name": "Didier de Radiguès",
+              "name": "Didier de Radigu\u00e8s",
               "championship_position": 12,
               "wins": 0,
               "points": 21,
@@ -30006,7 +30006,7 @@
         {
           "round": 6,
           "name": "West German Grand Prix",
-          "circuit": "Nürburgring",
+          "circuit": "N\u00fcrburgring",
           "date": "29 May 1988",
           "winner": "Kevin Schwantz",
           "winner_manufacturer": "Suzuki"
@@ -30195,7 +30195,7 @@
               }
             },
             {
-              "name": "Didier de Radiguès",
+              "name": "Didier de Radigu\u00e8s",
               "championship_position": 7,
               "wins": 0,
               "points": 120,
@@ -30504,11 +30504,11 @@
               }
             },
             {
-              "name": "Bruno Kneubühler",
+              "name": "Bruno Kneub\u00fchler",
               "championship_position": 22,
               "wins": 0,
               "points": 9,
-              "team": "Römer Racing Suisse",
+              "team": "R\u00f6mer Racing Suisse",
               "bike": "RS500",
               "nationality": "Switzerland",
               "race_results": {
@@ -31412,7 +31412,7 @@
         {
           "round": 5,
           "name": "West German Grand Prix",
-          "circuit": "Nürburgring",
+          "circuit": "N\u00fcrburgring",
           "date": "27 May 1990",
           "winner": "Kevin Schwantz",
           "winner_manufacturer": "Suzuki"
@@ -32033,7 +32033,7 @@
               }
             },
             {
-              "name": "Hansjörg Butz",
+              "name": "Hansj\u00f6rg Butz",
               "championship_position": 34,
               "wins": 0,
               "points": 3,
@@ -32044,7 +32044,7 @@
               }
             },
             {
-              "name": "Martin Trösch",
+              "name": "Martin Tr\u00f6sch",
               "championship_position": 35,
               "wins": 0,
               "points": 1,
@@ -32771,7 +32771,7 @@
               }
             },
             {
-              "name": "Didier de Radiguès",
+              "name": "Didier de Radigu\u00e8s",
               "championship_position": 8,
               "wins": 0,
               "points": 105,
@@ -47677,7 +47677,7 @@
         {
           "round": 4,
           "grand_prix": "Spanish Grand Prix",
-          "circuit": "Jerez-Ángel Nieto Circuit",
+          "circuit": "Jerez-\u00c1ngel Nieto Circuit",
           "date": "28 April 2024",
           "winner": "Jorge Martin",
           "winner_manufacturer": "Ducati"
@@ -48160,7 +48160,7 @@
         {
           "round": 5,
           "grand_prix": "Spanish Grand Prix",
-          "circuit": "Jerez-Ángel Nieto Circuit",
+          "circuit": "Jerez-\u00c1ngel Nieto Circuit",
           "date": "4 May 2025",
           "winner": "Maverick Vinales",
           "winner_manufacturer": "KTM"

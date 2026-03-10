@@ -6,7 +6,7 @@
       "motorsport publications",
       "manufacturer archives"
     ],
-    "notes": "Covers 92 constructors. Major factory teams have full histories; privateer specials and one-off entries have brief contextual notes."
+    "notes": "Covers 121 constructors. Major factory teams have full histories; privateer specials and one-off entries have brief contextual notes."
   },
   "constructors": {
     "AJS": {
@@ -1629,6 +1629,340 @@
       "nationality": "Scandinavian",
       "active_gp": "1960s–1970s",
       "story": "A privateer machine built or raced by B.W. Nielsen, likely a Scandinavian constructor given the name, participating in 500cc competition.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Aprilia": {
+      "full_name": "Aprilia",
+      "nationality": "Italian",
+      "active_gp": "1994–2004; 2015–present",
+      "story": "Aprilia's path to the premier class was built on two-stroke dominance below it — eleven 250cc and eight 125cc world championships between 1992 and 2004 made them the most successful constructor in those categories. Their 500cc debut came in 1994 with a V-twin two-stroke, and by 1999 they had developed the RS Cube triple, briefly making them a genuine front-runner. The transition to MotoGP's four-stroke formula in 2002 was painful; the three-cylinder RS Cube suffered chronic reliability failures and Aprilia withdrew after 2004 following the collapse of the parent company. Following Piaggio Group's acquisition, Aprilia returned to MotoGP in 2015 with the RS-GP. The early years were difficult, but patient development transformed the machine into a genuine contender. In 2022, Aleix Espargaró gave Aprilia their first premier class win since returning — a moment that confirmed the factory's rehabilitation. By 2025 they were consistent race winners with multiple riders capable of challenging for victory.",
+      "key_riders": [
+        {
+          "name": "Aleix Espargaró",
+          "wins": 3,
+          "seasons": 9,
+          "championships": 0
+        },
+        {
+          "name": "Maverick Viñales",
+          "wins": 1,
+          "seasons": 5,
+          "championships": 0
+        },
+        {
+          "name": "Jorge Martin",
+          "wins": 1,
+          "seasons": 1,
+          "championships": 0
+        },
+        {
+          "name": "Jeremy McWilliams",
+          "wins": 0,
+          "seasons": 4,
+          "championships": 0
+        },
+        {
+          "name": "Marco Melandri",
+          "wins": 0,
+          "seasons": 2,
+          "championships": 0
+        }
+      ],
+      "titles": 0
+    },
+    "KTM": {
+      "full_name": "KTM (Kraftfahrzeuge Trunkenpolz Mattighofen)",
+      "nationality": "Austrian",
+      "active_gp": "2016–present",
+      "story": "KTM is the only Austrian manufacturer ever to win a MotoGP Grand Prix, and their rise from back-marker to genuine championship contender was unusually swift. The Mattighofen factory entered MotoGP in 2016 with the RC16 and endured two fruitless seasons before Brad Binder won at Brno in 2020 — a drought-breaking result that announced KTM's arrival. The RC16's aggressive, physical character rewarded riders willing to adapt to the machine rather than demanding the machine adapt to them. KTM built their programme around young talent with that mindset, and by the mid-2020s multiple riders across factory and satellite bikes were capable of winning on any given weekend. Off-track, the parent company's financial difficulties in late 2024 briefly threatened the MotoGP programme, but the racing operation continued.",
+      "key_riders": [
+        {
+          "name": "Brad Binder",
+          "wins": 5,
+          "seasons": 6,
+          "championships": 0
+        },
+        {
+          "name": "Miguel Oliveira",
+          "wins": 2,
+          "seasons": 4,
+          "championships": 0
+        },
+        {
+          "name": "Jorge Martin",
+          "wins": 1,
+          "seasons": 1,
+          "championships": 0
+        },
+        {
+          "name": "Pol Espargaró",
+          "wins": 0,
+          "seasons": 4,
+          "championships": 0
+        },
+        {
+          "name": "Jack Miller",
+          "wins": 0,
+          "seasons": 2,
+          "championships": 0
+        }
+      ],
+      "titles": 0
+    },
+    "Team Roberts": {
+      "full_name": "Team Roberts / Roberts Racing",
+      "nationality": "American",
+      "active_gp": "1997–2007",
+      "story": "Kenny Roberts Sr. — three-time 500cc world champion and the man who brought knee-down cornering to Grand Prix racing — founded his own constructor team in 1997, determined to take on the Japanese factories with his own machinery. Roberts sourced a Modenas KR3 triple-cylinder engine from Malaysian manufacturer Modenas, later evolving the machine into the Proton KR and eventually a bespoke in-house V5. The team never won a Grand Prix, but the ambition was genuine and the technical programme more serious than any other independent constructor of the era. The project finally wound down after 2007, leaving behind an extraordinary story of American stubbornness against Japanese factory budgets.",
+      "key_riders": [
+        {
+          "name": "Kenny Roberts Jr.",
+          "wins": 0,
+          "seasons": 3,
+          "championships": 0
+        },
+        {
+          "name": "Norick Abe",
+          "wins": 0,
+          "seasons": 2,
+          "championships": 0
+        },
+        {
+          "name": "Kurtis Roberts",
+          "wins": 0,
+          "seasons": 3,
+          "championships": 0
+        }
+      ],
+      "titles": 0
+    },
+    "Ilmor": {
+      "full_name": "Ilmor Engineering",
+      "nationality": "British",
+      "active_gp": "2006–2007",
+      "story": "Ilmor Engineering — the company co-founded by Mario Illien, architect of championship-winning Formula One engines — made a bold attempt to crack MotoGP with the X3, a radical inline-three design. The X3 exploited a technical interpretation of the 800cc rules and turned heads in the paddock for its engineering ambition. Reliability proved the persistent enemy and no points were scored, but the Ilmor X3 stands as one of the most technically audacious machines ever to attempt a Grand Prix start.",
+      "key_riders": [
+        {
+          "name": "Andrew Pitt",
+          "wins": 0,
+          "seasons": 1,
+          "championships": 0
+        }
+      ],
+      "titles": 0
+    },
+    "Harris WCM": {
+      "full_name": "Harris Performance / WCM",
+      "nationality": "British",
+      "active_gp": "2003–2004",
+      "story": "Harris Performance, a respected British chassis manufacturer, combined with WCM (World Championship Motorcycles) to enter MotoGP with Yamaha M1 power. The team operated as a privateer entry against full factory opposition and struggled for competitiveness, but provided race starts for British and international riders during the early MotoGP era.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Moriwaki": {
+      "full_name": "Moriwaki Engineering",
+      "nationality": "Japanese",
+      "active_gp": "2003–2005",
+      "story": "Moriwaki Engineering is a respected Japanese tuning house and chassis builder with deep Honda affiliations. Their MotoGP programme used Honda RC211V V5 engines in a Moriwaki-developed chassis and represented one of the few genuine independent Japanese constructor attempts at the highest level during the early MotoGP era.",
+      "key_riders": [
+        {
+          "name": "Norick Abe",
+          "wins": 0,
+          "seasons": 1,
+          "championships": 0
+        }
+      ],
+      "titles": 0
+    },
+    "PBM": {
+      "full_name": "Paul Bird Motorsport",
+      "nationality": "British",
+      "active_gp": "2013–2014",
+      "story": "Paul Bird Motorsport, a long-standing British racing team with roots in the British Superbike championship, entered MotoGP during the CRT era. PBM developed their own in-house machine using a Kawasaki-derived engine — making them one of the very few teams to construct their own CRT chassis rather than purchase a third-party frame. The effort was a genuine independent constructor attempt and earned respect in the paddock despite the inevitable gap to the factory machines.",
+      "key_riders": [
+        {
+          "name": "Michael Laverty",
+          "wins": 0,
+          "seasons": 2,
+          "championships": 0
+        }
+      ],
+      "titles": 0
+    },
+    "ART": {
+      "full_name": "Alstare Racing Technologies",
+      "nationality": "Belgian",
+      "active_gp": "2012–2015",
+      "story": "ART (Alstare Racing Technologies) fielded Aprilia-powered CRT machines during MotoGP's transitional CRT class period. The CRT formula, introduced in 2012, allowed production-derived engines in prototype chassis as a cost-reduction measure. ART operated at the back of the field but contributed to the grid depth during the years between the factory prototype class and the unified Open class regulations.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Ioda-Suter": {
+      "full_name": "Ioda Racing / Suter",
+      "nationality": "Italian/Swiss",
+      "active_gp": "2012–2013",
+      "story": "A collaboration between Italian team Ioda Racing and Swiss chassis specialist Suter during the CRT era. Suter were best known for their dominant Moto2 chassis and applied that expertise to MotoGP CRT machinery, using Aprilia-derived engines in Suter-built frames.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Ioda": {
+      "full_name": "Ioda Racing Project",
+      "nationality": "Italian",
+      "active_gp": "2012",
+      "story": "Italian privateer team that competed in MotoGP's CRT class in 2012, using a purpose-built chassis with a production-derived engine. One of several independent entrants that filled the grid during the transitional CRT period.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "FTR": {
+      "full_name": "FTR Moto",
+      "nationality": "British",
+      "active_gp": "2012–2013",
+      "story": "FTR Moto is a British chassis manufacturer that supplied CRT-class frames during the 2012–2013 period of MotoGP. The company had a long history in motorcycle racing chassis construction and built FTR-badged machines with various engine configurations during the CRT era.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "FTR Honda": {
+      "full_name": "FTR Moto Honda",
+      "nationality": "British",
+      "active_gp": "2013",
+      "story": "An FTR chassis fitted with Honda power, entered as a CRT machine during 2013. Part of the broader FTR presence across the transitional CRT era of MotoGP.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "FTR Kawasaki": {
+      "full_name": "FTR Moto Kawasaki",
+      "nationality": "British",
+      "active_gp": "2013",
+      "story": "An FTR chassis fitted with Kawasaki power, entered as a CRT machine during 2013. Part of the broader FTR presence across the transitional CRT era of MotoGP.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Suter": {
+      "full_name": "Suter Racing Technology",
+      "nationality": "Swiss",
+      "active_gp": "2012",
+      "story": "Suter Racing Technology is the Swiss company behind the dominant Moto2 chassis. Their 2012 MotoGP CRT entry used a BMW-derived engine and represented Suter's only direct works involvement in the premier class — a natural extension of their championship-proven chassis expertise.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Forward Yamaha": {
+      "full_name": "Forward Racing Yamaha",
+      "nationality": "Italian",
+      "active_gp": "2014",
+      "story": "Forward Racing operated Yamaha-powered entries in MotoGP under Open class regulations in 2014. The Italian team had a long history in racing and served as a development ground for several riders during the transitional era between CRT and unified Open class rules.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Yamaha Forward": {
+      "full_name": "Yamaha Forward Racing",
+      "nationality": "Italian",
+      "active_gp": "2015",
+      "story": "The 2015 continuation of the Forward Racing Yamaha project, competing under Open class regulations before the class structure was consolidated. Part of the same Forward Racing organisation that had been a consistent mid-field presence throughout the CRT and Open era.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Elf": {
+      "full_name": "Elf / ROC-Yamaha",
+      "nationality": "French",
+      "active_gp": "1996–1997",
+      "story": "Elf's involvement in Grand Prix motorcycle racing grew from a long partnership with Honda in experimental chassis development through the 1980s. By the mid-1990s the project had evolved into independent entries using Yamaha power. The Elf-supported entries represented the last chapter of French industrial involvement in the premier class.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "BSL": {
+      "full_name": "BSL Racing",
+      "nationality": "International",
+      "active_gp": "1999–2000",
+      "story": "BSL Racing was a small privateer outfit competing in the 500cc world championship in the final years of the two-stroke premier class, providing grid presence during the transitional period before MotoGP's introduction.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "MuZ": {
+      "full_name": "Motorradwerk Zschopau (MuZ)",
+      "nationality": "German",
+      "active_gp": "1998",
+      "story": "MuZ — formerly MZ, the East German manufacturer — made a single-season appearance in the 500cc championship in 1998. The company had a storied history: Walter Kaaden's MZ two-strokes of the 1950s and 1960s pioneered expansion chamber exhaust technology that the Japanese factories later adopted to conquer world racing. Their late-1990s return was a final footnote to that extraordinary legacy.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "MuZ Weber": {
+      "full_name": "MuZ Weber",
+      "nationality": "German",
+      "active_gp": "1999",
+      "story": "A Weber-supported iteration of the MuZ racing project, competing in the 500cc championship in 1999. Part of the brief attempt to revive MZ's historic Grand Prix presence before the two-stroke class was replaced by MotoGP.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "TSR-Honda": {
+      "full_name": "TSR Honda",
+      "nationality": "Japanese",
+      "active_gp": "2000",
+      "story": "TSR (Technical Sports Racing) is a Japanese specialist company with long Honda affiliations, best known for endurance racing. Their single MotoGP season used Honda V4 power in a TSR-developed chassis — one of several Japanese independent constructor attempts during the early 990cc era.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Avintia": {
+      "full_name": "Avintia Racing",
+      "nationality": "Spanish",
+      "active_gp": "2012–2021",
+      "story": "Spanish privateer team Avintia became a long-running fixture in MotoGP as a Ducati satellite entry. Operating on year-old Ducati machinery, the team provided race opportunities for developing riders and occasional wild card entrants across nearly a decade in the paddock.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "RTM Suzuki": {
+      "full_name": "RTM Suzuki",
+      "nationality": "International",
+      "active_gp": "1996",
+      "story": "A Suzuki-powered privateer entry in the 500cc championship in 1996, one of many independent teams running Japanese factory machinery during the final years of the two-stroke era.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "BQR": {
+      "full_name": "BQR Moto2",
+      "nationality": "Spanish",
+      "active_gp": "2012",
+      "story": "Spanish privateer outfit that competed in MotoGP's CRT class during 2012. One of several small teams that participated in the CRT era to maintain grid numbers alongside the factory prototype entries.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "APR": {
+      "full_name": "APR Racing",
+      "nationality": "Unknown",
+      "active_gp": "2012",
+      "story": "A single-season CRT entry in 2012, part of the expanded grid during MotoGP's transitional period that allowed production-based engines in prototype chassis.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "VRP": {
+      "full_name": "VRP Racing",
+      "nationality": "British",
+      "active_gp": "1992",
+      "story": "A British privateer entry in the 500cc championship in 1992, competing at the margins of the grid during the factory two-stroke era.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Pulse": {
+      "full_name": "Pulse Racing",
+      "nationality": "British",
+      "active_gp": "2001",
+      "story": "British privateer entrant in the final season of the 500cc world championship in 2001, providing race starts in the twilight of the two-stroke premier class before MotoGP's introduction in 2002.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Sabre": {
+      "full_name": "Sabre Racing",
+      "nationality": "British",
+      "active_gp": "2001",
+      "story": "A British privateer entry in the final 500cc season of 2001, one of several small teams that competed in the last year of the two-stroke premier class before its replacement by MotoGP.",
+      "key_riders": [],
+      "titles": 0
+    },
+    "Blata": {
+      "full_name": "Blata Racing",
+      "nationality": "Czech",
+      "active_gp": "2005",
+      "story": "Blata, a Czech manufacturer known for pocket bikes and minibikes, made an ambitious MotoGP appearance in 2005 using a WCM-developed chassis. The project was unable to match the pace of the established factory teams, but stands as one of the more unusual national presences in premier class history.",
       "key_riders": [],
       "titles": 0
     }
