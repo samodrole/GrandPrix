@@ -46,6 +46,9 @@ const vite = await createServer({
   // Its own cache: sharing node_modules/.vite left a dev server running meanwhile serving
   // outdated optimized dependencies ("504 Outdated Optimize Dep").
   cacheDir: 'node_modules/.cache/vite-share-pages',
+  // No browser here: skip the dependency scan, which errors ("Failed to scan for dependencies")
+  // when the server closes.
+  optimizeDeps: { noDiscovery: true, entries: [] },
 })
 const load = (p) => vite.ssrLoadModule(p)
 const data = await load('/src/data/index.js')

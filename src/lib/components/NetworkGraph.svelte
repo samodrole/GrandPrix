@@ -17,7 +17,7 @@
   import { presetById } from '../../data/explorerPresets.js'
   import { getRiderPath, formatRange } from '../../data/riderPaths.js'
   import { riderStory } from '../../data/riderStory.js'
-  import { saveLayout, loadLayout } from '../graphLayoutCache.js'
+  import { saveLayout, loadLayout, hasBuiltLayout } from '../graphLayoutCache.js'
   import { createLayout, riderRadius, layoutKeyFor, CONSTRUCTOR_SCALE, LAYOUT_ALPHA_MIN } from '../networkLayout.js'
   import Tooltip from './Tooltip.svelte'
   import { riderTooltip, constructorTooltip, linkTooltip, moveTooltip } from '../graphTooltips.js'
@@ -757,9 +757,12 @@
     const prevIds = new Set(simulation.nodes().map((n) => n.id))
     const kept = allNodes.reduce((count, n) => count + (prevIds.has(n.id) ? 1 : 0), 0)
     const isNewEra = kept < allNodes.length * 0.5
+    // The full history and the story's chapters (the timeline's era buttons) come laid out from
+    // the build: jump straight to that layout rather than reshaping the one on screen.
+    const fresh = isFullRange || isNewEra || hasBuiltLayout(dataRangeMin, dataRangeMax)
 
     let restored = false
-    if (isFullRange || isNewEra) {
+    if (fresh) {
       for (const n of allNodes) {
         n.vx = 0
         n.vy = 0
@@ -811,7 +814,7 @@
       return
     }
     // Reheat in proportion to how much changed: a nudge of the brush settles gently.
-    const changed = isFullRange || isNewEra ? 1 : 1 - kept / Math.max(1, allNodes.length)
+    const changed = fresh ? 1 : 1 - kept / Math.max(1, allNodes.length)
     simulation.alpha(0.15 + 0.35 * Math.min(1, changed * 2.5)).alphaDecay(0.045).restart()
     scheduleDraw()
   })
