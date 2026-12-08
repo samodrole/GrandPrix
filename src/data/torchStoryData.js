@@ -194,10 +194,14 @@ export function getMVvsOthers1958_1967() {
 const JAPANESE_NAMES = ['Honda', 'Yamaha', 'Suzuki', 'Kawasaki']
 
 /**
- * 500cc two-stroke in premier class: Japanese factories from 1974. Four-stroke: everyone else + pre-1974.
+ * Premier-class engine type by constructor. Yamaha, Suzuki, Kawasaki and König won only on two-strokes
+ * (first two-stroke 500cc win: Suzuki, 1971 Ulster GP). Honda raced four-strokes (RC181 1966–67, NR500
+ * 1979–81) until the NS500 two-stroke in 1982. Everyone else (MV Agusta, Norton, Linto…) is four-stroke.
  */
+const TWO_STROKE_MAKERS = ['Yamaha', 'Suzuki', 'Kawasaki', 'König']
 function isTwoStroke(constructorName, year) {
-  if (year >= 1974 && JAPANESE_NAMES.includes(constructorName)) return true
+  if (TWO_STROKE_MAKERS.includes(constructorName)) return true
+  if (constructorName === 'Honda') return year >= 1982 && year <= 2001
   return false
 }
 

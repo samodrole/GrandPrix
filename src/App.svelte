@@ -77,7 +77,7 @@
       ></div>
       <div class="explorer-mobile-overlay-content">
         <p id="explorer-overlay-title" class="explorer-mobile-overlay-message">
-          75 years of Grand Prix racing, hundreds of constructors, thousands of riders. It fits on your phone — but it comes alive on a larger screen.
+          78 seasons of Grand Prix racing, 121 constructors, nearly 1,900 riders. It fits on your phone — but it comes alive on a larger screen.
         </p>
         <button type="button" class="explorer-mobile-overlay-btn" onclick={() => (explorerOverlayDismissed = true)}>
           Continue

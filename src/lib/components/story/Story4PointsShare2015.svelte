@@ -126,7 +126,7 @@
       {/each}
     </div>
   {:else}
-    <p class="no-data">No data for 2015–2025.</p>
+    <p class="no-data">No data for 2015–2026.</p>
   {/if}
 </div>
 

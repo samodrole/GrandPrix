@@ -92,7 +92,7 @@
   {#if data.length}
     <svg bind:this={svgEl} class="torch-chart"></svg>
   {:else}
-    <p class="no-data">MotoGP-era data (2002–2025) is not yet in the dataset. When added, this chart will show total wins per constructor, colored by nationality.</p>
+    <p class="no-data">MotoGP-era data (2002–2026) is not yet in the dataset. When added, this chart will show total wins per constructor, colored by nationality.</p>
   {/if}
 </div>
 

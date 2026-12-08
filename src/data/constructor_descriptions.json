@@ -17,8 +17,8 @@
       "key_riders": [
         {
           "name": "Leslie Graham",
-          "wins": 2,
-          "seasons": 1,
+          "wins": 3,
+          "seasons": 2,
           "championships": 1
         },
         {
@@ -208,37 +208,37 @@
       "key_riders": [
         {
           "name": "Francesco Bagnaia",
-          "wins": 27,
-          "seasons": 7,
+          "wins": 31,
+          "seasons": 8,
           "championships": 2
         },
         {
           "name": "Casey Stoner",
-          "wins": 21,
-          "seasons": 4,
-          "championships": 1
-        },
-        {
-          "name": "Jorge Martin",
-          "wins": 18,
+          "wins": 23,
           "seasons": 4,
           "championships": 1
         },
         {
           "name": "Marc Marquez",
-          "wins": 13,
-          "seasons": 2,
-          "championships": 1
+          "wins": 21,
+          "seasons": 3,
+          "championships": 2
         },
         {
           "name": "Andrea Dovizioso",
-          "wins": 12,
+          "wins": 14,
           "seasons": 8,
           "championships": 0
         },
         {
-          "name": "Loris Capirossi",
+          "name": "Jorge Martin",
           "wins": 8,
+          "seasons": 4,
+          "championships": 1
+        },
+        {
+          "name": "Loris Capirossi",
+          "wins": 7,
           "seasons": 6,
           "championships": 0
         },
@@ -249,9 +249,9 @@
           "championships": 0
         },
         {
-          "name": "Jack Miller",
-          "wins": 5,
-          "seasons": 5,
+          "name": "Alex Marquez",
+          "wins": 4,
+          "seasons": 4,
           "championships": 0
         },
         {
@@ -261,15 +261,27 @@
           "championships": 0
         },
         {
+          "name": "Jack Miller",
+          "wins": 3,
+          "seasons": 5,
+          "championships": 0
+        },
+        {
           "name": "Marco Bezzecchi",
           "wins": 3,
           "seasons": 3,
           "championships": 0
         },
         {
-          "name": "Alex Marquez",
-          "wins": 3,
-          "seasons": 3,
+          "name": "Danilo Petrucci",
+          "wins": 2,
+          "seasons": 7,
+          "championships": 0
+        },
+        {
+          "name": "Fabio Di Giannantonio",
+          "wins": 2,
+          "seasons": 5,
           "championships": 0
         },
         {
@@ -285,19 +297,7 @@
           "championships": 0
         },
         {
-          "name": "Danilo Petrucci",
-          "wins": 1,
-          "seasons": 7,
-          "championships": 0
-        },
-        {
           "name": "Johann Zarco",
-          "wins": 1,
-          "seasons": 4,
-          "championships": 0
-        },
-        {
-          "name": "Fabio Di Giannantonio",
           "wins": 1,
           "seasons": 4,
           "championships": 0
@@ -305,7 +305,7 @@
         {
           "name": "Fermin Aldeguer",
           "wins": 1,
-          "seasons": 1,
+          "seasons": 2,
           "championships": 0
         }
       ],
@@ -416,6 +416,12 @@
           "championships": 0
         },
         {
+          "name": "Cromie McCandless",
+          "wins": 1,
+          "seasons": 1,
+          "championships": 0
+        },
+        {
           "name": "Pierre Monneret",
           "wins": 1,
           "seasons": 3,
@@ -492,7 +498,7 @@
       "key_riders": [
         {
           "name": "Marc Marquez",
-          "wins": 63,
+          "wins": 59,
           "seasons": 11,
           "championships": 6
         },
@@ -510,7 +516,7 @@
         },
         {
           "name": "Dani Pedrosa",
-          "wins": 30,
+          "wins": 31,
           "seasons": 13,
           "championships": 0
         },
@@ -522,19 +528,19 @@
         },
         {
           "name": "Wayne Gardner",
-          "wins": 19,
+          "wins": 18,
           "seasons": 10,
           "championships": 1
         },
         {
           "name": "Alex Criville",
-          "wins": 14,
+          "wins": 15,
           "seasons": 10,
           "championships": 1
         },
         {
           "name": "Casey Stoner",
-          "wins": 13,
+          "wins": 15,
           "seasons": 3,
           "championships": 1
         },
@@ -545,15 +551,21 @@
           "championships": 0
         },
         {
+          "name": "Sete Gibernau",
+          "wins": 8,
+          "seasons": 6,
+          "championships": 0
+        },
+        {
           "name": "Alex Barros",
           "wins": 6,
           "seasons": 10,
           "championships": 0
         },
         {
-          "name": "Sete Gibernau",
-          "wins": 6,
-          "seasons": 6,
+          "name": "Max Biaggi",
+          "wins": 5,
+          "seasons": 4,
           "championships": 0
         },
         {
@@ -575,16 +587,22 @@
           "championships": 1
         },
         {
-          "name": "Max Biaggi",
+          "name": "Tadayuki Okada",
           "wins": 4,
-          "seasons": 4,
+          "seasons": 6,
           "championships": 0
         },
         {
           "name": "Nicky Hayden",
-          "wins": 4,
+          "wins": 3,
           "seasons": 9,
           "championships": 1
+        },
+        {
+          "name": "Cal Crutchlow",
+          "wins": 3,
+          "seasons": 7,
+          "championships": 0
         },
         {
           "name": "Jim Redman",
@@ -605,21 +623,9 @@
           "championships": 0
         },
         {
-          "name": "Tadayuki Okada",
-          "wins": 2,
-          "seasons": 6,
-          "championships": 0
-        },
-        {
           "name": "Makoto Tamada",
           "wins": 2,
           "seasons": 4,
-          "championships": 0
-        },
-        {
-          "name": "Cal Crutchlow",
-          "wins": 2,
-          "seasons": 6,
           "championships": 0
         },
         {
@@ -662,6 +668,30 @@
           "name": "Toni Elias",
           "wins": 1,
           "seasons": 5,
+          "championships": 0
+        },
+        {
+          "name": "Andrea Dovizioso",
+          "wins": 1,
+          "seasons": 4,
+          "championships": 0
+        },
+        {
+          "name": "Jack Miller",
+          "wins": 1,
+          "seasons": 3,
+          "championships": 0
+        },
+        {
+          "name": "Johann Zarco",
+          "wins": 1,
+          "seasons": 4,
+          "championships": 0
+        },
+        {
+          "name": "Alex Rins",
+          "wins": 1,
+          "seasons": 1,
           "championships": 0
         }
       ],
@@ -720,6 +750,12 @@
       "active_gp": "1969–1982",
       "story": "Kawasaki's 500cc Grand Prix involvement was brief but memorable. The H1R — a racing version of their terrifyingly fast 500cc triple-cylinder road bike — debuted in 1969. Dave Simmonds gave Kawasaki their first 500cc GP win at Jarama that year when the dominant MV Agustas were absent. The H1R was notoriously difficult to handle, its power delivery brutal and its chassis inadequate for the top riders. Kawasaki withdrew their works effort in the early 1970s, though privateers continued racing H1R-derived machines. The KR500 square-four project in the early 1980s was technically promising but never won the championship, raced by Kork Ballington and others. Kawasaki's total of just two 500cc GP victories (Simmonds 1969, Mike Grant 1975 at the Isle of Man) reflects the limited scope of their premier-class commitment.",
       "key_riders": [
+        {
+          "name": "Dave Simmonds",
+          "wins": 1,
+          "seasons": 3,
+          "championships": 0
+        },
         {
           "name": "Mick Grant",
           "wins": 1,
@@ -807,14 +843,14 @@
       "key_riders": [
         {
           "name": "Giacomo Agostini",
-          "wins": 63,
+          "wins": 62,
           "seasons": 10,
           "championships": 7
         },
         {
           "name": "Mike Hailwood",
-          "wins": 27,
-          "seasons": 5,
+          "wins": 28,
+          "seasons": 6,
           "championships": 4
         },
         {
@@ -825,7 +861,7 @@
         },
         {
           "name": "Phil Read",
-          "wins": 9,
+          "wins": 10,
           "seasons": 3,
           "championships": 2
         },
@@ -842,6 +878,12 @@
           "championships": 0
         },
         {
+          "name": "Alberto Pagani",
+          "wins": 2,
+          "seasons": 2,
+          "championships": 0
+        },
+        {
           "name": "Dickie Dale",
           "wins": 1,
           "seasons": 1,
@@ -854,15 +896,15 @@
           "championships": 0
         },
         {
-          "name": "John Hartle",
-          "wins": 1,
-          "seasons": 3,
-          "championships": 0
-        },
-        {
           "name": "Remo Venturi",
           "wins": 1,
           "seasons": 4,
+          "championships": 0
+        },
+        {
+          "name": "Angelo Bergamonti",
+          "wins": 1,
+          "seasons": 1,
           "championships": 0
         },
         {
@@ -904,12 +946,6 @@
           "name": "Benedicto Caldarella",
           "wins": 1,
           "seasons": 2,
-          "championships": 0
-        },
-        {
-          "name": "Phil Read",
-          "wins": 1,
-          "seasons": 1,
           "championships": 0
         }
       ],
@@ -1000,8 +1036,8 @@
       "key_riders": [
         {
           "name": "Geoff Duke",
-          "wins": 7,
-          "seasons": 4,
+          "wins": 8,
+          "seasons": 5,
           "championships": 1
         },
         {
@@ -1017,21 +1053,15 @@
           "championships": 0
         },
         {
-          "name": "Mike Hailwood",
+          "name": "John Hartle",
           "wins": 2,
-          "seasons": 3,
+          "seasons": 6,
           "championships": 0
         },
         {
           "name": "Harold Daniell",
           "wins": 1,
           "seasons": 2,
-          "championships": 0
-        },
-        {
-          "name": "Cromie McCandless",
-          "wins": 1,
-          "seasons": 4,
           "championships": 0
         },
         {
@@ -1047,15 +1077,21 @@
           "championships": 0
         },
         {
-          "name": "John Hartle",
+          "name": "Mike Hailwood",
           "wins": 1,
-          "seasons": 5,
+          "seasons": 3,
           "championships": 0
         },
         {
           "name": "Dick Creith",
           "wins": 1,
           "seasons": 5,
+          "championships": 0
+        },
+        {
+          "name": "Phil Read",
+          "wins": 1,
+          "seasons": 3,
           "championships": 0
         },
         {
@@ -1254,7 +1290,7 @@
         },
         {
           "name": "Kenny Roberts Jr.",
-          "wins": 9,
+          "wins": 8,
           "seasons": 7,
           "championships": 1
         },
@@ -1283,27 +1319,21 @@
           "championships": 0
         },
         {
-          "name": "Pat Hennen",
-          "wins": 3,
-          "seasons": 3,
+          "name": "Alex Rins",
+          "wins": 5,
+          "seasons": 6,
           "championships": 0
         },
         {
           "name": "Jack Findlay",
-          "wins": 2,
+          "wins": 3,
           "seasons": 7,
           "championships": 0
         },
         {
-          "name": "John Newbold",
-          "wins": 2,
-          "seasons": 5,
-          "championships": 0
-        },
-        {
-          "name": "John Williams",
-          "wins": 2,
-          "seasons": 1,
+          "name": "Pat Hennen",
+          "wins": 3,
+          "seasons": 3,
           "championships": 0
         },
         {
@@ -1319,9 +1349,15 @@
           "championships": 0
         },
         {
-          "name": "Alex Rins",
-          "wins": 2,
-          "seasons": 6,
+          "name": "John Newbold",
+          "wins": 1,
+          "seasons": 5,
+          "championships": 0
+        },
+        {
+          "name": "John Williams",
+          "wins": 1,
+          "seasons": 1,
           "championships": 0
         },
         {
@@ -1352,6 +1388,12 @@
           "name": "Chris Vermeulen",
           "wins": 1,
           "seasons": 4,
+          "championships": 0
+        },
+        {
+          "name": "Maverick Vinales",
+          "wins": 1,
+          "seasons": 2,
           "championships": 0
         },
         {
@@ -1435,7 +1477,7 @@
       "key_riders": [
         {
           "name": "Valentino Rossi",
-          "wins": 60,
+          "wins": 56,
           "seasons": 16,
           "championships": 4
         },
@@ -1447,13 +1489,13 @@
         },
         {
           "name": "Eddie Lawson",
-          "wins": 27,
+          "wins": 26,
           "seasons": 7,
           "championships": 3
         },
         {
           "name": "Wayne Rainey",
-          "wins": 25,
+          "wins": 24,
           "seasons": 6,
           "championships": 3
         },
@@ -1464,20 +1506,26 @@
           "championships": 3
         },
         {
+          "name": "Fabio Quartararo",
+          "wins": 11,
+          "seasons": 8,
+          "championships": 1
+        },
+        {
+          "name": "Max Biaggi",
+          "wins": 8,
+          "seasons": 4,
+          "championships": 0
+        },
+        {
           "name": "Maverick Vinales",
-          "wins": 9,
+          "wins": 8,
           "seasons": 5,
           "championships": 0
         },
         {
-          "name": "Fabio Quartararo",
-          "wins": 9,
-          "seasons": 7,
-          "championships": 1
-        },
-        {
           "name": "Giacomo Agostini",
-          "wins": 7,
+          "wins": 6,
           "seasons": 4,
           "championships": 1
         },
@@ -1488,25 +1536,25 @@
           "championships": 0
         },
         {
-          "name": "Max Biaggi",
-          "wins": 6,
-          "seasons": 4,
-          "championships": 0
-        },
-        {
           "name": "Randy Mamola",
           "wins": 4,
           "seasons": 3,
           "championships": 0
         },
         {
-          "name": "Garry McCoy",
-          "wins": 4,
+          "name": "Johnny Cecotto",
+          "wins": 3,
           "seasons": 5,
           "championships": 0
         },
         {
-          "name": "Johnny Cecotto",
+          "name": "Norifumi Abe",
+          "wins": 3,
+          "seasons": 10,
+          "championships": 0
+        },
+        {
+          "name": "Garry McCoy",
           "wins": 3,
           "seasons": 5,
           "championships": 0
@@ -1530,9 +1578,9 @@
           "championships": 0
         },
         {
-          "name": "Norifumi Abe",
-          "wins": 2,
-          "seasons": 10,
+          "name": "Chas Mortimer",
+          "wins": 1,
+          "seasons": 5,
           "championships": 0
         },
         {
@@ -1608,6 +1656,12 @@
           "championships": 0
         },
         {
+          "name": "Regis Laconi",
+          "wins": 1,
+          "seasons": 3,
+          "championships": 0
+        },
+        {
           "name": "Ben Spies",
           "wins": 1,
           "seasons": 4,
@@ -1639,32 +1693,38 @@
       "story": "Aprilia's path to the premier class was built on two-stroke dominance below it — eleven 250cc and eight 125cc world championships between 1992 and 2004 made them the most successful constructor in those categories. Their 500cc debut came in 1994 with a V-twin two-stroke, and by 1999 they had developed the RS Cube triple, briefly making them a genuine front-runner. The transition to MotoGP's four-stroke formula in 2002 was painful; the three-cylinder RS Cube suffered chronic reliability failures and Aprilia withdrew after 2004 following the collapse of the parent company. Following Piaggio Group's acquisition, Aprilia returned to MotoGP in 2015 with the RS-GP. The early years were difficult, but patient development transformed the machine into a genuine contender. In 2022, Aleix Espargaró gave Aprilia their first premier class win since returning — a moment that confirmed the factory's rehabilitation. By 2025 they were consistent race winners with multiple riders capable of challenging for victory.",
       "key_riders": [
         {
-          "name": "Aleix Espargaró",
-          "wins": 3,
-          "seasons": 9,
+          "name": "Marco Bezzecchi",
+          "wins": 10,
+          "seasons": 2,
           "championships": 0
         },
         {
-          "name": "Maverick Viñales",
+          "name": "Aleix Espargaro",
+          "wins": 3,
+          "seasons": 8,
+          "championships": 0
+        },
+        {
+          "name": "Raul Fernandez",
+          "wins": 3,
+          "seasons": 4,
+          "championships": 0
+        },
+        {
+          "name": "Maverick Vinales",
           "wins": 1,
-          "seasons": 5,
+          "seasons": 4,
           "championships": 0
         },
         {
           "name": "Jorge Martin",
           "wins": 1,
-          "seasons": 1,
+          "seasons": 2,
           "championships": 0
         },
         {
-          "name": "Jeremy McWilliams",
-          "wins": 0,
-          "seasons": 4,
-          "championships": 0
-        },
-        {
-          "name": "Marco Melandri",
-          "wins": 0,
+          "name": "Ai Ogura",
+          "wins": 1,
           "seasons": 2,
           "championships": 0
         }
@@ -1678,33 +1738,21 @@
       "story": "KTM is the only Austrian manufacturer ever to win a MotoGP Grand Prix, and their rise from back-marker to genuine championship contender was unusually swift. The Mattighofen factory entered MotoGP in 2016 with the RC16 and endured two fruitless seasons before Brad Binder won at Brno in 2020 — a drought-breaking result that announced KTM's arrival. The RC16's aggressive, physical character rewarded riders willing to adapt to the machine rather than demanding the machine adapt to them. KTM built their programme around young talent with that mindset, and by the mid-2020s multiple riders across factory and satellite bikes were capable of winning on any given weekend. Off-track, the parent company's financial difficulties in late 2024 briefly threatened the MotoGP programme, but the racing operation continued.",
       "key_riders": [
         {
-          "name": "Brad Binder",
-          "wins": 5,
-          "seasons": 6,
-          "championships": 0
-        },
-        {
           "name": "Miguel Oliveira",
+          "wins": 5,
+          "seasons": 4,
+          "championships": 0
+        },
+        {
+          "name": "Brad Binder",
           "wins": 2,
-          "seasons": 4,
+          "seasons": 7,
           "championships": 0
         },
         {
-          "name": "Jorge Martin",
+          "name": "Pedro Acosta",
           "wins": 1,
-          "seasons": 1,
-          "championships": 0
-        },
-        {
-          "name": "Pol Espargaró",
-          "wins": 0,
-          "seasons": 4,
-          "championships": 0
-        },
-        {
-          "name": "Jack Miller",
-          "wins": 0,
-          "seasons": 2,
+          "seasons": 3,
           "championships": 0
         }
       ],

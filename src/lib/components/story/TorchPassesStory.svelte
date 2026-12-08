@@ -161,7 +161,7 @@
       ></div>
       <div class="section-content hero-content">
         <h1 class="hero-title">Machines That Conquered</h1>
-        <p class="hero-subtitle">75 years of Grand Prix motorcycle racing told through the machines that won it.</p>
+        <p class="hero-subtitle">Seventy-eight seasons of Grand Prix motorcycle racing, told through the machines that won them.</p>
       </div>
     </section>
 
@@ -179,19 +179,19 @@
           <span class="chapter-range">1949–1957</span>
         </header>
         <p class="chapter-body">
-          The world championship began not with a fanfare but with a footnote. Nine races in 1949, mostly on British circuits, mostly won by British machines. Norton and AJS were the benchmark — reliable, fast, built by men who had spent the war years making engines for a different purpose. Nobody called it a golden age at the time. It was simply what motorcycle racing looked like.</p>
+          The world championship began not with a fanfare but with a footnote. Six races in 1949, two of them on home roads for the British (the Isle of Man TT and the Ulster Grand Prix), and British machines won four of the six. Norton and AJS were the benchmark — reliable, fast, built by men who had spent the war years making engines for a different purpose. Nobody called it a golden age at the time. It was simply what motorcycle racing looked like.</p>
         <p class="chapter-body">Then the Italians entered the scene.</p>
         <p class="chapter-body">
-          Gilera had been racing before the war. MV Agusta had money and ambition in equal measure. Moto Guzzi had engineers who thought about aerodynamics before the word was fashionable in motorsport. By 1952 the Italian factories were not just competitive — they were reorganising the sport around their resources. Norton won its last constructor title in 1951. It would be more than fifty years before a British machine won another.</p>
+          Gilera had been racing before the war. MV Agusta had money and ambition in equal measure. Moto Guzzi had engineers who thought about aerodynamics before the word was fashionable in motorsport. By 1952 the Italian factories were not just competitive — they were reorganising the sport around their resources. Norton won its last constructors' title in 1951. No British machine has won one since.</p>
         <figure id="chart-story1-nation" class="chapter-chart">
           <figcaption class="chart-caption" id="chart-story1-nation-caption">Constructor wins by nation, 1949–1957</figcaption>
           <Story1WinsByNation1949_57 chartAriaLabelledby="chart-story1-nation-caption" />
         </figure>
         <p class="chapter-body">
-          What followed was the most concentrated factory war in Grand Prix history. Between 1953 and 1957, three Italian manufacturers — Gilera, MV Agusta and Moto Guzzi — contested every title between themselves. Geoff Duke, the sport's first true superstar, left Norton for Gilera and won three consecutive championships. Moto Guzzi sent their machines to a wind tunnel. MV Agusta hired engineers away from the aircraft industry.</p>
+          What followed was the most concentrated factory war in Grand Prix history. From 1952 to 1957 every premier-class title went to Gilera or MV Agusta. Geoff Duke, the sport's first true superstar, left Norton for Gilera and won three consecutive riders' championships. Moto Guzzi sent their machines to a wind tunnel. MV Agusta hired engineers away from the aircraft industry.</p>
         <p class="chapter-body">The racing was extraordinary. The spending was not sustainable.</p>
         <p class="chapter-body">
-          In the winter of 1957, Gilera, Mondial and Moto Guzzi announced simultaneous withdrawal from Grand Prix racing. The stated reason was cost. The real reason was that three proud Italian manufacturers had looked at each other and realised that none of them could afford to lose — and none of them could afford to keep winning at this rate.</p>
+          In the winter of 1957, Gilera and Moto Guzzi, with Mondial from the smaller classes, announced simultaneous withdrawal from Grand Prix racing. The stated reason was cost. The real reason was that three proud Italian manufacturers had looked at each other and realised that none of them could afford to lose — and none of them could afford to keep winning at this rate.</p>
         <p class="chapter-body">
           The war ended not on a racetrack but in a boardroom. The constructors championship had existed for nine seasons. Already it had produced its first crisis: what happens when the machines that define an era simply choose to leave.</p>
         <figure id="chart-story1-constructor" class="chapter-chart">
@@ -222,7 +222,7 @@
           MV Agusta in 1958 did not beat anyone to the constructor title. Gilera was gone. Moto Guzzi was gone. Mondial was gone. The red machines from Cascina Costa simply showed up, and the title was theirs. For the next four years, the same story repeated itself. MV Agusta won not because they were necessarily the fastest but because nobody capable of challenging them had bothered to enter.</p>
         <p class="chapter-body">This is the context that makes what happened in 1961 so significant.</p>
         <p class="chapter-body">
-          Honda arrived from Japan with a completely different philosophy of motorcycle engineering. Where European constructors built single-cylinder or twin-cylinder machines, Honda built fours and fives. Where European engineers trusted experience, Honda trusted calculation. They qualified on the front row in their first season. By 1966 they were winning championships.</p>
+          Honda arrived from Japan with a completely different philosophy of motorcycle engineering. Where European engineers trusted experience, Honda trusted calculation. It came to the Isle of Man TT in 1959 and was winning world titles in the smaller classes by 1961, later with engines of five and six cylinders. When it moved up to the 500cc class in 1966, its four-cylinder RC181 won five of nine races and the constructors' title at the first attempt.</p>
         <figure id="chart-story2-mv" class="chapter-chart">
           <figcaption class="chart-caption" id="chart-story2-mv-caption">MV Agusta wins vs. all other constructors, 1958–1967</figcaption>
           <Story2MVvsOthers1958_67 chartAriaLabelledby="chart-story2-mv-caption" />
@@ -237,11 +237,11 @@
           <Story2ConstructorWins1958_73 chartAriaLabelledby="chart-story2-constructor-caption" />
         </figure>
         <p class="chapter-body">
-          Agostini won eight consecutive 500cc world championships between 1966 and 1973. No rider in any major motorsport series has won that many consecutive titles. For a period stretching across nearly a decade, the outcome of the premier class world championship was not a question — it was an administrative procedure.</p>
+          Agostini won seven consecutive 500cc riders' titles, 1966 to 1972, still the premier-class record. For a period stretching across nearly a decade, the outcome of the premier class world championship was not a question — it was an administrative procedure.</p>
         <p class="chapter-body">
-          The longest single-constructor dominance in the history of any major motorsport championship ended not with a defeat but with an engineering revolution so complete that the machines MV Agusta had spent twenty years perfecting were rendered obsolete in a single season.</p>
+          MV Agusta's reign — its riders won seventeen consecutive 500cc titles, 1958 to 1974 — ended not with a defeat but with an engineering revolution so complete that the machines MV Agusta had spent twenty years perfecting were rendered obsolete in a single season.</p>
         <p class="chapter-body">
-          In 1973, Agostini and MV Agusta won the 500cc title. In 1974, Yamaha won it. The sixteen-year reign was over. It had never lost a fair fight — because nobody had ever brought a different enough weapon to make the fight fair.</p>
+          In 1973 MV Agusta won the constructors' title, with Phil Read as riders' champion. In 1974 Yamaha took it. MV had won fifteen of the previous sixteen; the one it lost went to Honda in 1966.</p>
       </div>
     </section>
 
@@ -259,29 +259,29 @@
           <span class="chapter-range">1974–2001</span>
         </header>
         <p class="chapter-body">
-          The rule that changed everything was almost invisible when it passed. A regulation adjustment in 1969 opened the 500cc class to two-stroke engines. Nobody understood immediately what this meant. It took five years for the Japanese factories to understand it. It took one season for everyone else to understand what the Japanese factories had understood.</p>
+          The rule that changed everything was almost invisible when it passed. In the late 1960s the FIM capped 500cc engines at four cylinders. Two-strokes had always been legal; now they were the simplest way to make power under the cap. A two-stroke won its first 500cc race in 1971. By 1974 one won the title.</p>
         <p class="chapter-body">
-          The two-stroke engine is simpler, lighter and — when developed with sufficient industrial resources — more powerful than the four-stroke alternative. MV Agusta had spent twenty years perfecting the four-stroke Grand Prix motorcycle. Yamaha, Honda, Suzuki and Kawasaki had spent five years building something that made all that refinement irrelevant.</p>
+          The two-stroke engine is simpler, lighter and — when developed with sufficient industrial resources — more powerful than the four-stroke alternative. MV Agusta had spent twenty years perfecting the four-stroke Grand Prix motorcycle. Yamaha, Suzuki and Kawasaki had spent five years building something that made all that refinement irrelevant.</p>
         <figure id="chart-story3-stroke" class="chapter-chart">
           <figcaption class="chart-caption" id="chart-story3-stroke-caption">Four-stroke vs. two-stroke wins, 1970–1978</figcaption>
           <Story3FourVsTwoStroke1970_78 chartAriaLabelledby="chart-story3-stroke-caption" />
         </figure>
         <p class="chapter-body">
-          Agostini himself saw what was coming before MV Agusta did. In 1974 he left — the greatest rider of his generation abandoning the greatest team of the previous generation to ride for Yamaha. He won the championship. The metaphor was almost too neat.</p>
+          Agostini himself saw what was coming before MV Agusta did. In 1974 he left — the greatest rider of his generation abandoning the greatest team of the previous generation to ride for Yamaha. A year later he was 500cc champion again, the first on a two-stroke. The metaphor was almost too neat.</p>
         <p class="chapter-body">
-          What followed was not a dynasty but a war. Four Japanese factories, all capable of winning, all backed by industrial budgets that made the Italian manufacturers' spending of the 1950s look like a weekend hobby. Yamaha won in 1974 and 1975. Suzuki won in 1976 and 1977. Yamaha won again in 1978 and 1980. Honda returned in 1979 and began the most sustained period of Japanese constructor dominance the sport had seen.</p>
+          What followed was not a dynasty but a war. Four Japanese factories, all capable of winning, all backed by industrial budgets that made the Italian manufacturers' spending of the 1950s look like a weekend hobby. Yamaha took the constructors' title in 1974 and 1975. Suzuki then won seven straight, 1976 to 1982, while Kenny Roberts won three riders' titles for Yamaha. Honda came back in 1979 with the NR500, a four-stroke that never won a Grand Prix. It switched to a two-stroke and won the title in 1983.</p>
         <figure id="chart-story3-japanese" class="chapter-chart">
           <figcaption class="chart-caption" id="chart-story3-japanese-caption">Constructor wins by manufacturer, 1974–2001</figcaption>
           <Story3JapaneseWins1974_2001 chartAriaLabelledby="chart-story3-japanese-caption" />
         </figure>
         <p class="chapter-body">
-          What made this era different from MV Agusta's reign was competition. No single manufacturer dominated for more than a few consecutive seasons. The titles moved between factories. Riders moved between factories. The sport developed something it had never quite had during the long European era: genuine, sustained, technically sophisticated rivalry.</p>
+          What made this era different from MV Agusta's reign was competition. Factories still built runs — Suzuki won seven straight constructors' titles, Honda six in the late 1990s — but the riders' title changed manufacturer sixteen times in twenty-eight seasons. Riders moved between factories. The sport developed something it had never quite had during the long European era: genuine, sustained, technically sophisticated rivalry.</p>
         <p class="chapter-body">
-          The 500cc two-stroke reached its peak in the mid-1990s — machines producing around 200 horsepower from a half-litre engine, requiring riders of physical courage and mechanical sensitivity in equal measure. They were violent, unstable and magnificent. They were also, by the late 1990s, making serious road accidents out of qualifying sessions.</p>
+          The 500cc two-stroke reached its peak in the mid-1990s — machines producing around 200 horsepower from a half-litre engine, requiring riders of physical courage and mechanical sensitivity in equal measure. They were violent, unstable and magnificent. They were also brutal to ride: a sliding rear tyre that suddenly gripped could throw a rider over the top of the bike.</p>
         <p class="chapter-body">
           In 2002, the class was retired. The 500cc Grand Prix motorcycle — the machine that had defined the premier class for over fifty years — was replaced. The Japanese manufacturers, who had spent three decades making them faster, now had to begin again.</p>
         <p class="chapter-body">
-          The 500cc era ended with Honda holding the constructor title. They had won twelve of the final twenty-eight championships. Yamaha had won eleven. No European manufacturer had won a single one.</p>
+          The 500cc era ended with Honda holding the constructor title. They had won twelve of the final twenty-eight constructors' titles. Yamaha had won nine, Suzuki seven. No European manufacturer had won one.</p>
       </div>
     </section>
 
@@ -296,29 +296,29 @@
         <header class="chapter-header">
           <span class="chapter-range">Chapter IV</span>
           <h2 class="chapter-title">The New Game</h2>
-          <span class="chapter-range">2002–2025</span>
+          <span class="chapter-range">2002–2026</span>
         </header>
         <p class="chapter-body">
-          MotoGP was designed to fix a problem. The 500cc two-strokes had become too fast, too dangerous and too remote from the motorcycles that manufacturers actually sold. The new class required prototype four-stroke engines — technology that was relevant to road motorcycles, that could be developed on a public track rather than a closed circuit, that connected racing to commerce in a way the two-stroke formula never had.</p>
+          MotoGP was designed to fix a problem. The 500cc two-strokes had become too fast, too dangerous and too remote from the motorcycles that manufacturers actually sold. The new class required prototype four-strokes, closer to the road bikes manufacturers sold, so what they learned on track could reach the showroom.</p>
         <p class="chapter-body">
           Honda and Yamaha adapted instantly. They had industrial resources, development infrastructure and institutional memory stretching back to the 1960s. For the first five years of MotoGP, the title passed between Honda and Yamaha as if the class change had barely registered.</p>
         <p class="chapter-body">Then 2007 happened.</p>
         <figure id="chart-story4-motogp" class="chapter-chart">
-          <figcaption class="chart-caption" id="chart-story4-motogp-caption">MotoGP constructor wins by year, 2002–2025</figcaption>
+          <figcaption class="chart-caption" id="chart-story4-motogp-caption">MotoGP constructor wins by year, 2002–2026</figcaption>
           <Story4MotoGPWins2002 chartAriaLabelledby="chart-story4-motogp-caption" />
         </figure>
         <p class="chapter-body">
-          Casey Stoner was twenty-one years old and he rode the Ducati Desmosedici in a way that nobody else could or would. The machine was fast in a straight line and difficult everywhere else. Stoner made it look inevitable. He won ten races that season. An Italian manufacturer had won the premier class for the first time in thirty years.</p>
+          Casey Stoner was twenty-one years old and he rode the Ducati Desmosedici in a way that nobody else could or would. The machine was fast in a straight line and difficult everywhere else. Stoner made it look inevitable. He won ten races that season. An Italian manufacturer had won the premier class for the first time since MV Agusta in 1973.</p>
         <p class="chapter-body">
-          It was not the beginning of an Italian dynasty. Stoner himself left Ducati for Honda three years later. But it established something important: MotoGP was not a closed system. The four-stroke formula had reopened the constructor championship to anyone with the engineering ambition and budget to compete.</p>
+          It was not the beginning of an Italian dynasty. Stoner himself left for Honda in 2011, and won the title again. But it established something important: MotoGP was not a closed system. The four-stroke formula had reopened the constructor championship to anyone with the engineering ambition and budget to compete.</p>
         <p class="chapter-body">
-          KTM arrived as a serious force in the mid-2010s. Aprilia, which had spent years as a midfield manufacturer, developed into a genuine title contender by 2022. Ducati built a machine so technically sophisticated that by 2023 they had effectively flooded the grid — with factory bikes, satellite bikes, and year-old machinery, all faster than most of their rivals' current equipment.</p>
+          KTM joined MotoGP full-time in 2017 and won its first race in 2020. Aprilia, which had spent years as a midfield manufacturer, developed into a genuine title contender by 2022 — and in 2026 took its first premier-class constructors' title, ending six straight seasons of Ducati championships. Ducati built a machine so technically sophisticated that by 2023 they had effectively flooded the grid — with factory bikes, satellite bikes, and year-old machinery, all faster than most of their rivals' current equipment.</p>
         <figure id="chart-story4-points" class="chapter-chart">
-          <figcaption class="chart-caption" id="chart-story4-points-caption">Constructor Wins Share, 2015–2025</figcaption>
+          <figcaption class="chart-caption" id="chart-story4-points-caption">Constructor Wins Share, 2015–2026</figcaption>
           <Story4PointsShare2015 chartAriaLabelledby="chart-story4-points-caption" />
         </figure>
         <p class="chapter-body">
-          Honda has not won a MotoGP constructor title since 2021. Yamaha last won in 2015. The manufacturers who defined fifty years of Grand Prix motorcycle racing are, at the time of writing, no longer the fastest machines on the grid.</p>
+          Honda has not won a MotoGP constructor title since 2019. Yamaha last won in 2015. The manufacturers who defined fifty years of Grand Prix motorcycle racing are, at the time of writing, no longer the fastest machines on the grid.</p>
         <p class="chapter-body">
           Whether this is a temporary disruption or a permanent power shift is the question that makes the current era worth watching. The history of this championship suggests the answer. Every dynasty has looked permanent from inside. Every withdrawal, every technical revolution, every generational change in engineering philosophy has arrived without warning and rearranged everything.</p>
         <p class="chapter-body">The torch has passed before. It will pass again. The only question is when, and to whom.</p>
@@ -333,13 +333,13 @@
         <header class="chapter-header">
           <span class="chapter-range">Chapter V</span>
           <h2 class="chapter-title">Your story</h2>
-          <span class="chapter-range">1949–2025</span>
+          <span class="chapter-range">1949–2026</span>
         </header>
         <p class="chapter-body">
           Every story told so far was written from the outside. Championships counted, eras named, dynasties declared. But the numbers that produced those stories contain hundreds of other stories — smaller, stranger, more personal — that no single narrative can hold.</p>
         <p class="chapter-body">The explorer was built for those.</p>
         <p class="chapter-body">
-          At its centre is a network. Every constructor that ever entered the premier class sits as a node. Every rider who ever raced for them connects outward like spokes. Seventy-five years of machine and human relationships, rendered as geometry. Honda's node is vast — thousands of rider connections accumulated across six decades. AJS in 1953 is a single wheel of names most people have never heard. Both are true. Both are the same sport.</p>
+          At its centre is a network. Every constructor that ever entered the premier class sits as a node. Every rider who ever raced for them connects outward like spokes. Seventy-eight seasons of machine and human relationships, rendered as geometry. Norton's node is the largest: 796 riders, most of them privateers. Honda's, for all its titles, has 206. AJS in 1953 is a single wheel of names most people have never heard. All of it is the same sport.</p>
         <figure id="chart-story5-network" class="chapter-chart">
           <figcaption class="chart-caption" id="chart-story5-network-caption">Interactive network of constructors and riders, Season {story5Season ?? '…'}</figcaption>
           <Story5NetworkChart bind:selectedSeason={story5Season} chartAriaLabelledby="chart-story5-network-caption" />
@@ -347,7 +347,7 @@
         <p class="chapter-body">
           The timeline at the bottom changes everything. Drag it. Watch the network breathe. Constructors appear and disappear. Rider clouds expand during factory wars and contract during lean seasons. The 1957 withdrawal looks like three nodes blinking out simultaneously. The 1974 two-stroke revolution looks like the entire left side of the graph dimming while the right side ignites.</p>
         <p class="chapter-body">
-          What you are looking at is not a chart. It is a compression of seventy-five years of ambition, engineering, money, and speed into a single scrollable surface.</p>
+          What you are looking at is not a chart. It is a compression of seventy-eight seasons of ambition, engineering, money, and speed into a single scrollable surface.</p>
         <div class="border-box"></div>
         <p class="chapter-body">Some questions worth bringing to it:</p>
         <p class="chapter-body">
@@ -377,7 +377,7 @@
         <ul class="footer-sources">
           <li><a href="https://www.motogp.com" target="_blank" rel="noopener noreferrer">MotoGP.com</a> — official results and standings</li>
           <li><a href="https://en.wikipedia.org/wiki/Grand_Prix_motorcycle_racing" target="_blank" rel="noopener noreferrer">Wikipedia</a> — Grand Prix motorcycle racing history and season articles</li>
-          <li>FIM 500cc / MotoGP World Championship records (1949–2025)</li>
+          <li>FIM 500cc / MotoGP World Championship records (1949–2026)</li>
         </ul>
         <p class="footer-credit">Created by <a href="https://samodrole.com" target="_blank" rel="noopener noreferrer">SamoDrole</a> / 2025</p>
         <p class="footer-credit footer-kofi">

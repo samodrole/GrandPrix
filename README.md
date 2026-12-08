@@ -1,8 +1,8 @@
 # MotoGP // Constructor Database
 
-75 years of Grand Prix motorcycle racing told through the machines that won it.
+Seventy-eight seasons of Grand Prix motorcycle racing, told through the machines that won them.
 
-A cyberpunk-styled interactive data visualization explorer for Grand Prix motorcycle racing constructor history (1949–2025).
+A cyberpunk-styled interactive data visualization explorer for Grand Prix motorcycle racing constructor history (1949–2026).
 
 **[→ Live project: Machines That Conquered](https://samodrole.com/projects/machines-that-conquered/)**
 
