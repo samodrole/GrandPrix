@@ -757,6 +757,11 @@
   .brush-container :global(.season .cell) {
     transition: opacity 0.15s ease;
   }
+  /* The riders' champion's bike a step behind the constructors' title above it. fill-opacity
+     multiplies with the dimming below, so every state keeps the same contrast between rows. */
+  .brush-container :global(.season .cell-rider) {
+    fill-opacity: 0.85;
+  }
   .brush-container :global(.season.out .cell) {
     opacity: 0.22;
   }

@@ -90,11 +90,15 @@
   let parallaxOffsets = $state([0, 0, 0, 0, 0, 0])
   let activeSectionIndex = $state(0)
 
-  // Parallax + active section: viewport-based so it works no matter which element scrolls
+  // Parallax + active section: viewport-based so it works no matter which element scrolls.
+  // Measured on scroll and resize (once per frame at most), not every frame: an always-on loop
+  // kept the page busy, re-measuring every section, while nothing moved.
   $effect(() => {
     let rafId = 0
     let lastIdx = 0
+    let lastOffsets = null
     function tick() {
+      rafId = 0
       const sectionEls = SECTION_IDS.map((id) => document.getElementById(id)).filter(Boolean)
       if (sectionEls.length === 0) {
         rafId = requestAnimationFrame(tick)
@@ -115,15 +119,32 @@
         // Parallax: section top relative to viewport; when section scrolls up, offset increases
         nextOffsets.push(-rect.top * PARALLAX_FACTOR)
       }
-      parallaxOffsets = nextOffsets
+      if (!lastOffsets || nextOffsets.some((v, i) => v !== lastOffsets[i])) {
+        lastOffsets = nextOffsets
+        parallaxOffsets = nextOffsets
+      }
       if (lastIdx !== bestIdx) {
         lastIdx = bestIdx
         activeSectionIndex = bestIdx
       }
-      rafId = requestAnimationFrame(tick)
     }
-    rafId = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(rafId)
+    const schedule = () => {
+      if (!rafId) rafId = requestAnimationFrame(tick)
+    }
+    // Scroll events don't bubble, but a capturing listener on the document hears every scroller.
+    const opts = { capture: true, passive: true }
+    document.addEventListener('scroll', schedule, opts)
+    window.addEventListener('resize', schedule, { passive: true })
+    // Sections also move when the page's height changes (images and fonts arriving).
+    const ro = new ResizeObserver(schedule)
+    ro.observe(document.body)
+    schedule()
+    return () => {
+      cancelAnimationFrame(rafId)
+      ro.disconnect()
+      document.removeEventListener('scroll', schedule, opts)
+      window.removeEventListener('resize', schedule)
+    }
   })
 </script>
 

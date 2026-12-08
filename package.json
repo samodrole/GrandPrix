@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/build-share-pages.js",
+    "build": "node scripts/build-network-layout.js && vite build && node scripts/build-share-pages.js",
     "preview": "vite preview"
   },
   "devDependencies": {

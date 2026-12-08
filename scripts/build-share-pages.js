@@ -43,6 +43,9 @@ const vite = await createServer({
   server: { middlewareMode: true, hmr: false },
   appType: 'custom',
   logLevel: 'error',
+  // Its own cache: sharing node_modules/.vite left a dev server running meanwhile serving
+  // outdated optimized dependencies ("504 Outdated Optimize Dep").
+  cacheDir: 'node_modules/.cache/vite-share-pages',
 })
 const load = (p) => vite.ssrLoadModule(p)
 const data = await load('/src/data/index.js')

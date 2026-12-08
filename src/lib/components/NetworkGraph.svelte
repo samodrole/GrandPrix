@@ -18,6 +18,7 @@
   import { getRiderPath, formatRange } from '../../data/riderPaths.js'
   import { riderStory } from '../../data/riderStory.js'
   import { saveLayout, loadLayout } from '../graphLayoutCache.js'
+  import { createLayout, riderRadius, layoutKeyFor, CONSTRUCTOR_SCALE, LAYOUT_ALPHA_MIN } from '../networkLayout.js'
   import Tooltip from './Tooltip.svelte'
   import { riderTooltip, constructorTooltip, linkTooltip, moveTooltip } from '../graphTooltips.js'
 
@@ -767,7 +768,7 @@
         // leave x, y undefined so D3 initializes randomly like initial render
       }
       // A range laid out before in this visit comes back at once.
-      restored = loadLayout(`${dataRangeMin}-${dataRangeMax}-${allNodes.length}`, allNodes, cx, cy)
+      restored = loadLayout(layoutKeyFor(dataRangeMin, dataRangeMax, allNodes.length), allNodes, cx, cy)
     } else {
       const oldNodes = simulation.nodes()
       const oldPos = new Map(oldNodes.map((n) => [n.id, { x: n.x ?? 0, y: n.y ?? 0 }]))
@@ -1439,12 +1440,6 @@
     return ids
   }
 
-  const CONSTRUCTOR_SCALE = 2.4
-  /** Layout spacing: link length, repulsion, and collision room around constructors and riders. */
-  const LAYOUT_LINK_DISTANCE = 72
-  const LAYOUT_CHARGE = -240
-  const LAYOUT_CONSTRUCTOR_PAD = 26
-  const LAYOUT_RIDER_RADIUS = 19
   /** Below this zoom scale (k), the sidepanel button radius scales with the node to keep ratio; above it, fixed size */
   const RIDERS_BUTTON_ZOOM_THRESHOLD = 1
   /** Ride chicklet (win | champ.) size is tuned for this zoom; from here down to CHIP_ZOOM_SCALE_BELOW it stays fixed on screen; below that it scales with zoom */
@@ -1505,9 +1500,7 @@
       const core = Math.sqrt(shownStat(d, 'wins') + TITLE_WEIGHT * shownTitles(d)) * CONSTRUCTOR_SCALE + 5
       return Math.min(core, getRacesRadius(d) - 3)
     }
-    const champs = d.champs || 0
-    if (champs > 0) return 7 + 6 * Math.sqrt(champs)
-    return 5.5 + Math.min(3, Math.sqrt(d.wins || 0) * 0.55)
+    return riderRadius(d)
   }
   /**
    * Rider disc as drawn. Zoomed out, a champion's medal keeps a floor on screen that still grows
@@ -1809,8 +1802,15 @@
     ctx.closePath()
   }
 
+  /**
+   * The chart takes its final size two frames after mount; until then draws wait, and that frame
+   * draws once. A full-history draw is ~50ms on a laptop without a GPU, so drawing at mount, on
+   * the first effects and again at the final size cost three of them.
+   */
+  let sizeReady = false
+
   function scheduleDraw() {
-    if (!canvasEl || !ctx) return
+    if (!canvasEl || !ctx || !sizeReady) return
     // While the layout runs it draws every frame itself; note the request for when it stops.
     if (layoutRaf != null || layoutStepping) {
       drawAfterLayout = true
@@ -1827,16 +1827,18 @@
   // --- Layout loop. d3's own timer does one tick per frame and we drew after each; with ~2,000
   // nodes a tick costs several ms, so the layout settled slowly and dragged the frame rate down.
   // Here each frame runs as many ticks as fit in a time budget, then draws once. ---
-  const LAYOUT_ALPHA_MIN = 0.004
-  /** Tick budget per frame: generous while the layout is hot (first load), modest after. */
-  const LAYOUT_BUDGET_HOT_MS = 22
+  /**
+   * Tick budget per frame: more while the layout is hot, less as it settles. With the frame's
+   * draw it stays under 50ms (a long task) for a few hundred nodes on a slow machine.
+   */
+  const LAYOUT_BUDGET_HOT_MS = 12
   const LAYOUT_BUDGET_MS = 9
   let layoutRaf = null
   let layoutStepping = false
   let drawAfterLayout = false
 
   /** Cache key for the layout of the current seasons range and data. */
-  const layoutKey = () => `${dataRangeMin}-${dataRangeMax}-${simulation?.nodes().length ?? 0}`
+  const layoutKey = () => layoutKeyFor(dataRangeMin, dataRangeMax, simulation?.nodes().length ?? 0)
 
   /** Called once each time the layout settles (fits waiting for final positions). */
   const layoutSettledHooks = new Set()
@@ -1863,7 +1865,7 @@
     while (simulation.alpha() >= LAYOUT_ALPHA_MIN && !draggingNode && performance.now() - t0 < budget)
     drawAfterLayout = false
     drawScheduled = false
-    draw()
+    if (sizeReady) draw()
     layoutStepping = false
     if (simulation.alpha() >= LAYOUT_ALPHA_MIN) layoutRaf = requestAnimationFrame(layoutStep)
     else {
@@ -2628,6 +2630,8 @@
       ? riderStory(filterNodeId)
       : null
     const storyBeat = story ? story.beat($timelinePlay.year) : null
+    /** A frame of the layout settling (the last one, settled, draws in full). */
+    const layoutMoving = layoutStepping && simulation.alpha() >= LAYOUT_ALPHA_MIN
     const visibleLinks = []
     for (const d of edgeData) {
       if (!linkVisible(d)) continue
@@ -2723,7 +2727,10 @@
         const y1 = src.y ?? 0
         const x2 = tgt.x ?? 0
         const y2 = tgt.y ?? 0
-        if (isDashedOrDotted) ctx.setLineDash([4, 4])
+        // While the layout moves, faint dotted links go solid at half the alpha: without a GPU the
+        // dashes are most of a frame's cost, and the dots can't be read while nodes move anyway.
+        const dotted = isDashedOrDotted && !(layoutMoving && !highlight)
+        if (dotted) ctx.setLineDash([4, 4])
         else ctx.setLineDash([])
         const inTimeframe = linkInTimeframe(d)
         if (inTimeframe) {
@@ -2733,6 +2740,7 @@
           ctx.strokeStyle = highlight ? (darken25x(constructorNode.color) || DRAW_PALETTE.dark) : 'rgba(255,255,255,0.10)'
           ctx.globalAlpha = op / 1.2
         }
+        if (isDashedOrDotted && !dotted) ctx.globalAlpha *= 0.5
         if (hoveredLink?.d === d) {
           // The link under the pointer: full colour, a little thicker.
           ctx.setLineDash(isDashedOrDotted ? [4 / k, 4 / k] : [])
@@ -3768,7 +3776,7 @@
     const riderNodes = riders.map(r => ({ ...r, type: 'rider' }))
     const allNodes = [...constructorNodes, ...riderNodes]
     // Back on the explorer in this visit: place the nodes where they settled last time.
-    const restoredLayout = loadLayout(`${dataRangeMin}-${dataRangeMax}-${allNodes.length}`, allNodes, W / 2, H / 2)
+    const restoredLayout = loadLayout(layoutKeyFor(dataRangeMin, dataRangeMax, allNodes.length), allNodes, W / 2, H / 2)
     // Same shape as the range effect builds: Play filters links by their years.
     const edgeData = effectiveLinks.map(l => ({
       source: l.source,
@@ -3803,19 +3811,8 @@
     zoomTransform = initialTransform
     zoomScaleDisplay = initialScale
 
-    simulation = d3.forceSimulation(allNodes)
-      .velocityDecay(0.62)
-      .alphaDecay(0.045)
-      .force('link', d3.forceLink(edgeData).id(d => d.id).distance(LAYOUT_LINK_DISTANCE).strength(0.82))
-      // theta 1.2: a coarser Barnes–Hut estimate, ~40% cheaper per tick, the layout barely differs.
-      .force('charge', d3.forceManyBody().strength(LAYOUT_CHARGE).theta(1.2))
-      .force('center', d3.forceCenter(W / 2, H / 2))
-      .force('collision', d3.forceCollide().radius(d => d.type === 'constructor'
-        ? Math.sqrt(Math.max(d.wins || 0, d.races || 0)) * CONSTRUCTOR_SCALE + LAYOUT_CONSTRUCTOR_PAD
-        : Math.max(LAYOUT_RIDER_RADIUS, getNodeRadius(d) + 11)))
-      .alphaMin(LAYOUT_ALPHA_MIN)
     // Run on our frame loop, not d3's timer: every restart() (range change, reset, resize) goes there.
-    simulation.stop()
+    simulation = createLayout(allNodes, edgeData, W / 2, H / 2)
     simulation.restart = () => {
       runLayout()
       return simulation
@@ -3829,8 +3826,6 @@
     canvasEl.addEventListener('mousemove', handleCanvasPointer)
     canvasEl.addEventListener('mouseleave', handleCanvasLeave)
     canvasEl.addEventListener('click', handleCanvasClick)
-
-    draw()
 
     let resizeTimeout = null
     function onResize() {
@@ -3848,6 +3843,8 @@
 
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
+        // Gone already (left the explorer within two frames): nothing to size.
+        if (!canvasEl || !simulation) return
         const prevW = W
         const prevH = H
         initSize()
@@ -3856,6 +3853,7 @@
         simulation.force('center', d3.forceCenter(W / 2, H / 2))
         if (restoredLayout) shiftLayout((W - prevW) / 2, (H - prevH) / 2)
         else simulation.alpha(0.5).restart()
+        sizeReady = true
         draw()
       })
     })

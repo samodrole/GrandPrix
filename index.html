@@ -78,20 +78,33 @@
     <!-- Without JavaScript the static summary in #app is the page: drop the loading screen. -->
     <noscript><style>.app-loader { display: none; }</style></noscript>
 
-    <!-- Google tag (gtag.js): queued now, the library itself loads once the page has settled. -->
+    <!-- Google tag (gtag.js): queued now (so the pageview keeps the page's start time); the library
+         itself loads on the first wheel, touch, click or key press, or 6 s after load, whichever is first,
+         so it never competes with the page's own startup work. Not on 'scroll': the browser restoring
+         the scroll position on reload fires one without the visitor doing anything; real scrolling
+         starts with one of these events anyway. -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'G-C268FZGGQ5');
-      addEventListener('load', function () {
-        setTimeout(function () {
+      (function () {
+        var events = ['wheel', 'pointerdown', 'touchstart', 'keydown'];
+        var opts = { capture: true, passive: true };
+        var timer;
+        function loadTag() {
+          if (loadTag.done) return;
+          loadTag.done = true;
+          clearTimeout(timer);
+          events.forEach(function (e) { removeEventListener(e, loadTag, opts); });
           var s = document.createElement('script');
           s.async = true;
           s.src = 'https://www.googletagmanager.com/gtag/js?id=G-C268FZGGQ5';
           document.head.appendChild(s);
-        }, 2000);
-      });
+        }
+        events.forEach(function (e) { addEventListener(e, loadTag, opts); });
+        addEventListener('load', function () { timer = setTimeout(loadTag, 6000); });
+      })();
     </script>
   </head>
 
