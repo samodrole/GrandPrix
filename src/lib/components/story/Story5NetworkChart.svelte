@@ -1,5 +1,6 @@
 <script>
   import { onMount } from 'svelte'
+  import { whenNear } from '../../whenNear.js'
   import * as d3 from 'd3'
   import {
     getConstructorsForYearRangeWithHistoricalStats,
@@ -40,6 +41,8 @@
   let W = 900
   let H = 600
   let drawScheduled = false
+  /** The layout runs, and the chart draws, once the chart comes near the screen (see onMount). */
+  let started = false
   let draggingNode = null
   let hoveredNodeId = null
   let hoveredConstructor = null
@@ -129,7 +132,7 @@
   }
 
   function scheduleDraw() {
-    if (!canvasEl || !ctx || drawScheduled) return
+    if (!canvasEl || !ctx || drawScheduled || !started) return
     drawScheduled = true
     requestAnimationFrame(() => {
       drawScheduled = false
@@ -717,10 +720,18 @@
         }
       })
 
+    // The chart sits far down the story: running its layout (and drawing every frame of it) at
+    // page load held up the page's first seconds on slower machines. Start it near the screen.
+    simulation.stop()
+    const stopWatching = whenNear(containerEl, () => {
+      started = true
+      simulation.restart()
+      draw()
+    }, '600px')
+
     canvasEl.addEventListener('mousedown', handleCanvasMousedown, true)
     canvasEl.addEventListener('mousemove', handleCanvasPointer)
     canvasEl.addEventListener('mouseleave', handleCanvasLeave)
-    draw()
 
     resetViewRef.run = () => {
       if (!canvasEl || !zoomBehavior) return
@@ -743,7 +754,7 @@
       canvasEl.width = W
       canvasEl.height = H
       simulation.force('center', d3.forceCenter(W / 2, H / 2))
-      simulation.alpha(0.5).restart()
+      if (started) simulation.alpha(0.5).restart()
       scheduleDraw()
     }
     const ro = new ResizeObserver(() => {
@@ -758,6 +769,7 @@
     return () => {
       if (resizeTimeout) clearTimeout(resizeTimeout)
       ro.disconnect()
+      stopWatching()
       canvasEl.removeEventListener('mousedown', handleCanvasMousedown, true)
       canvasEl.removeEventListener('mousemove', handleCanvasPointer)
       canvasEl.removeEventListener('mouseleave', handleCanvasLeave)

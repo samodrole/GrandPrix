@@ -27,10 +27,29 @@
 </IfModule>
 
 # Built scripts, styles and fonts carry a content hash in their names: cache them for a year.
+# Photos and cards keep their names when replaced: a week. The pages themselves: always ask.
 <IfModule mod_headers.c>
   <FilesMatch "-[A-Za-z0-9_-]{8}\.(js|css|woff2?)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
+  <FilesMatch "\.(webp|png|jpe?g|svg|ico)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+# The same through mod_expires, for a server without mod_headers.
+<IfModule !mod_headers.c>
+  <IfModule mod_expires.c>
+    ExpiresActive On
+    <FilesMatch "-[A-Za-z0-9_-]{8}\.(js|css|woff2?)$">
+      ExpiresDefault "access plus 1 year"
+    </FilesMatch>
+    <FilesMatch "\.(webp|png|jpe?g|svg|ico)$">
+      ExpiresDefault "access plus 1 week"
+    </FilesMatch>
+  </IfModule>
 </IfModule>
 
 <IfModule mod_mime.c>

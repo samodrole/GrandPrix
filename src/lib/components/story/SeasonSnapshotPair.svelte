@@ -9,6 +9,7 @@
   import { getSeasonSnapshot } from '../../../data/seasonSnapshot.js'
   import { showTooltip, hideTooltip } from '../../stores/ui.js'
   import ExplorerLink from './ExplorerLink.svelte'
+  import { whenNear } from '../../whenNear.js'
 
   /**
    * @type {{ years: [number, number], linkLabel?: string, highlight?: string, focus?: string[], note?: string }}
@@ -49,10 +50,23 @@
   const seasons = $derived(years.map((y) => getSeasonSnapshot(y)).filter(Boolean))
 
   /**
+   * Laid out and drawn once near the screen (the text above each panel is there from the start):
+   * four of these sit down the story, and laying them all out at page load, at a guessed width
+   * and again at the measured one, held up the page's first second.
+   */
+  let snapshotEl = $state()
+  let near = $state(false)
+  $effect(() => {
+    if (!snapshotEl || near) return
+    return whenNear(snapshotEl, () => (near = true))
+  })
+
+  /**
    * Shared constructor anchors for both panels: packed by their larger rider cloud, then scaled
    * (positions and node sizes, not text) to fill the panel. Returns { byId, k }.
    */
   const layout = $derived.by(() => {
+    if (!near) return { byId: new Map(), k: 1 }
     const byId = new Map()
     for (const s of seasons) {
       for (const c of s.constructors) {
@@ -96,7 +110,7 @@
     seasons.map((s) => {
       const present = new Set(s.constructors.map((c) => c.id))
       const cons = s.constructors.map((c) => {
-        const a = anchors.get(c.id)
+        const a = anchors.get(c.id) ?? { x: W / 2, y: H / 2 }
         return { ...c, x: a.x, y: a.y, r: hexR(c.wins) * layout.k, cloud: cloudR(c.riderCount) * layout.k }
       })
       const conById = new Map(cons.map((c) => [c.id, c]))
@@ -214,7 +228,7 @@
   const span = $derived([Math.min(...years), Math.max(...years)])
 </script>
 
-<div class="snapshot" bind:clientWidth={width}>
+<div class="snapshot" bind:clientWidth={width} bind:this={snapshotEl}>
   {#if note}
     <div class="snapshot-note">
       <p class="snapshot-note-label">What to look for</p>
@@ -232,6 +246,7 @@
           Titles: <span class="panel-champ">{p.champion?.name ?? '—'}</span>{#if p.riderChampion}{' · '}{p.riderChampion.name}{/if}
         </div>
         <svg width={W} height={H} viewBox="0 0 {W} {H}" class="panel-svg" role="img" aria-label={ariaFor(p)}>
+          {#if near}
           {#each p.ghosts as gh (gh.id)}
             <g
               class="ghost"
@@ -290,6 +305,7 @@
               <circle class="hl-ring" cx={p.hl.x} cy={p.hl.y} r="6" />
               <text class="hl-label" x={p.hl.lx} y={p.hl.ly} text-anchor={p.hl.anchor}>{p.hl.surname}</text>
             </g>
+          {/if}
           {/if}
         </svg>
       </div>

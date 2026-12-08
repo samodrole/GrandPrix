@@ -47,12 +47,50 @@ function preloadFonts(names) {
   }
 }
 
+/**
+ * The story and the explorer are chunks of their own, fetched only once the main script has run.
+ * An inline script starts fetching the opening page's chunks (and their styles) with the HTML,
+ * picking by the URL as the app does: ?view=explorer opens the explorer, anything else the story.
+ */
+function preloadOpeningPage(pages) {
+  return {
+    name: 'preload-opening-page',
+    apply: 'build',
+    transformIndexHtml: {
+      order: 'post',
+      handler(_html, ctx) {
+        const chunks = Object.values(ctx.bundle ?? {}).filter((c) => c.type === 'chunk')
+        const entry = chunks.find((c) => c.isEntry)
+        const byName = new Map(chunks.map((c) => [c.fileName, c]))
+        const skip = new Set([entry?.fileName, ...(entry?.imports ?? [])])
+        const filesFor = (suffix) => {
+          const root = chunks.find((c) => c.facadeModuleId?.endsWith(suffix))
+          if (!root) return []
+          const files = new Set()
+          const walk = (c) => {
+            if (!c || skip.has(c.fileName) || files.has(c.fileName)) return
+            files.add(c.fileName)
+            for (const css of c.viteMetadata?.importedCss ?? []) files.add(css)
+            for (const f of c.imports) walk(byName.get(f))
+          }
+          walk(root)
+          return [...files].map((f) => BASE + f)
+        }
+        const lists = { explorer: filesFor(pages.explorer), story: filesFor(pages.story) }
+        const script = `(function(){var p=${JSON.stringify(lists)};var l=/(?:^|[?&])view=explorer(?:&|$)/.test(location.search)?p.explorer:p.story;for(var i=0;i<l.length;i++){var k=document.createElement('link');if(/\\.css$/.test(l[i])){k.rel='preload';k.as='style'}else k.rel='modulepreload';k.href=l[i];document.head.appendChild(k)}})()`
+        return [{ tag: 'script', children: script, injectTo: 'head' }]
+      },
+    },
+  }
+}
+
 export default defineConfig({
   base: BASE,
   plugins: [
     svelte(),
     heroImagePreload(['story 1', 'story 2']),
     preloadFonts(['dm-serif-display-latin-400-normal', 'space-mono-latin-400-normal']),
+    preloadOpeningPage({ explorer: '/NetworkGraph.svelte', story: '/TorchPassesStory.svelte' }),
   ],
   build: {
     rollupOptions: {
@@ -65,5 +103,7 @@ export default defineConfig({
       },
     },
     chunkSizeWarningLimit: 600,
+    // Source maps for the browser's developer tools (and Lighthouse's "missing source maps").
+    sourcemap: true,
   },
 })
