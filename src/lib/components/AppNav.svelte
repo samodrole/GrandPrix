@@ -1,5 +1,7 @@
 <script>
+  import { get } from 'svelte/store'
   import { currentPage, navMenuOpen } from '../stores/ui.js'
+  import { backToStory } from '../urlState.js'
 
   const pages = [
     { id: 'story', label: 'Story' },
@@ -11,8 +13,10 @@
   }
 
   function goTo(pageId) {
-    currentPage.set(pageId)
     closeMenu()
+    // From the explorer, return to the reader's place in the story when there is one.
+    if (pageId === 'story' && get(currentPage) === 'explorer') backToStory()
+    else currentPage.set(pageId)
   }
 
   function handleBackdropKeydown(e) {

@@ -813,7 +813,7 @@
   }
   .net-panel-section-title {
     font-family: var(--font-mono);
-    font-size: 0.7rem;
+    font-size: 0.8125rem;
     letter-spacing: 0.08em;
     color: var(--muted2);
     margin: 0;
@@ -877,7 +877,7 @@
     color: var(--cyan);
   }
   .net-panel-overlay-grid-label {
-    font-size: 0.6rem;
+    font-size: 0.75rem;
     letter-spacing: 0.06em;
     color: var(--muted2);
     text-transform: uppercase;
@@ -890,7 +890,7 @@
   }
   .net-panel-chart-label {
     font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-size: 0.8125rem;
     letter-spacing: 0.04em;
     color: var(--text2);
     min-height: 1.5rem;
@@ -922,7 +922,7 @@
     flex: 0 0 auto;
     margin-left: auto;
     text-align: right;
-    font-size: 0.65rem;
+    font-size: 0.75rem;
     letter-spacing: 0.06em;
     color: var(--muted2);
     text-transform: capitalize;
@@ -937,7 +937,7 @@
     align-content: flex-start;
   }
   .net-panel-chart-label-hover {
-    font-size: 0.7rem;
+    font-size: 0.8125rem;
     color: var(--muted2);
     display: flex;
     flex-wrap: wrap;
@@ -970,7 +970,7 @@
   }
   .net-panel-overlay-axis-label {
     font-family: var(--font-mono);
-    font-size: 0.6rem;
+    font-size: 0.75rem;
     fill: rgba(255, 255, 255, 0.8);
     letter-spacing: 0.03em;
     pointer-events: none;
@@ -1014,7 +1014,7 @@
     pointer-events: none;
   }
   .net-panel-overlay-caption {
-    font-size: 0.65rem;
+    font-size: 0.75rem;
     color: var(--muted2);
     margin: 0;
   }
@@ -1027,7 +1027,7 @@
     color: #C8991A;
   }
   .net-panel-overlay-empty {
-    font-size: 0.75rem;
+    font-size: 0.8125rem;
     color: var(--muted2);
     margin: 0;
   }
@@ -1060,7 +1060,7 @@
     pointer-events: auto;
   }
   .net-panel-gantt-axis-label {
-    font-size: 0.6rem;
+    font-size: 0.75rem;
     fill: var(--muted2);
   }
 
@@ -1081,7 +1081,7 @@
     margin-right: 0.35rem;
   }
   .net-panel-description-titles {
-    font-size: 0.7rem;
+    font-size: 0.8125rem;
     color: var(--text2);
     margin: 0;
   }
@@ -1107,7 +1107,7 @@
     background: rgba(255, 255, 255, 0.08);
   }
   .net-panel-key-rider-name {
-    font-size: 0.72rem;
+    font-size: 0.8125rem;
     font-weight: 600;
     color: var(--text2);
   }
@@ -1118,7 +1118,7 @@
     min-width: 0;
   }
   .net-panel-key-rider-grid .net-panel-overlay-grid-label {
-    font-size: 0.52rem;
+    font-size: 0.75rem;
   }
   .net-panel-key-rider-grid .net-panel-overlay-grid-value {
     font-size: 1.1rem;

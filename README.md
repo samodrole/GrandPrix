@@ -21,12 +21,16 @@ npm install
 # Start development server
 npm run dev
 
-# Build for production
+# Build for production (also writes the share pages, card images and sitemap into dist/)
 npm run build
 
 # Preview production build
 npm run preview
 ```
+
+### Share pages and card images
+
+`npm run build` runs `scripts/build-share-pages.js` after Vite. It writes a page with its own title, description, canonical URL, JSON-LD and 1200×630 card image for every constructor, notable rider (race winners and riders who crossed between factories), explorer question and story chapter, plus `sitemap.xml`. The paths (`constructor/honda/`, `rider/valentino-rossi/`, `chapter/the-long-reign/`, `question/<id>/`, `explorer/`) are listed in `src/data/sharePages.js`; the app opens the matching view on load. Cards are cached in `node_modules/.cache/og`, so rebuilds only render what changed. `public/.htaccess` serves the matching share page for explorer links with query strings on Apache, so links copied from the address bar get the right card too.
 
 ---
 

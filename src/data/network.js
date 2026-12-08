@@ -11,10 +11,27 @@ import { slug } from './slug.js'
 const mainDataset = Array.isArray(rawDataset) ? rawDataset : (rawDataset.seasons || [])
 import { constructors, getConstructorsForYearRange, getConstructorsForYearRangeWithHistoricalStats, MIN_YEAR } from './constructors.js'
 
+const riderIdCache = new Map()
 function riderId (name) {
   if (!name || typeof name !== 'string') return 'r_unknown'
-  const s = name.trim().toLowerCase().replace(/\s+/g, '_').replace(/[^a-z0-9_]/g, '')
-  return 'r_' + (s || 'unknown')
+  let id = riderIdCache.get(name)
+  if (id === undefined) {
+    const s = name.trim().toLowerCase().replace(/\s+/g, '_').replace(/[^a-z0-9_]/g, '')
+    id = 'r_' + (s || 'unknown')
+    riderIdCache.set(name, id)
+  }
+  return id
+}
+
+/** slug() runs for every constructor of every season on each rebuild; the names repeat, so remember them. */
+const slugCache = new Map()
+function conId (name) {
+  let id = slugCache.get(name)
+  if (id === undefined) {
+    id = slug(name)
+    slugCache.set(name, id)
+  }
+  return id
 }
 
 /** Build riders and links from a dataset (default: full). Includes all riders in range. */
@@ -39,7 +56,7 @@ function buildNetwork (dataset = mainDataset, constructorList = constructors) {
     if (!season.constructors) continue
     const seasonRaces = racesPerSeason(season)
     for (const c of season.constructors) {
-      const cid = slug(c.name)
+      const cid = conId(c.name)
       if (!constructorIds.has(cid)) continue
       const constructorWonTitle = c.championship_position === 1
       const constructorType = (c.type || '').toLowerCase()
@@ -93,7 +110,7 @@ function buildNetwork (dataset = mainDataset, constructorList = constructors) {
   for (const season of dataset) {
     if (!season.constructors) continue
     for (const c of season.constructors) {
-      const cid = slug(c.name)
+      const cid = conId(c.name)
       if (!constructorIds.has(cid)) continue
       for (const r of c.riders || []) {
         labelFromId.set(riderId(r.name), r.name)
@@ -151,44 +168,51 @@ function normalizeRiderName (name) {
   return name.trim().toLowerCase()
 }
 
-/** Years when this rider won the riders' championship (position 1) with this constructor. Uses full dataset. */
-export function getRiderChampionshipYearsWithConstructor (riderName, constructorId) {
-  const years = []
-  const want = normalizeRiderName(riderName)
-  if (!want || !constructorId) return years
-  for (const season of mainDataset) {
-    if (!season.year || !season.constructors) continue
-    for (const c of season.constructors) {
-      if (slug(c.name) !== constructorId) continue
-      for (const r of c.riders || []) {
-        if (normalizeRiderName(r.name) !== want) continue
-        if (r.championship_position === 1) years.push(season.year)
+/**
+ * The seasons each rider raced for each constructor, and the seasons they won the riders' title
+ * with it, worked out once from the full dataset. Rebuilding the network asks for these for every
+ * link, and scanning all seasons each time made every timeline step take ~80 ms.
+ * Keyed by normalized rider name and constructor id; like the scan it replaces, only the first
+ * entry of a constructor in a season counts, and a season is listed once.
+ */
+const seasonsIndex = new Map()
+const titleYearsIndex = new Map()
+for (const season of mainDataset) {
+  if (!season.year || !season.constructors) continue
+  const seenConstructors = new Set()
+  for (const c of season.constructors) {
+    const cid = conId(c.name)
+    if (seenConstructors.has(cid)) continue
+    seenConstructors.add(cid)
+    const seenRiders = new Set()
+    for (const r of c.riders || []) {
+      const key = `${normalizeRiderName(r.name)}|${cid}`
+      if (!seenRiders.has(key)) {
+        seenRiders.add(key)
+        if (!seasonsIndex.has(key)) seasonsIndex.set(key, [])
+        seasonsIndex.get(key).push(season.year)
       }
-      break
+      if (r.championship_position === 1) {
+        if (!titleYearsIndex.has(key)) titleYearsIndex.set(key, [])
+        titleYearsIndex.get(key).push(season.year)
+      }
     }
   }
-  return years.sort((a, b) => a - b)
+}
+for (const list of [...seasonsIndex.values(), ...titleYearsIndex.values()]) list.sort((a, b) => a - b)
+
+/** Years when this rider won the riders' championship (position 1) with this constructor. Uses full dataset. */
+export function getRiderChampionshipYearsWithConstructor (riderName, constructorId) {
+  const want = normalizeRiderName(riderName)
+  if (!want || !constructorId) return []
+  return (titleYearsIndex.get(`${want}|${constructorId}`) ?? []).slice()
 }
 
 /** Years when this rider rode for this constructor. Uses full dataset. */
 export function getRiderSeasonsWithConstructor (riderName, constructorId) {
-  const years = []
   const want = normalizeRiderName(riderName)
-  if (!want || !constructorId) return years
-  for (const season of mainDataset) {
-    if (!season.year || !season.constructors) continue
-    for (const c of season.constructors) {
-      if (slug(c.name) !== constructorId) continue
-      for (const r of c.riders || []) {
-        if (normalizeRiderName(r.name) === want) {
-          years.push(season.year)
-          break
-        }
-      }
-      break
-    }
-  }
-  return years.sort((a, b) => a - b)
+  if (!want || !constructorId) return []
+  return (seasonsIndex.get(`${want}|${constructorId}`) ?? []).slice()
 }
 
 /** Riders who rode for a constructor, with total wins, races, and champion flag. Sorted by wins desc. */
@@ -199,7 +223,7 @@ function getRidersForConstructor (constructorId, dataset = mainDataset, construc
     if (!season.constructors) continue
     const seasonRaces = season.races || 0
     for (const c of season.constructors) {
-      if (slug(c.name) !== constructorId || !cids.has(slug(c.name))) continue
+      if (conId(c.name) !== constructorId || !cids.has(constructorId)) continue
       for (const r of c.riders || []) {
         const name = r.name || 'Unknown'
         if (!byName.has(name)) byName.set(name, { wins: 0, races: 0, champion: false })
@@ -276,9 +300,10 @@ export function getNetworkForYearRangeWithLinkYearsAndHistoricalStats (minYear, 
   })
   const cidSet = new Set(constructorList.map((c) => c.id))
   const riderById = new Map(ridersWithInRangeStats.map((r) => [r.id, r]))
+  const riderOrder = new Map(ridersWithInRangeStats.map((r, i) => [r.id, i]))
   // All historical links: same rider/constructor set, but every rider–constructor pair that ever existed (full .years)
-  const lFullAllYears = buildNetwork(mainDataset, constructorList).links
-  const linksAllHistorical = lFullAllYears
+  // The full-history network is built once at load; its links are the same pairs, so filter those.
+  const linksAllHistorical = links
     .filter((l) => {
       const rid = typeof l.source === 'object' ? l.source.id : l.source
       const cid = typeof l.target === 'object' ? l.target.id : l.target
@@ -289,8 +314,12 @@ export function getNetworkForYearRangeWithLinkYearsAndHistoricalStats (minYear, 
       const cid = typeof l.target === 'object' ? l.target.id : l.target
       const rider = riderById.get(riderId)
       const allYears = getRiderSeasonsWithConstructor(rider?.label ?? '', cid)
-      return { ...l, years: allYears }
+      // Plain ids: a simulation elsewhere may have swapped the shared links' ends for node objects.
+      return { ...l, source: riderId, target: cid, years: allYears }
     })
+    // Same order as a rebuild would give (it feeds the layout): riders as listed, each rider's
+    // constructors already in order of first appearance. The sort is stable.
+    .sort((a, b) => riderOrder.get(a.source) - riderOrder.get(b.source))
   // Links up to max year: same set but .years capped at maxYear; only include if they rode together in some year <= maxYear
   const linksUpToMaxYear = linksAllHistorical
     .map((l) => ({ ...l, years: (l.years || []).filter((y) => y <= maxYear) }))

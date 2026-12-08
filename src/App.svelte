@@ -4,8 +4,7 @@
   import { MIN_YEAR, CURRENT_YEAR } from './data/index.js'
   import AppNav from './lib/components/AppNav.svelte'
   import Tooltip from './lib/components/Tooltip.svelte'
-  import NetworkGraph from './lib/components/NetworkGraph.svelte'
-  import TorchPassesStory from './lib/components/story/TorchPassesStory.svelte'
+  import { loadPage } from './lib/pages.js'
 
   let isMobile = $state(false)
   let explorerOverlayDismissed = $state(false)
@@ -29,6 +28,8 @@
     if ($currentPage !== 'explorer') explorerOverlayDismissed = false
   })
 
+  const page = $derived(loadPage($currentPage))
+
   const showExplorerOverlay = $derived($currentPage === 'explorer' && isMobile && !explorerOverlayDismissed)
 
   $effect(() => {
@@ -49,13 +50,17 @@
   <AppNav />
 
   <main id="main-content" class="main" class:story={$currentPage === 'story'} class:explorer={$currentPage === 'explorer'} tabindex="-1">
-    {#if $currentPage === 'story'}
-      <div id="story-fullscreen-target" class="story-page">
-        <TorchPassesStory />
-      </div>
-    {:else}
-      <NetworkGraph maximizeChart={true} />
-    {/if}
+    {#await page then { name, Component }}
+      {#if name === 'story'}
+        <div id="story-fullscreen-target" class="story-page">
+          <Component />
+        </div>
+      {:else}
+        <Component maximizeChart={true} />
+      {/if}
+    {:catch}
+      <p class="page-error">This part of the page didn't load. Check your connection and reload.</p>
+    {/await}
   </main>
 
   <Tooltip />
@@ -105,6 +110,12 @@
   .main.story,
   .main.explorer {
     padding: 0;
+  }
+
+  .page-error {
+    margin: auto;
+    padding: 2rem;
+    color: var(--muted);
   }
 
   .story-page {

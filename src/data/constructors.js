@@ -7,6 +7,7 @@
 
 import rawDataset from './motogp_dataset.json'
 import { slug } from './slug.js'
+import { BRAND_COLORS } from './constructorColors.js'
 
 /** Seasons array: support both { seasons: [...] } and raw array. */
 const mainDataset = Array.isArray(rawDataset) ? rawDataset : (rawDataset.seasons || [])
@@ -30,7 +31,7 @@ const CONSTRUCTOR_META = {
   konig:          { country: 'GER', color: '#ffe20a', colorDark: '#080500' },
   ktm:            { country: 'AUT', color: '#ffb800', colorDark: '#090400' },
   matchless:      { country: 'UK',  color: '#ff0035', colorDark: '#100002' },
-  motoguzzi:      { country: 'ITA', color: '#d98c52', colorDark: '#070403' },
+  'moto-guzzi':   { country: 'ITA', color: '#d98c52', colorDark: '#070403' },
   mv:             { country: 'ITA', color: '#ff0031', colorDark: '#100002', strokeColor: '#C0C0C0' },
   norton:         { country: 'UK',  color: '#dea820', colorDark: '#0d0b04', strokeColor: '#D4AF37' },
   paton:          { country: 'ITA', color: '#b6ffb1', colorDark: '#040604' },
@@ -43,6 +44,13 @@ const CONSTRUCTOR_META = {
   velocette:      { country: 'UK',  color: '#dea820', colorDark: '#0d0b04', strokeColor: '#D4AF37' },
   vincent:        { country: 'UK',  color: '#5d8aa2', colorDark: '#0d1216' },
   yamaha:         { country: 'JPN', color: '#136eff', colorDark: '#010511' },
+}
+
+/** Very dark shade of a fill (for icons and labels drawn on it): 12% of the colour on black. */
+function shadeOf (hex) {
+  const n = parseInt(hex.slice(1), 16)
+  const ch = (v) => Math.round(v * 0.12).toString(16).padStart(2, '0')
+  return `#${ch((n >> 16) & 255)}${ch((n >> 8) & 255)}${ch(n & 255)}`
 }
 
 /** Build constructor aggregates from a dataset (premier class only). Default: full mainDataset. */
@@ -99,7 +107,13 @@ function buildConstructors (dataset = mainDataset) {
   }
 
   const maxYear = dataset.length ? Math.max(...dataset.map(s => s.year).filter(Boolean), 1949) : 1949
-  const meta = (id) => CONSTRUCTOR_META[id] || { country: '—', color: '#608090', colorDark: '#304050' }
+  // Brand colours (constructorColors.js) win over the legacy fills, so the explorer, the story
+  // charts and the season snapshots show each maker in the same colour.
+  const meta = (id) => {
+    const base = CONSTRUCTOR_META[id] || { country: '—', color: '#608090', colorDark: '#304050' }
+    const brand = BRAND_COLORS[id]
+    return brand ? { ...base, color: brand, colorDark: shadeOf(brand) } : base
+  }
 
   const list = Array.from(byId.entries())
     .map(([id, rec]) => {
@@ -227,3 +241,22 @@ export const totals = {
   wins: constructors.reduce((s, c) => s + c.wins, 0),
   seasons: CURRENT_YEAR - MIN_YEAR + 1,
 }
+
+/** Constructors' champion id (`slug(name)`) for each season. */
+export const constructorChampionByYear = new Map(
+  mainDataset.flatMap((s) => {
+    const c = (s.constructors || []).find((x) => x.championship_position === 1)
+    return c && s.year ? [[s.year, slug(c.name)]] : []
+  })
+)
+
+/** Riders' champion of each season: year -> { name, constructorId } (the bike they won it on). */
+export const riderChampionByYear = new Map(
+  mainDataset.flatMap((s) => {
+    for (const c of s.constructors || []) {
+      const r = (c.riders || []).find((x) => x.championship_position === 1)
+      if (r && s.year) return [[s.year, { name: r.name, constructorId: slug(c.name) }]]
+    }
+    return []
+  })
+)

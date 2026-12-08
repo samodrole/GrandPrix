@@ -169,3 +169,9 @@ textarea:focus-visible,
     transition: none;
   }
 }
+
+/* Event notes on the story's bar charts (src/lib/storyAnnotations.js). */
+.torch-chart .annotation { pointer-events: none; }
+.torch-chart .ann-head { fill: var(--text); font-size: 9px; font-family: var(--font-mono); }
+.torch-chart .ann-note { fill: var(--muted2); font-size: 9px; font-family: var(--font-mono); }
+.torch-chart .ann-leader { stroke: var(--muted2); stroke-width: 1; }
