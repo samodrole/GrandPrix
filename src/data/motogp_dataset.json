@@ -1061,6 +1061,11 @@
               "name": "Mike Featherstone",
               "championship_position": null,
               "wins": 0
+            },
+            {
+              "name": "Leslie Graham",
+              "championship_position": 3,
+              "wins": 1
             }
           ],
           "type": "factory"
@@ -2192,8 +2197,8 @@
       "constructors": [
         {
           "name": "Norton",
-          "championship_position": 1,
-          "wins": 3,
+          "championship_position": 2,
+          "wins": 2,
           "riders": [
             {
               "name": "Reg Armstrong",
@@ -2213,7 +2218,7 @@
             {
               "name": "Cromie McCandless",
               "championship_position": 9,
-              "wins": 1
+              "wins": 0
             },
             {
               "name": "Ray Amm",
@@ -2620,8 +2625,8 @@
         },
         {
           "name": "Gilera",
-          "championship_position": 2,
-          "wins": 2,
+          "championship_position": 1,
+          "wins": 3,
           "riders": [
             {
               "name": "Umberto Masetti",
@@ -2667,6 +2672,11 @@
               "name": "Lodovico Facchinelli",
               "championship_position": null,
               "wins": 0
+            },
+            {
+              "name": "Cromie McCandless",
+              "championship_position": 9,
+              "wins": 1
             }
           ],
           "type": "factory"
@@ -7419,12 +7429,12 @@
         {
           "name": "BMW",
           "championship_position": 2,
-          "wins": 1,
+          "wins": 0,
           "riders": [
             {
               "name": "Geoff Duke",
               "championship_position": 3,
-              "wins": 1
+              "wins": 0
             },
             {
               "name": "Dickie Dale",
@@ -7467,7 +7477,7 @@
         {
           "name": "Norton",
           "championship_position": 3,
-          "wins": 0,
+          "wins": 1,
           "riders": [
             {
               "name": "Derek Minter",
@@ -7878,6 +7888,11 @@
               "name": "Desmond Wolff",
               "championship_position": null,
               "wins": 0
+            },
+            {
+              "name": "Geoff Duke",
+              "championship_position": 3,
+              "wins": 1
             }
           ],
           "type": "privateer"
@@ -8563,6 +8578,16 @@
               "name": "Lewis Young",
               "championship_position": null,
               "wins": 0
+            },
+            {
+              "name": "Fritz Messerli",
+              "championship_position": null,
+              "wins": 0
+            },
+            {
+              "name": "Michel Valentin",
+              "championship_position": null,
+              "wins": 0
             }
           ],
           "type": "privateer"
@@ -8744,24 +8769,6 @@
             }
           ],
           "type": "privateer"
-        },
-        {
-          "name": "Norton",
-          "championship_position": null,
-          "wins": 0,
-          "riders": [
-            {
-              "name": "Fritz Messerli",
-              "championship_position": null,
-              "wins": 0
-            },
-            {
-              "name": "Michel Valentin",
-              "championship_position": null,
-              "wins": 0
-            }
-          ],
-          "type": "privateer"
         }
       ]
     },
@@ -8772,7 +8779,7 @@
         {
           "name": "MV Agusta",
           "championship_position": 1,
-          "wins": 7,
+          "wins": 6,
           "riders": [
             {
               "name": "John Surtees",
@@ -8787,7 +8794,7 @@
             {
               "name": "John Hartle",
               "championship_position": 3,
-              "wins": 1
+              "wins": 0
             },
             {
               "name": "Emilio Mendogni",
@@ -8800,7 +8807,7 @@
         {
           "name": "Norton",
           "championship_position": 2,
-          "wins": 0,
+          "wins": 1,
           "riders": [
             {
               "name": "Bob Brown",
@@ -9236,6 +9243,16 @@
               "name": "Joe Wright",
               "championship_position": null,
               "wins": 0
+            },
+            {
+              "name": "Jean-Claude Bargetzi",
+              "championship_position": null,
+              "wins": 0
+            },
+            {
+              "name": "John Hartle",
+              "championship_position": 3,
+              "wins": 1
             }
           ],
           "type": "privateer"
@@ -9513,19 +9530,6 @@
             }
           ],
           "type": "privateer"
-        },
-        {
-          "name": "Norton",
-          "championship_position": null,
-          "wins": 0,
-          "riders": [
-            {
-              "name": "Jean-Claude Bargetzi",
-              "championship_position": null,
-              "wins": 0
-            }
-          ],
-          "type": "privateer"
         }
       ]
     },
@@ -9536,12 +9540,17 @@
         {
           "name": "MV Agusta",
           "championship_position": 1,
-          "wins": 7,
+          "wins": 8,
           "riders": [
             {
               "name": "Gary Hocking",
               "championship_position": 1,
               "wins": 7
+            },
+            {
+              "name": "Mike Hailwood",
+              "championship_position": 2,
+              "wins": 1
             }
           ],
           "type": "factory"
@@ -9549,12 +9558,12 @@
         {
           "name": "Norton",
           "championship_position": 2,
-          "wins": 2,
+          "wins": 1,
           "riders": [
             {
               "name": "Mike Hailwood",
               "championship_position": 2,
-              "wins": 2
+              "wins": 1
             },
             {
               "name": "Frank Perris",
@@ -11752,7 +11761,7 @@
         {
           "name": "Norton",
           "championship_position": 2,
-          "wins": 1,
+          "wins": 2,
           "riders": [
             {
               "name": "Jack Ahearn",
@@ -12213,6 +12222,11 @@
               "name": "Rolf Thiemig",
               "championship_position": null,
               "wins": 0
+            },
+            {
+              "name": "Phil Read",
+              "championship_position": 3,
+              "wins": 1
             }
           ],
           "type": "privateer"
@@ -12220,12 +12234,12 @@
         {
           "name": "Matchless",
           "championship_position": 3,
-          "wins": 1,
+          "wins": 0,
           "riders": [
             {
               "name": "Phil Read",
               "championship_position": 3,
-              "wins": 1
+              "wins": 0
             },
             {
               "name": "Paddy Driver",
@@ -12700,7 +12714,7 @@
     },
     {
       "year": 1965,
-      "races": 13,
+      "races": 10,
       "constructors": [
         {
           "name": "MV Agusta",
@@ -13640,7 +13654,7 @@
       "constructors": [
         {
           "name": "MV Agusta",
-          "championship_position": 1,
+          "championship_position": 2,
           "wins": 3,
           "riders": [
             {
@@ -13653,7 +13667,7 @@
         },
         {
           "name": "Honda",
-          "championship_position": 2,
+          "championship_position": 1,
           "wins": 5,
           "riders": [
             {
@@ -17188,7 +17202,12 @@
             {
               "name": "Giacomo Agostini",
               "championship_position": 1,
-              "wins": 11
+              "wins": 10
+            },
+            {
+              "name": "Angelo Bergamonti",
+              "championship_position": 3,
+              "wins": 1
             }
           ],
           "type": "factory"
@@ -18113,7 +18132,7 @@
         {
           "name": "MV Agusta",
           "championship_position": 1,
-          "wins": 8,
+          "wins": 9,
           "riders": [
             {
               "name": "Giacomo Agostini",
@@ -18123,7 +18142,7 @@
             {
               "name": "Alberto Pagani",
               "championship_position": 8,
-              "wins": 0
+              "wins": 1
             }
           ],
           "type": "factory"
@@ -18131,7 +18150,7 @@
         {
           "name": "Suzuki",
           "championship_position": 2,
-          "wins": 0,
+          "wins": 1,
           "riders": [
             {
               "name": "Keith Turner",
@@ -18146,7 +18165,7 @@
             {
               "name": "Jack Findlay",
               "championship_position": 5,
-              "wins": 0
+              "wins": 1
             },
             {
               "name": "Peter Jones",
@@ -18194,12 +18213,12 @@
         {
           "name": "Kawasaki",
           "championship_position": 4,
-          "wins": 0,
+          "wins": 1,
           "riders": [
             {
               "name": "Dave Simmonds",
               "championship_position": 4,
-              "wins": 0
+              "wins": 1
             },
             {
               "name": "Eric Offenstadt",
@@ -19200,7 +19219,7 @@
         {
           "name": "MV Agusta",
           "championship_position": 1,
-          "wins": 11,
+          "wins": 12,
           "riders": [
             {
               "name": "Giacomo Agostini",
@@ -19210,7 +19229,7 @@
             {
               "name": "Alberto Pagani",
               "championship_position": 2,
-              "wins": 0
+              "wins": 1
             }
           ],
           "type": "factory"
@@ -19218,7 +19237,7 @@
         {
           "name": "Yamaha",
           "championship_position": 3,
-          "wins": 0,
+          "wins": 1,
           "riders": [
             {
               "name": "Bruno Kneub\u00fchler",
@@ -19233,7 +19252,7 @@
             {
               "name": "Chas Mortimer",
               "championship_position": 6,
-              "wins": 0
+              "wins": 1
             },
             {
               "name": "Christian Bourgeois",
@@ -20376,7 +20395,7 @@
     },
     {
       "year": 1973,
-      "races": 10,
+      "races": 11,
       "race_results": [
         {
           "round": 1,
@@ -20388,23 +20407,31 @@
         },
         {
           "round": 2,
-          "name": "West German Grand Prix",
-          "circuit": "Hockenheim",
-          "date": "12 May 1973",
-          "winner": "Giacomo Agostini",
-          "winner_manufacturer": "MV Agusta"
+          "name": "Austrian Grand Prix",
+          "circuit": "Salzburgring",
+          "date": "06 May 1973",
+          "winner": "Jarno Saarinen",
+          "winner_manufacturer": "Yamaha"
         },
         {
           "round": 3,
+          "name": "West German Grand Prix",
+          "circuit": "Hockenheim",
+          "date": "12 May 1973",
+          "winner": "Phil Read",
+          "winner_manufacturer": "MV Agusta"
+        },
+        {
+          "round": 4,
           "name": "Nations Grand Prix",
           "circuit": "Monza",
           "date": "20 May 1973",
-          "winner": "CANCELLED",
+          "winner": null,
           "winner_manufacturer": null,
           "note": "Cancelled after deaths of Saarinen and Pasolini"
         },
         {
-          "round": 4,
+          "round": 5,
           "name": "Tourist Trophy",
           "circuit": "Isle of Man",
           "date": "07 Jun 1973",
@@ -20412,7 +20439,15 @@
           "winner_manufacturer": "Suzuki"
         },
         {
-          "round": 5,
+          "round": 6,
+          "name": "Yugoslavian Grand Prix",
+          "circuit": "Opatija",
+          "date": "17 Jun 1973",
+          "winner": "Kim Newcombe",
+          "winner_manufacturer": "K\u00f6nig"
+        },
+        {
+          "round": 7,
           "name": "Dutch TT",
           "circuit": "TT Circuit Assen",
           "date": "22 Jun 1973",
@@ -20420,7 +20455,7 @@
           "winner_manufacturer": "MV Agusta"
         },
         {
-          "round": 6,
+          "round": 8,
           "name": "Belgian Grand Prix",
           "circuit": "Spa-Francorchamps",
           "date": "30 Jun 1973",
@@ -20428,7 +20463,7 @@
           "winner_manufacturer": "MV Agusta"
         },
         {
-          "round": 7,
+          "round": 9,
           "name": "Czechoslovakian Grand Prix",
           "circuit": "Automotodrom Brno",
           "date": "14 Jul 1973",
@@ -20436,7 +20471,7 @@
           "winner_manufacturer": "MV Agusta"
         },
         {
-          "round": 8,
+          "round": 10,
           "name": "Swedish Grand Prix",
           "circuit": "Anderstorp",
           "date": "20 Jul 1973",
@@ -20444,7 +20479,7 @@
           "winner_manufacturer": "MV Agusta"
         },
         {
-          "round": 9,
+          "round": 11,
           "name": "Finnish Grand Prix",
           "circuit": "Imatra",
           "date": "28 Jul 1973",
@@ -20452,7 +20487,7 @@
           "winner_manufacturer": "MV Agusta"
         },
         {
-          "round": 10,
+          "round": 12,
           "name": "Spanish Grand Prix",
           "circuit": "Jarama Circuit",
           "date": "22 Sep 1973",
@@ -20580,6 +20615,12 @@
             },
             {
               "name": "Morgan Radberg",
+              "championship_position": null,
+              "wins": 0,
+              "points": null
+            },
+            {
+              "name": "J. Paul Boinet",
               "championship_position": null,
               "wins": 0,
               "points": null
@@ -20858,20 +20899,6 @@
           "type": "privateer"
         },
         {
-          "name": "Yamaha",
-          "championship_position": null,
-          "wins": 0,
-          "riders": [
-            {
-              "name": "J. Paul Boinet",
-              "championship_position": null,
-              "wins": 0,
-              "points": null
-            }
-          ],
-          "type": "factory"
-        },
-        {
           "name": "B. Brolin",
           "championship_position": null,
           "wins": 0,
@@ -20889,7 +20916,7 @@
     },
     {
       "year": 1974,
-      "races": 12,
+      "races": 10,
       "race_results": [
         {
           "round": 1,
@@ -21093,7 +21120,7 @@
           "date": "08 Sep 1974",
           "winner": null,
           "winner_manufacturer": null,
-          "note": "500cc race result not available; Billie Nelson (Yamaha) died after crash in 250cc race at this event"
+          "note": "No 500cc race at this round"
         },
         {
           "round": 12,
@@ -21102,13 +21129,13 @@
           "date": "22 Sep 1974",
           "winner": null,
           "winner_manufacturer": null,
-          "note": "500cc race result not available in source data"
+          "note": "No 500cc race at this round"
         }
       ],
       "constructors": [
         {
           "name": "MV Agusta",
-          "championship_position": 1,
+          "championship_position": 2,
           "wins": 5,
           "riders": [
             {
@@ -21128,7 +21155,7 @@
         },
         {
           "name": "Yamaha",
-          "championship_position": 2,
+          "championship_position": 1,
           "wins": 5,
           "notes": "Yamaha won the constructors' championship for the first time in the premier class in 1974",
           "riders": [
@@ -21391,7 +21418,7 @@
     },
     {
       "year": 1975,
-      "races": 12,
+      "races": 10,
       "race_results": [
         {
           "round": 1,
@@ -21411,13 +21438,14 @@
           "name": "Spanish Grand Prix",
           "circuit": "Jarama",
           "date": "20 Apr 1975",
-          "winner": "Giacomo Agostini",
-          "winner_manufacturer": "Yamaha",
+          "winner": null,
+          "winner_manufacturer": null,
           "top3": [
             "G. Agostini",
             "P. Read",
             "A. Toracca"
-          ]
+          ],
+          "note": "No 500cc race at this round"
         },
         {
           "round": 3,
@@ -21544,14 +21572,14 @@
           "date": "21 Sep 1975",
           "winner": null,
           "winner_manufacturer": null,
-          "note": "500cc winner data not available from source images"
+          "note": "No 500cc race at this round"
         }
       ],
       "constructors": [
         {
           "name": "Yamaha",
           "championship_position": 1,
-          "wins": 7,
+          "wins": 5,
           "notes": "Dominant constructor; Agostini won the championship for Yamaha",
           "riders": [
             {
@@ -21806,13 +21834,13 @@
         {
           "name": "MV Agusta",
           "championship_position": 2,
-          "wins": 3,
+          "wins": 2,
           "notes": "Last season of MV Agusta in Grand Prix racing",
           "riders": [
             {
               "name": "Phil Read",
               "championship_position": 2,
-              "wins": 1,
+              "wins": 2,
               "points": 76,
               "points_note": "76 points (96 without dropped scores)"
             },
@@ -21935,7 +21963,7 @@
     },
     {
       "year": 1976,
-      "races": 12,
+      "races": 10,
       "points_system": "15-12-10-8-6-5-4-3-2-1; best 3 from rounds 1-6 + best 3 from rounds 7-12 counted",
       "race_results": [
         {
@@ -21963,9 +21991,8 @@
           "name": "Austrian Grand Prix",
           "circuit": "Salzburgring",
           "date": "2 May 1976",
-          "winner": "John Newbold",
-          "winner_manufacturer": "Suzuki",
-          "note": "Lansivuori was disqualified for not stopping engine during refuelling stop"
+          "winner": "Barry Sheene",
+          "winner_manufacturer": "Suzuki"
         },
         {
           "round": 3,
@@ -21992,8 +22019,9 @@
           "name": "Yugoslavian Grand Prix",
           "circuit": "Opatija",
           "date": "23 May 1976",
-          "winner": "John Williams",
-          "winner_manufacturer": "Suzuki"
+          "winner": null,
+          "winner_manufacturer": null,
+          "note": "No 500cc race at this round"
         },
         {
           "round": 5,
@@ -22114,15 +22142,16 @@
           "name": "Spanish Grand Prix",
           "circuit": "Circuito del Montju\u00efc, Barcelona",
           "date": "19 Sep 1976",
-          "winner": "Barry Sheene",
-          "winner_manufacturer": "Suzuki"
+          "winner": null,
+          "winner_manufacturer": null,
+          "note": "No 500cc race at this round"
         }
       ],
       "constructors": [
         {
           "name": "Suzuki",
           "championship_position": 1,
-          "wins": 10,
+          "wins": 8,
           "riders": [
             {
               "name": "Barry Sheene",
@@ -22151,7 +22180,7 @@
             {
               "name": "John Newbold",
               "championship_position": 5,
-              "wins": 2,
+              "wins": 1,
               "points": 31
             },
             {
@@ -22169,7 +22198,7 @@
             {
               "name": "John Williams",
               "championship_position": 9,
-              "wins": 2,
+              "wins": 1,
               "points": 24
             },
             {
@@ -22195,7 +22224,7 @@
             {
               "name": "Giacomo Agostini",
               "championship_position": 7,
-              "wins": 1,
+              "wins": 0,
               "points": 26
             },
             {
@@ -22424,7 +22453,7 @@
     },
     {
       "year": 1977,
-      "races": 13,
+      "races": 11,
       "points_system": "15-12-10-8-6-5-4-3-2-1; best 6 results counted",
       "race_results": [
         {
@@ -22467,7 +22496,7 @@
           "date": "22 May 1977",
           "winner": null,
           "winner_manufacturer": null,
-          "note": "500cc class did not run at this round; 500cc winner column blank in official calendar"
+          "note": "No 500cc race at this round"
         },
         {
           "round": 6,
@@ -22484,7 +22513,7 @@
           "date": "19 Jun 1977",
           "winner": null,
           "winner_manufacturer": null,
-          "note": "500cc class did not run at this round; weekend marred by fatal accidents to Giovanni Ziggiotto (250cc practice) and Ulrich Graf (50cc race). This was the last GP at Opatija; the Yugoslavian GP moved to Rijeka from 1978."
+          "note": "No 500cc race at this round"
         },
         {
           "round": 8,
@@ -22715,7 +22744,7 @@
         {
           "name": "Yamaha",
           "championship_position": 2,
-          "wins": 3,
+          "wins": 2,
           "riders": [
             {
               "name": "Steve Baker",
@@ -22777,7 +22806,7 @@
     },
     {
       "year": 1978,
-      "races": 13,
+      "races": 11,
       "points_system": "15-12-10-8-6-5-4-3-2-1; best results counted",
       "race_results": [
         {
@@ -23309,7 +23338,7 @@
           "date": "27 Aug 1978",
           "winner": null,
           "winner_manufacturer": null,
-          "note": "500cc class did not run at this round; winner column blank in official calendar"
+          "note": "No 500cc race at this round"
         },
         {
           "round": 13,
@@ -23318,13 +23347,13 @@
           "date": "17 Sep 1978",
           "winner": null,
           "winner_manufacturer": null,
-          "note": "500cc class did not run at this round; winner column blank in official calendar. First Yugoslavian GP at the new Rijeka circuit after the Opatija circuit was banned."
+          "note": "No 500cc race at this round"
         }
       ],
       "constructors": [
         {
           "name": "Yamaha",
-          "championship_position": 1,
+          "championship_position": 2,
           "wins": 5,
           "riders": [
             {
@@ -23377,7 +23406,7 @@
         },
         {
           "name": "Suzuki",
-          "championship_position": 2,
+          "championship_position": 1,
           "wins": 6,
           "riders": [
             {
@@ -23572,7 +23601,7 @@
     },
     {
       "year": 1979,
-      "races": 13,
+      "races": 12,
       "points_system": "15-12-10-8-6-5-4-3-2-1; best results counted",
       "race_results": [
         {
@@ -23671,7 +23700,7 @@
           "date": "19 Aug 1979",
           "winner": null,
           "winner_manufacturer": null,
-          "note": "500cc class did not run at this round; winner column blank in official calendar"
+          "note": "No 500cc race at this round"
         },
         {
           "round": 13,
@@ -23685,7 +23714,7 @@
       "constructors": [
         {
           "name": "Yamaha",
-          "championship_position": 1,
+          "championship_position": 2,
           "wins": 6,
           "riders": [
             {
@@ -23795,7 +23824,7 @@
         },
         {
           "name": "Suzuki",
-          "championship_position": 2,
+          "championship_position": 1,
           "wins": 6,
           "riders": [
             {
@@ -24427,7 +24456,7 @@
     },
     {
       "year": 1980,
-      "races": 10,
+      "races": 8,
       "points_system": "15-12-10-8-6-5-4-3-2-1; best results counted",
       "race_results": [
         {
@@ -24461,7 +24490,7 @@
           "date": "15 Jun 1980",
           "winner": null,
           "winner_manufacturer": null,
-          "note": "500cc class did not run at this round; winner column blank in official calendar"
+          "note": "No 500cc race at this round"
         },
         {
           "round": 5,
@@ -24503,7 +24532,7 @@
           "date": "17 Aug 1980",
           "winner": null,
           "winner_manufacturer": null,
-          "note": "500cc class did not run at this round; winner column blank in official calendar"
+          "note": "No 500cc race at this round"
         },
         {
           "round": 10,
@@ -24517,7 +24546,7 @@
       "constructors": [
         {
           "name": "Yamaha",
-          "championship_position": 1,
+          "championship_position": 2,
           "wins": 4,
           "riders": [
             {
@@ -24749,7 +24778,7 @@
         },
         {
           "name": "Suzuki",
-          "championship_position": 2,
+          "championship_position": 1,
           "wins": 4,
           "riders": [
             {
@@ -25048,7 +25077,7 @@
     },
     {
       "year": 1981,
-      "races": 14,
+      "races": 11,
       "points_system": "15-12-10-8-6-5-4-3-2-1; best results counted",
       "race_results": [
         {
@@ -25058,7 +25087,7 @@
           "date": "22 Mar 1981",
           "winner": null,
           "winner_manufacturer": null,
-          "note": "500cc class did not run at this round; winner column blank in official calendar"
+          "note": "No 500cc race at this round"
         },
         {
           "round": 2,
@@ -25099,7 +25128,7 @@
           "date": "24 May 1981",
           "winner": null,
           "winner_manufacturer": null,
-          "note": "500cc class did not run at this round; winner column blank in official calendar"
+          "note": "No 500cc race at this round"
         },
         {
           "round": 7,
@@ -25165,14 +25194,14 @@
           "date": "30 Aug 1981",
           "winner": null,
           "winner_manufacturer": null,
-          "note": "500cc class did not run at this round; winner column blank in official calendar"
+          "note": "No 500cc race at this round"
         }
       ],
       "constructors": [
         {
           "name": "Suzuki",
           "championship_position": 1,
-          "wins": 9,
+          "wins": 8,
           "riders": [
             {
               "name": "Marco Lucchinelli",
@@ -25834,7 +25863,7 @@
     },
     {
       "year": 1982,
-      "races": 14,
+      "races": 12,
       "points_system": "15-12-10-8-6-5-4-3-2-1; best 11 from 12 rounds counted",
       "note_on_french_gp": "Many riders withdrew from the French GP at Nogaro in a safety protest; results show 'WD' (withdrew) for these riders",
       "race_results": [
@@ -25928,7 +25957,7 @@
           "date": "15 Aug 1982",
           "winner": null,
           "winner_manufacturer": null,
-          "note": "500cc class did not run at this round"
+          "note": "No 500cc race at this round"
         },
         {
           "round": 12,
@@ -25937,7 +25966,7 @@
           "date": "29 Aug 1982",
           "winner": null,
           "winner_manufacturer": null,
-          "note": "500cc class did not run at this round"
+          "note": "No 500cc race at this round"
         },
         {
           "round": 13,
@@ -25960,7 +25989,7 @@
         {
           "name": "Suzuki",
           "championship_position": 1,
-          "wins": 7,
+          "wins": 6,
           "riders": [
             {
               "name": "Franco Uncini",
@@ -26286,7 +26315,7 @@
         {
           "name": "Yamaha",
           "championship_position": 2,
-          "wins": 3,
+          "wins": 2,
           "riders": [
             {
               "name": "Graeme Crosby",
@@ -27324,7 +27353,7 @@
       "constructors": [
         {
           "name": "Yamaha",
-          "championship_position": 1,
+          "championship_position": 2,
           "wins": 4,
           "riders": [
             {
@@ -27391,7 +27420,7 @@
         },
         {
           "name": "Honda",
-          "championship_position": 2,
+          "championship_position": 1,
           "wins": 8,
           "riders": [
             {
@@ -28071,7 +28100,7 @@
         {
           "name": "Honda",
           "championship_position": 1,
-          "wins": 9,
+          "wins": 8,
           "note": "New NSR500 V4 two-stroke replaced NS500 triple; Spencer also won 250cc title simultaneously",
           "riders": [
             {
@@ -28395,7 +28424,7 @@
         {
           "name": "Yamaha",
           "championship_position": 2,
-          "wins": 3,
+          "wins": 4,
           "riders": [
             {
               "name": "Eddie Lawson",
@@ -28634,7 +28663,7 @@
     },
     {
       "year": 1986,
-      "races": 12,
+      "races": 11,
       "points_system": "15-12-10-8-6-5-4-3-2-1",
       "race_results": [
         {
@@ -28734,7 +28763,7 @@
           "date": "28 Sep 1986",
           "winner": null,
           "winner_manufacturer": null,
-          "note": "500cc class did not run at this round; winner column blank in official calendar"
+          "note": "No 500cc race at this round"
         }
       ],
       "constructors": [
@@ -29394,13 +29423,13 @@
       "constructors": [
         {
           "name": "Honda",
-          "championship_position": 1,
-          "wins": 8,
+          "championship_position": 2,
+          "wins": 7,
           "riders": [
             {
               "name": "Wayne Gardner",
               "championship_position": 1,
-              "wins": 8,
+              "wins": 7,
               "points": 178,
               "team": "Rothmans Honda",
               "bike": "NSR500",
@@ -29619,8 +29648,8 @@
         },
         {
           "name": "Yamaha",
-          "championship_position": 2,
-          "wins": 7,
+          "championship_position": 1,
+          "wins": 8,
           "riders": [
             {
               "name": "Randy Mamola",
@@ -30088,12 +30117,12 @@
         {
           "name": "Yamaha",
           "championship_position": 1,
-          "wins": 10,
+          "wins": 9,
           "riders": [
             {
               "name": "Eddie Lawson",
               "championship_position": 1,
-              "wins": 8,
+              "wins": 7,
               "points": 252,
               "team": "Marlboro Yamaha-Agostini",
               "bike": "YZR500",
@@ -30282,7 +30311,7 @@
         {
           "name": "Honda",
           "championship_position": 2,
-          "wins": 5,
+          "wins": 4,
           "riders": [
             {
               "name": "Wayne Gardner",
@@ -31503,12 +31532,12 @@
         {
           "name": "Yamaha",
           "championship_position": 1,
-          "wins": 8,
+          "wins": 7,
           "riders": [
             {
               "name": "Wayne Rainey",
               "championship_position": 1,
-              "wins": 8,
+              "wins": 7,
               "points": 255,
               "bike": "YZR500",
               "nationality": "United States",
@@ -32927,7 +32956,7 @@
         {
           "name": "Yamaha",
           "type": "factory",
-          "championship_position": 1,
+          "championship_position": 2,
           "wins": 4,
           "riders": [
             {
@@ -33175,7 +33204,7 @@
         {
           "name": "Honda",
           "type": "factory",
-          "championship_position": 2,
+          "championship_position": 1,
           "wins": 7,
           "riders": [
             {
@@ -33349,7 +33378,7 @@
         {
           "name": "Yamaha",
           "type": "factory",
-          "championship_position": 2,
+          "championship_position": 1,
           "wins": 6,
           "riders": [
             {
@@ -33645,7 +33674,7 @@
         {
           "name": "Suzuki",
           "type": "factory",
-          "championship_position": 1,
+          "championship_position": 2,
           "wins": 5,
           "riders": [
             {
@@ -34233,7 +34262,8 @@
             }
           ]
         }
-      ]
+      ],
+      "races": 14
     },
     {
       "year": 1995,
@@ -35136,7 +35166,7 @@
           "name": "Honda",
           "type": "factory",
           "championship_position": 1,
-          "wins": 14,
+          "wins": 15,
           "riders": [
             {
               "name": "Mick Doohan",
@@ -35150,7 +35180,7 @@
               "name": "Tadayuki Okada",
               "nationality": "Japan",
               "championship_position": 2,
-              "wins": 0,
+              "wins": 1,
               "points": 197,
               "bike": "NSR500"
             },
@@ -35166,7 +35196,7 @@
               "name": "Alex Criville",
               "nationality": "Spain",
               "championship_position": 4,
-              "wins": 1,
+              "wins": 2,
               "points": 172,
               "bike": "NSR500"
             },
@@ -35577,7 +35607,7 @@
           "name": "Honda",
           "type": "factory",
           "championship_position": 1,
-          "wins": 11,
+          "wins": 13,
           "riders": [
             {
               "name": "Mick Doohan",
@@ -35777,7 +35807,7 @@
           "name": "Yamaha",
           "type": "factory",
           "championship_position": 2,
-          "wins": 2,
+          "wins": 1,
           "riders": [
             {
               "name": "Norifumi Abe",
@@ -36098,7 +36128,7 @@
           "name": "Honda",
           "type": "factory",
           "championship_position": 1,
-          "wins": 10,
+          "wins": 9,
           "riders": [
             {
               "name": "Alex Criville",
@@ -36112,7 +36142,7 @@
               "name": "Tadayuki Okada",
               "nationality": "Japan",
               "championship_position": 3,
-              "wins": 2,
+              "wins": 3,
               "points": 211,
               "bike": "NSR500"
             },
@@ -36282,7 +36312,7 @@
           "name": "Yamaha",
           "type": "factory",
           "championship_position": 3,
-          "wins": 2,
+          "wins": 3,
           "riders": [
             {
               "name": "Max Biaggi",
@@ -36312,7 +36342,7 @@
               "name": "Regis Laconi",
               "nationality": "France",
               "championship_position": 11,
-              "wins": 0,
+              "wins": 1,
               "points": 103,
               "bike": "YZR500"
             },
@@ -36610,14 +36640,14 @@
         {
           "name": "Suzuki",
           "type": "factory",
-          "championship_position": 1,
-          "wins": 5,
+          "championship_position": 2,
+          "wins": 4,
           "riders": [
             {
               "name": "Kenny Roberts Jr.",
               "nationality": "USA",
               "championship_position": 1,
-              "wins": 5,
+              "wins": 4,
               "points": 258,
               "bike": "RGV500"
             },
@@ -36642,8 +36672,8 @@
         {
           "name": "Honda",
           "type": "factory",
-          "championship_position": 2,
-          "wins": 5,
+          "championship_position": 3,
+          "wins": 6,
           "riders": [
             {
               "name": "Valentino Rossi",
@@ -36778,8 +36808,8 @@
         {
           "name": "Yamaha",
           "type": "factory",
-          "championship_position": 3,
-          "wins": 5,
+          "championship_position": 1,
+          "wins": 6,
           "riders": [
             {
               "name": "Max Biaggi",
@@ -36809,7 +36839,7 @@
               "name": "Norifumi Abe",
               "nationality": "Japan",
               "championship_position": 8,
-              "wins": 0,
+              "wins": 1,
               "points": 147,
               "bike": "YZR500"
             },
@@ -37084,7 +37114,7 @@
           "name": "Honda",
           "type": "factory",
           "championship_position": 1,
-          "wins": 13,
+          "wins": 12,
           "riders": [
             {
               "name": "Valentino Rossi",
@@ -37210,7 +37240,7 @@
               "name": "Max Biaggi",
               "nationality": "Italy",
               "championship_position": 2,
-              "wins": 2,
+              "wins": 3,
               "points": 219,
               "bike": "YZR500"
             },
@@ -37242,7 +37272,7 @@
               "name": "Garry McCoy",
               "nationality": "Australia",
               "championship_position": 12,
-              "wins": 1,
+              "wins": 0,
               "points": 88,
               "bike": "YZR500"
             },
@@ -37637,13 +37667,13 @@
           "name": "Yamaha",
           "type": "factory",
           "championship_position": 2,
-          "wins": 1,
+          "wins": 2,
           "riders": [
             {
               "name": "Max Biaggi",
               "nationality": "Italy",
               "championship_position": 2,
-              "wins": 1,
+              "wins": 2,
               "points": 215,
               "bike": "YZR-M1"
             },
@@ -37998,7 +38028,7 @@
           "name": "Honda",
           "type": "factory",
           "championship_position": 1,
-          "wins": 12,
+          "wins": 15,
           "riders": [
             {
               "name": "Valentino Rossi",
@@ -38012,7 +38042,7 @@
               "name": "Sete Gibernau",
               "nationality": "Spain",
               "championship_position": 2,
-              "wins": 3,
+              "wins": 4,
               "points": 277,
               "bike": "RC211V"
             },
@@ -38020,7 +38050,7 @@
               "name": "Max Biaggi",
               "nationality": "Italy",
               "championship_position": 3,
-              "wins": 1,
+              "wins": 2,
               "points": 228,
               "bike": "RC211V"
             },
@@ -38071,13 +38101,13 @@
           "name": "Ducati",
           "type": "factory",
           "championship_position": 2,
-          "wins": 2,
+          "wins": 1,
           "riders": [
             {
               "name": "Loris Capirossi",
               "nationality": "Italy",
               "championship_position": 4,
-              "wins": 2,
+              "wins": 1,
               "points": 177,
               "bike": "Desmosedici GP3"
             },
@@ -38463,7 +38493,7 @@
         {
           "name": "Yamaha",
           "type": "factory",
-          "championship_position": 1,
+          "championship_position": 2,
           "wins": 9,
           "riders": [
             {
@@ -38503,14 +38533,14 @@
         {
           "name": "Honda",
           "type": "factory",
-          "championship_position": 2,
-          "wins": 6,
+          "championship_position": 1,
+          "wins": 7,
           "riders": [
             {
               "name": "Sete Gibernau",
               "nationality": "Spain",
               "championship_position": 2,
-              "wins": 3,
+              "wins": 4,
               "points": 257,
               "bike": "RC211V"
             },
@@ -39440,7 +39470,7 @@
               "name": "Nicky Hayden",
               "nationality": "USA",
               "championship_position": 1,
-              "wins": 3,
+              "wins": 2,
               "points": 252,
               "bike": "RC211V"
             },
@@ -39538,7 +39568,7 @@
           "name": "Ducati",
           "type": "factory",
           "championship_position": 3,
-          "wins": 3,
+          "wins": 4,
           "riders": [
             {
               "name": "Loris Capirossi",
@@ -39835,7 +39865,7 @@
           "name": "Ducati",
           "type": "factory",
           "championship_position": 1,
-          "wins": 10,
+          "wins": 11,
           "riders": [
             {
               "name": "Casey Stoner",
@@ -39899,13 +39929,13 @@
           "name": "Honda",
           "type": "factory",
           "championship_position": 2,
-          "wins": 5,
+          "wins": 2,
           "riders": [
             {
               "name": "Dani Pedrosa",
               "nationality": "Spain",
               "championship_position": 2,
-              "wins": 3,
+              "wins": 2,
               "points": 242,
               "bike": "RC212V"
             },
@@ -39971,13 +40001,13 @@
           "name": "Yamaha",
           "type": "factory",
           "championship_position": 3,
-          "wins": 3,
+          "wins": 4,
           "riders": [
             {
               "name": "Valentino Rossi",
               "nationality": "Italy",
               "championship_position": 3,
-              "wins": 3,
+              "wins": 4,
               "points": 241,
               "bike": "YZR-M1"
             },
@@ -40308,7 +40338,7 @@
           "name": "Yamaha",
           "type": "factory",
           "championship_position": 1,
-          "wins": 9,
+          "wins": 10,
           "riders": [
             {
               "name": "Valentino Rossi",
@@ -40388,13 +40418,13 @@
           "name": "Honda",
           "type": "factory",
           "championship_position": 3,
-          "wins": 3,
+          "wins": 2,
           "riders": [
             {
               "name": "Dani Pedrosa",
               "nationality": "Spain",
               "championship_position": 3,
-              "wins": 3,
+              "wins": 2,
               "points": 249,
               "bike": "RC212V"
             },
@@ -40691,7 +40721,7 @@
               "name": "Valentino Rossi",
               "nationality": "Italy",
               "championship_position": 1,
-              "wins": 9,
+              "wins": 6,
               "points": 306,
               "bike": "YZR-M1"
             },
@@ -40733,13 +40763,13 @@
           "name": "Honda",
           "type": "factory",
           "championship_position": 2,
-          "wins": 4,
+          "wins": 3,
           "riders": [
             {
               "name": "Dani Pedrosa",
               "nationality": "Spain",
               "championship_position": 3,
-              "wins": 3,
+              "wins": 2,
               "points": 234,
               "bike": "RC212V"
             },
@@ -40747,7 +40777,7 @@
               "name": "Andrea Dovizioso",
               "nationality": "Italy",
               "championship_position": 6,
-              "wins": 0,
+              "wins": 1,
               "points": 160,
               "bike": "RC212V"
             },
@@ -40797,13 +40827,13 @@
           "name": "Ducati",
           "type": "factory",
           "championship_position": 3,
-          "wins": 3,
+          "wins": 4,
           "riders": [
             {
               "name": "Casey Stoner",
               "nationality": "Australia",
               "championship_position": 4,
-              "wins": 3,
+              "wins": 4,
               "points": 220,
               "bike": "Desmosedici GP9"
             },
@@ -41046,7 +41076,7 @@
           "name": "Yamaha",
           "type": "factory",
           "championship_position": 1,
-          "wins": 9,
+          "wins": 11,
           "riders": [
             {
               "name": "Jorge Lorenzo",
@@ -41094,13 +41124,13 @@
           "name": "Honda",
           "type": "factory",
           "championship_position": 2,
-          "wins": 7,
+          "wins": 4,
           "riders": [
             {
               "name": "Dani Pedrosa",
               "nationality": "Spain",
               "championship_position": 2,
-              "wins": 5,
+              "wins": 4,
               "points": 245,
               "bike": "RC212V"
             },
@@ -41174,13 +41204,13 @@
           "name": "Ducati",
           "type": "factory",
           "championship_position": 3,
-          "wins": 2,
+          "wins": 3,
           "riders": [
             {
               "name": "Casey Stoner",
               "nationality": "Australia",
               "championship_position": 4,
-              "wins": 2,
+              "wins": 3,
               "points": 225,
               "bike": "Desmosedici GP10"
             },
@@ -41400,7 +41430,7 @@
     },
     {
       "year": 2011,
-      "races": 18,
+      "races": 17,
       "source": "https://en.wikipedia.org/wiki/2011_MotoGP_season",
       "constructors": [
         {
@@ -41494,7 +41524,7 @@
               "name": "Jorge Lorenzo",
               "nationality": "Spain",
               "championship_position": 2,
-              "wins": 4,
+              "wins": 3,
               "points": 260,
               "bike": "YZR-M1"
             },
@@ -41794,13 +41824,13 @@
           "name": "Honda",
           "type": "factory",
           "championship_position": 1,
-          "wins": 9,
+          "wins": 12,
           "riders": [
             {
               "name": "Dani Pedrosa",
               "nationality": "Spain",
               "championship_position": 2,
-              "wins": 5,
+              "wins": 7,
               "points": 332,
               "bike": "RC213V"
             },
@@ -41808,7 +41838,7 @@
               "name": "Casey Stoner",
               "nationality": "Australia",
               "championship_position": 3,
-              "wins": 3,
+              "wins": 5,
               "points": 254,
               "bike": "RC213V"
             },
@@ -41850,7 +41880,7 @@
           "name": "Yamaha",
           "type": "factory",
           "championship_position": 2,
-          "wins": 9,
+          "wins": 6,
           "riders": [
             {
               "name": "Jorge Lorenzo",
@@ -42173,7 +42203,7 @@
           "grand_prix": "Spanish Grand Prix",
           "circuit": "Jerez",
           "date": "29 April 2012",
-          "winner": "Dani Pedrosa",
+          "winner": "Casey Stoner",
           "winner_manufacturer": "Honda"
         },
         {
@@ -42181,7 +42211,7 @@
           "grand_prix": "Portuguese Grand Prix",
           "circuit": "Estoril",
           "date": "6 May 2012",
-          "winner": "Dani Pedrosa",
+          "winner": "Casey Stoner",
           "winner_manufacturer": "Honda"
         },
         {
@@ -42205,22 +42235,22 @@
           "grand_prix": "British Grand Prix",
           "circuit": "Silverstone",
           "date": "17 June 2012",
-          "winner": "Casey Stoner",
-          "winner_manufacturer": "Honda"
+          "winner": "Jorge Lorenzo",
+          "winner_manufacturer": "Yamaha"
         },
         {
           "round": 7,
           "grand_prix": "Dutch TT",
           "circuit": "Assen",
           "date": "30 June 2012",
-          "winner": "Dani Pedrosa",
+          "winner": "Casey Stoner",
           "winner_manufacturer": "Honda"
         },
         {
           "round": 8,
           "grand_prix": "German Grand Prix",
           "circuit": "Sachsenring",
-          "date": "15 July 2012",
+          "date": "8 July 2012",
           "winner": "Dani Pedrosa",
           "winner_manufacturer": "Honda"
         },
@@ -42228,7 +42258,7 @@
           "round": 9,
           "grand_prix": "Italian Grand Prix",
           "circuit": "Mugello",
-          "date": "1 July 2012",
+          "date": "15 July 2012",
           "winner": "Jorge Lorenzo",
           "winner_manufacturer": "Yamaha"
         },
@@ -42236,7 +42266,7 @@
           "round": 10,
           "grand_prix": "United States Grand Prix",
           "circuit": "Laguna Seca",
-          "date": "22 July 2012",
+          "date": "29 July 2012",
           "winner": "Casey Stoner",
           "winner_manufacturer": "Honda"
         },
@@ -42253,14 +42283,14 @@
           "grand_prix": "Czech Republic Grand Prix",
           "circuit": "Brno",
           "date": "26 August 2012",
-          "winner": "Jorge Lorenzo",
-          "winner_manufacturer": "Yamaha"
+          "winner": "Dani Pedrosa",
+          "winner_manufacturer": "Honda"
         },
         {
           "round": 13,
           "grand_prix": "San Marino Grand Prix",
           "circuit": "Misano",
-          "date": "2 September 2012",
+          "date": "16 September 2012",
           "winner": "Jorge Lorenzo",
           "winner_manufacturer": "Yamaha"
         },
@@ -42285,7 +42315,7 @@
           "grand_prix": "Malaysian Grand Prix",
           "circuit": "Sepang",
           "date": "21 October 2012",
-          "winner": "Casey Stoner",
+          "winner": "Dani Pedrosa",
           "winner_manufacturer": "Honda"
         },
         {
@@ -42301,8 +42331,8 @@
           "grand_prix": "Valencian Community Grand Prix",
           "circuit": "Valencia",
           "date": "11 November 2012",
-          "winner": "Jorge Lorenzo",
-          "winner_manufacturer": "Yamaha"
+          "winner": "Dani Pedrosa",
+          "winner_manufacturer": "Honda"
         }
       ]
     },
@@ -42363,7 +42393,7 @@
           "name": "Yamaha",
           "type": "factory",
           "championship_position": 2,
-          "wins": 8,
+          "wins": 9,
           "riders": [
             {
               "name": "Jorge Lorenzo",
@@ -42377,7 +42407,7 @@
               "name": "Valentino Rossi",
               "nationality": "Italy",
               "championship_position": 4,
-              "wins": 0,
+              "wins": 1,
               "points": 237,
               "bike": "YZR-M1"
             },
@@ -42686,8 +42716,8 @@
           "grand_prix": "French Grand Prix",
           "circuit": "Le Mans",
           "date": "19 May 2013",
-          "winner": "Jorge Lorenzo",
-          "winner_manufacturer": "Yamaha"
+          "winner": "Dani Pedrosa",
+          "winner_manufacturer": "Honda"
         },
         {
           "round": 5,
@@ -42710,8 +42740,8 @@
           "grand_prix": "Dutch TT",
           "circuit": "Assen",
           "date": "29 June 2013",
-          "winner": "Marc Marquez",
-          "winner_manufacturer": "Honda"
+          "winner": "Valentino Rossi",
+          "winner_manufacturer": "Yamaha"
         },
         {
           "round": 8,
@@ -42742,7 +42772,7 @@
           "grand_prix": "Czech Republic Grand Prix",
           "circuit": "Brno",
           "date": "25 August 2013",
-          "winner": "Dani Pedrosa",
+          "winner": "Marc Marquez",
           "winner_manufacturer": "Honda"
         },
         {
@@ -42774,8 +42804,8 @@
           "grand_prix": "Malaysian Grand Prix",
           "circuit": "Sepang",
           "date": "13 October 2013",
-          "winner": "Jorge Lorenzo",
-          "winner_manufacturer": "Yamaha"
+          "winner": "Dani Pedrosa",
+          "winner_manufacturer": "Honda"
         },
         {
           "round": 16,
@@ -42790,16 +42820,16 @@
           "grand_prix": "Japanese Grand Prix",
           "circuit": "Motegi",
           "date": "27 October 2013",
-          "winner": "Dani Pedrosa",
-          "winner_manufacturer": "Honda"
+          "winner": "Jorge Lorenzo",
+          "winner_manufacturer": "Yamaha"
         },
         {
           "round": 18,
           "grand_prix": "Valencian Community Grand Prix",
           "circuit": "Valencia",
           "date": "10 November 2013",
-          "winner": "Marc Marquez",
-          "winner_manufacturer": "Honda"
+          "winner": "Jorge Lorenzo",
+          "winner_manufacturer": "Yamaha"
         }
       ]
     },
@@ -42812,7 +42842,7 @@
           "name": "Honda",
           "type": "factory",
           "championship_position": 1,
-          "wins": 13,
+          "wins": 14,
           "riders": [
             {
               "name": "Marc Marquez",
@@ -43191,7 +43221,7 @@
           "grand_prix": "Czech Republic Grand Prix",
           "circuit": "Brno",
           "date": "17 August 2014",
-          "winner": "Marc Marquez",
+          "winner": "Dani Pedrosa",
           "winner_manufacturer": "Honda"
         },
         {
@@ -43207,7 +43237,7 @@
           "grand_prix": "San Marino Grand Prix",
           "circuit": "Misano",
           "date": "14 September 2014",
-          "winner": "Jorge Lorenzo",
+          "winner": "Valentino Rossi",
           "winner_manufacturer": "Yamaha"
         },
         {
@@ -43215,8 +43245,8 @@
           "grand_prix": "Aragon Grand Prix",
           "circuit": "MotorLand Aragon",
           "date": "28 September 2014",
-          "winner": "Dani Pedrosa",
-          "winner_manufacturer": "Honda"
+          "winner": "Jorge Lorenzo",
+          "winner_manufacturer": "Yamaha"
         },
         {
           "round": 15,
@@ -43247,8 +43277,8 @@
           "grand_prix": "Valencian Community Grand Prix",
           "circuit": "Valencia",
           "date": "9 November 2014",
-          "winner": "Valentino Rossi",
-          "winner_manufacturer": "Yamaha"
+          "winner": "Marc Marquez",
+          "winner_manufacturer": "Honda"
         }
       ]
     },
@@ -43309,7 +43339,7 @@
           "name": "Honda",
           "type": "factory",
           "championship_position": 2,
-          "wins": 5,
+          "wins": 7,
           "riders": [
             {
               "name": "Marc Marquez",
@@ -43323,7 +43353,7 @@
               "name": "Dani Pedrosa",
               "nationality": "Spain",
               "championship_position": 4,
-              "wins": 0,
+              "wins": 2,
               "points": 206,
               "bike": "RC213V"
             },
@@ -43421,13 +43451,13 @@
           "name": "Ducati",
           "type": "factory",
           "championship_position": 3,
-          "wins": 1,
+          "wins": 0,
           "riders": [
             {
               "name": "Andrea Iannone",
               "nationality": "Italy",
               "championship_position": 5,
-              "wins": 1,
+              "wins": 0,
               "points": 188,
               "bike": "Desmosedici GP15"
             },
@@ -43615,15 +43645,15 @@
           "round": 1,
           "grand_prix": "Qatar Grand Prix",
           "circuit": "Losail",
-          "date": "26 March 2015",
-          "winner": "Jorge Lorenzo",
+          "date": "29 March 2015",
+          "winner": "Valentino Rossi",
           "winner_manufacturer": "Yamaha"
         },
         {
           "round": 2,
           "grand_prix": "Americas Grand Prix",
           "circuit": "Circuit of the Americas",
-          "date": "19 April 2015",
+          "date": "12 April 2015",
           "winner": "Marc Marquez",
           "winner_manufacturer": "Honda"
         },
@@ -43672,7 +43702,7 @@
           "grand_prix": "Dutch TT",
           "circuit": "Assen",
           "date": "27 June 2015",
-          "winner": "Jorge Lorenzo",
+          "winner": "Valentino Rossi",
           "winner_manufacturer": "Yamaha"
         },
         {
@@ -43696,7 +43726,7 @@
           "grand_prix": "Czech Republic Grand Prix",
           "circuit": "Brno",
           "date": "16 August 2015",
-          "winner": "Valentino Rossi",
+          "winner": "Jorge Lorenzo",
           "winner_manufacturer": "Yamaha"
         },
         {
@@ -43704,16 +43734,16 @@
           "grand_prix": "British Grand Prix",
           "circuit": "Silverstone",
           "date": "30 August 2015",
-          "winner": "Marc Marquez",
-          "winner_manufacturer": "Honda"
+          "winner": "Valentino Rossi",
+          "winner_manufacturer": "Yamaha"
         },
         {
           "round": 13,
           "grand_prix": "San Marino Grand Prix",
           "circuit": "Misano",
           "date": "13 September 2015",
-          "winner": "Valentino Rossi",
-          "winner_manufacturer": "Yamaha"
+          "winner": "Marc Marquez",
+          "winner_manufacturer": "Honda"
         },
         {
           "round": 14,
@@ -43728,7 +43758,7 @@
           "grand_prix": "Japanese Grand Prix",
           "circuit": "Motegi",
           "date": "11 October 2015",
-          "winner": "Marc Marquez",
+          "winner": "Dani Pedrosa",
           "winner_manufacturer": "Honda"
         },
         {
@@ -43736,16 +43766,16 @@
           "grand_prix": "Australian Grand Prix",
           "circuit": "Phillip Island",
           "date": "18 October 2015",
-          "winner": "Valentino Rossi",
-          "winner_manufacturer": "Yamaha"
+          "winner": "Marc Marquez",
+          "winner_manufacturer": "Honda"
         },
         {
           "round": 17,
           "grand_prix": "Malaysian Grand Prix",
           "circuit": "Sepang",
           "date": "25 October 2015",
-          "winner": "Andrea Iannone",
-          "winner_manufacturer": "Ducati"
+          "winner": "Dani Pedrosa",
+          "winner_manufacturer": "Honda"
         },
         {
           "round": 18,
@@ -43767,13 +43797,13 @@
           "name": "Honda",
           "type": "factory",
           "championship_position": 1,
-          "wins": 11,
+          "wins": 9,
           "riders": [
             {
               "name": "Marc Marquez",
               "nationality": "Spain",
               "championship_position": 1,
-              "wins": 10,
+              "wins": 5,
               "points": 298,
               "bike": "RC213V"
             },
@@ -43789,7 +43819,7 @@
               "name": "Cal Crutchlow",
               "nationality": "UK",
               "championship_position": 7,
-              "wins": 1,
+              "wins": 2,
               "points": 141,
               "bike": "RC213V"
             },
@@ -43797,7 +43827,7 @@
               "name": "Jack Miller",
               "nationality": "Australia",
               "championship_position": 18,
-              "wins": 0,
+              "wins": 1,
               "points": 57,
               "bike": "RC213V"
             },
@@ -43831,13 +43861,13 @@
           "name": "Yamaha",
           "type": "factory",
           "championship_position": 2,
-          "wins": 7,
+          "wins": 6,
           "riders": [
             {
               "name": "Valentino Rossi",
               "nationality": "Italy",
               "championship_position": 2,
-              "wins": 4,
+              "wins": 2,
               "points": 249,
               "bike": "YZR-M1"
             },
@@ -43845,7 +43875,7 @@
               "name": "Jorge Lorenzo",
               "nationality": "Spain",
               "championship_position": 3,
-              "wins": 3,
+              "wins": 4,
               "points": 233,
               "bike": "YZR-M1"
             },
@@ -43887,13 +43917,13 @@
           "name": "Ducati",
           "type": "factory",
           "championship_position": 3,
-          "wins": 0,
+          "wins": 2,
           "riders": [
             {
               "name": "Andrea Dovizioso",
               "nationality": "Italy",
               "championship_position": 5,
-              "wins": 0,
+              "wins": 1,
               "points": 171,
               "bike": "Desmosedici GP16"
             },
@@ -43901,7 +43931,7 @@
               "name": "Andrea Iannone",
               "nationality": "Italy",
               "championship_position": 9,
-              "wins": 0,
+              "wins": 1,
               "points": 112,
               "bike": "Desmosedici GP16"
             },
@@ -43983,13 +44013,13 @@
           "name": "Suzuki",
           "type": "factory",
           "championship_position": 4,
-          "wins": 0,
+          "wins": 1,
           "riders": [
             {
               "name": "Maverick Vinales",
               "nationality": "Spain",
               "championship_position": 4,
-              "wins": 0,
+              "wins": 1,
               "points": 202,
               "bike": "GSX-RR"
             },
@@ -44057,7 +44087,7 @@
           "round": 2,
           "grand_prix": "Argentine Grand Prix",
           "circuit": "Termas de Rio Hondo",
-          "date": "10 April 2016",
+          "date": "3 April 2016",
           "winner": "Marc Marquez",
           "winner_manufacturer": "Honda"
         },
@@ -44065,7 +44095,7 @@
           "round": 3,
           "grand_prix": "Americas Grand Prix",
           "circuit": "Circuit of the Americas",
-          "date": "24 April 2016",
+          "date": "10 April 2016",
           "winner": "Marc Marquez",
           "winner_manufacturer": "Honda"
         },
@@ -44073,15 +44103,15 @@
           "round": 4,
           "grand_prix": "Spanish Grand Prix",
           "circuit": "Jerez",
-          "date": "8 May 2016",
-          "winner": "Jorge Lorenzo",
+          "date": "24 April 2016",
+          "winner": "Valentino Rossi",
           "winner_manufacturer": "Yamaha"
         },
         {
           "round": 5,
           "grand_prix": "French Grand Prix",
           "circuit": "Le Mans",
-          "date": "22 May 2016",
+          "date": "8 May 2016",
           "winner": "Jorge Lorenzo",
           "winner_manufacturer": "Yamaha"
         },
@@ -44089,7 +44119,7 @@
           "round": 6,
           "grand_prix": "Italian Grand Prix",
           "circuit": "Mugello",
-          "date": "5 June 2016",
+          "date": "22 May 2016",
           "winner": "Jorge Lorenzo",
           "winner_manufacturer": "Yamaha"
         },
@@ -44105,8 +44135,8 @@
           "round": 8,
           "grand_prix": "Dutch TT",
           "circuit": "Assen",
-          "date": "25 June 2016",
-          "winner": "Marc Marquez",
+          "date": "26 June 2016",
+          "winner": "Jack Miller",
           "winner_manufacturer": "Honda"
         },
         {
@@ -44138,16 +44168,16 @@
           "grand_prix": "British Grand Prix",
           "circuit": "Silverstone",
           "date": "4 September 2016",
-          "winner": "Marc Marquez",
-          "winner_manufacturer": "Honda"
+          "winner": "Maverick Vinales",
+          "winner_manufacturer": "Suzuki"
         },
         {
           "round": 13,
           "grand_prix": "San Marino Grand Prix",
           "circuit": "Misano",
           "date": "11 September 2016",
-          "winner": "Valentino Rossi",
-          "winner_manufacturer": "Yamaha"
+          "winner": "Dani Pedrosa",
+          "winner_manufacturer": "Honda"
         },
         {
           "round": 14,
@@ -44170,24 +44200,24 @@
           "grand_prix": "Australian Grand Prix",
           "circuit": "Phillip Island",
           "date": "23 October 2016",
-          "winner": "Valentino Rossi",
-          "winner_manufacturer": "Yamaha"
+          "winner": "Cal Crutchlow",
+          "winner_manufacturer": "Honda"
         },
         {
           "round": 17,
           "grand_prix": "Malaysian Grand Prix",
           "circuit": "Sepang",
           "date": "30 October 2016",
-          "winner": "Marc Marquez",
-          "winner_manufacturer": "Honda"
+          "winner": "Andrea Dovizioso",
+          "winner_manufacturer": "Ducati"
         },
         {
           "round": 18,
           "grand_prix": "Valencian Community Grand Prix",
           "circuit": "Valencia",
           "date": "13 November 2016",
-          "winner": "Dani Pedrosa",
-          "winner_manufacturer": "Honda"
+          "winner": "Jorge Lorenzo",
+          "winner_manufacturer": "Yamaha"
         }
       ]
     },
@@ -44200,7 +44230,7 @@
           "name": "Honda",
           "type": "factory",
           "championship_position": 1,
-          "wins": 7,
+          "wins": 8,
           "riders": [
             {
               "name": "Marc Marquez",
@@ -44214,7 +44244,7 @@
               "name": "Dani Pedrosa",
               "nationality": "Spain",
               "championship_position": 4,
-              "wins": 1,
+              "wins": 2,
               "points": 210,
               "bike": "RC213V"
             },
@@ -44336,7 +44366,7 @@
           "name": "Yamaha",
           "type": "factory",
           "championship_position": 2,
-          "wins": 5,
+          "wins": 4,
           "riders": [
             {
               "name": "Maverick Vinales",
@@ -44350,7 +44380,7 @@
               "name": "Valentino Rossi",
               "nationality": "Italy",
               "championship_position": 5,
-              "wins": 2,
+              "wins": 1,
               "points": 208,
               "bike": "YZR-M1"
             },
@@ -44515,7 +44545,7 @@
           "grand_prix": "Argentine Grand Prix",
           "circuit": "Termas de Rio Hondo",
           "date": "9 April 2017",
-          "winner": "Johann Zarco",
+          "winner": "Maverick Vinales",
           "winner_manufacturer": "Yamaha"
         },
         {
@@ -44555,22 +44585,22 @@
           "grand_prix": "Catalan Grand Prix",
           "circuit": "Catalunya",
           "date": "11 June 2017",
-          "winner": "Marc Marquez",
-          "winner_manufacturer": "Honda"
+          "winner": "Andrea Dovizioso",
+          "winner_manufacturer": "Ducati"
         },
         {
           "round": 8,
           "grand_prix": "Dutch TT",
           "circuit": "Assen",
-          "date": "24 June 2017",
-          "winner": "Maverick Vinales",
+          "date": "25 June 2017",
+          "winner": "Valentino Rossi",
           "winner_manufacturer": "Yamaha"
         },
         {
           "round": 9,
           "grand_prix": "German Grand Prix",
           "circuit": "Sachsenring",
-          "date": "1 July 2017",
+          "date": "2 July 2017",
           "winner": "Marc Marquez",
           "winner_manufacturer": "Honda"
         },
@@ -44579,8 +44609,8 @@
           "grand_prix": "Czech Republic Grand Prix",
           "circuit": "Brno",
           "date": "6 August 2017",
-          "winner": "Andrea Dovizioso",
-          "winner_manufacturer": "Ducati"
+          "winner": "Marc Marquez",
+          "winner_manufacturer": "Honda"
         },
         {
           "round": 11,
@@ -44619,16 +44649,16 @@
           "grand_prix": "Japanese Grand Prix",
           "circuit": "Motegi",
           "date": "15 October 2017",
-          "winner": "Marc Marquez",
-          "winner_manufacturer": "Honda"
+          "winner": "Andrea Dovizioso",
+          "winner_manufacturer": "Ducati"
         },
         {
           "round": 16,
           "grand_prix": "Australian Grand Prix",
           "circuit": "Phillip Island",
           "date": "22 October 2017",
-          "winner": "Andrea Dovizioso",
-          "winner_manufacturer": "Ducati"
+          "winner": "Marc Marquez",
+          "winner_manufacturer": "Honda"
         },
         {
           "round": 17,
@@ -44643,27 +44673,27 @@
           "grand_prix": "Valencian Community Grand Prix",
           "circuit": "Valencia",
           "date": "12 November 2017",
-          "winner": "Valentino Rossi",
-          "winner_manufacturer": "Yamaha"
+          "winner": "Dani Pedrosa",
+          "winner_manufacturer": "Honda"
         }
       ]
     },
     {
       "year": 2018,
-      "races": 19,
+      "races": 18,
       "source": "https://en.wikipedia.org/wiki/2018_MotoGP_season",
       "constructors": [
         {
           "name": "Honda",
           "type": "factory",
           "championship_position": 1,
-          "wins": 11,
+          "wins": 10,
           "riders": [
             {
               "name": "Marc Marquez",
               "nationality": "Spain",
               "championship_position": 1,
-              "wins": 10,
+              "wins": 9,
               "points": 321,
               "bike": "RC213V"
             },
@@ -45109,16 +45139,16 @@
           "grand_prix": "Malaysian Grand Prix",
           "circuit": "Sepang",
           "date": "4 November 2018",
-          "winner": "Andrea Dovizioso",
-          "winner_manufacturer": "Ducati"
+          "winner": "Marc Marquez",
+          "winner_manufacturer": "Honda"
         },
         {
           "round": 19,
           "grand_prix": "Valencian Community Grand Prix",
           "circuit": "Valencia",
           "date": "18 November 2018",
-          "winner": "Marc Marquez",
-          "winner_manufacturer": "Honda"
+          "winner": "Andrea Dovizioso",
+          "winner_manufacturer": "Ducati"
         }
       ]
     },
@@ -45187,13 +45217,13 @@
           "name": "Yamaha",
           "type": "factory",
           "championship_position": 2,
-          "wins": 5,
+          "wins": 2,
           "riders": [
             {
               "name": "Maverick Vinales",
               "nationality": "Spain",
               "championship_position": 3,
-              "wins": 3,
+              "wins": 2,
               "points": 211,
               "bike": "YZR-M1"
             },
@@ -45227,7 +45257,7 @@
           "name": "Ducati",
           "type": "factory",
           "championship_position": 3,
-          "wins": 2,
+          "wins": 3,
           "riders": [
             {
               "name": "Andrea Dovizioso",
@@ -45291,13 +45321,13 @@
           "name": "Suzuki",
           "type": "factory",
           "championship_position": 4,
-          "wins": 1,
+          "wins": 2,
           "riders": [
             {
               "name": "Alex Rins",
               "nationality": "Spain",
               "championship_position": 4,
-              "wins": 1,
+              "wins": 2,
               "points": 205,
               "bike": "GSX-RR"
             },
@@ -45430,8 +45460,8 @@
           "grand_prix": "Americas Grand Prix",
           "circuit": "Circuit of the Americas",
           "date": "14 April 2019",
-          "winner": "Marc Marquez",
-          "winner_manufacturer": "Honda"
+          "winner": "Alex Rins",
+          "winner_manufacturer": "Suzuki"
         },
         {
           "round": 4,
@@ -45470,8 +45500,8 @@
           "grand_prix": "Dutch TT",
           "circuit": "Assen",
           "date": "30 June 2019",
-          "winner": "Marc Marquez",
-          "winner_manufacturer": "Honda"
+          "winner": "Maverick Vinales",
+          "winner_manufacturer": "Yamaha"
         },
         {
           "round": 9,
@@ -45502,8 +45532,8 @@
           "grand_prix": "British Grand Prix",
           "circuit": "Silverstone",
           "date": "25 August 2019",
-          "winner": "Marc Marquez",
-          "winner_manufacturer": "Honda"
+          "winner": "Alex Rins",
+          "winner_manufacturer": "Suzuki"
         },
         {
           "round": 13,
@@ -45542,15 +45572,15 @@
           "grand_prix": "Australian Grand Prix",
           "circuit": "Phillip Island",
           "date": "27 October 2019",
-          "winner": "Maverick Vinales",
-          "winner_manufacturer": "Yamaha"
+          "winner": "Marc Marquez",
+          "winner_manufacturer": "Honda"
         },
         {
           "round": 18,
           "grand_prix": "Malaysian Grand Prix",
           "circuit": "Sepang",
           "date": "3 November 2019",
-          "winner": "Fabio Quartararo",
+          "winner": "Maverick Vinales",
           "winner_manufacturer": "Yamaha"
         },
         {
@@ -45572,13 +45602,13 @@
           "name": "Ducati",
           "type": "factory",
           "championship_position": 1,
-          "wins": 4,
+          "wins": 2,
           "riders": [
             {
               "name": "Andrea Dovizioso",
               "nationality": "Italy",
               "championship_position": 4,
-              "wins": 0,
+              "wins": 1,
               "points": 135,
               "bike": "Desmosedici GP20"
             },
@@ -45586,7 +45616,7 @@
               "name": "Danilo Petrucci",
               "nationality": "Italy",
               "championship_position": 12,
-              "wins": 0,
+              "wins": 1,
               "points": 78,
               "bike": "Desmosedici GP20"
             },
@@ -45594,7 +45624,7 @@
               "name": "Jack Miller",
               "nationality": "Australia",
               "championship_position": 7,
-              "wins": 2,
+              "wins": 0,
               "points": 132,
               "bike": "Desmosedici GP20"
             },
@@ -45636,7 +45666,7 @@
           "name": "Yamaha",
           "type": "factory",
           "championship_position": 2,
-          "wins": 5,
+          "wins": 7,
           "riders": [
             {
               "name": "Franco Morbidelli",
@@ -45650,7 +45680,7 @@
               "name": "Fabio Quartararo",
               "nationality": "France",
               "championship_position": 8,
-              "wins": 1,
+              "wins": 3,
               "points": 127,
               "bike": "YZR-M1"
             },
@@ -45708,7 +45738,7 @@
           "name": "KTM",
           "type": "factory",
           "championship_position": 4,
-          "wins": 2,
+          "wins": 3,
           "riders": [
             {
               "name": "Pol Espargaro",
@@ -45730,7 +45760,7 @@
               "name": "Miguel Oliveira",
               "nationality": "Portugal",
               "championship_position": 9,
-              "wins": 1,
+              "wins": 2,
               "points": 125,
               "bike": "RC16"
             },
@@ -45848,7 +45878,7 @@
           "grand_prix": "Andalucia Grand Prix",
           "circuit": "Jerez",
           "date": "26 July 2020",
-          "winner": "Maverick Vinales",
+          "winner": "Fabio Quartararo",
           "winner_manufacturer": "Yamaha"
         },
         {
@@ -45888,7 +45918,7 @@
           "grand_prix": "Emilia Romagna Grand Prix",
           "circuit": "Misano",
           "date": "20 September 2020",
-          "winner": "Franco Morbidelli",
+          "winner": "Maverick Vinales",
           "winner_manufacturer": "Yamaha"
         },
         {
@@ -45896,16 +45926,16 @@
           "grand_prix": "Catalan Grand Prix",
           "circuit": "Catalunya",
           "date": "27 September 2020",
-          "winner": "Joan Mir",
-          "winner_manufacturer": "Suzuki"
+          "winner": "Fabio Quartararo",
+          "winner_manufacturer": "Yamaha"
         },
         {
           "round": 9,
           "grand_prix": "French Grand Prix",
           "circuit": "Le Mans",
           "date": "11 October 2020",
-          "winner": "Franco Morbidelli",
-          "winner_manufacturer": "Yamaha"
+          "winner": "Danilo Petrucci",
+          "winner_manufacturer": "Ducati"
         },
         {
           "round": 10,
@@ -45920,32 +45950,32 @@
           "grand_prix": "Teruel Grand Prix",
           "circuit": "MotorLand Aragon",
           "date": "25 October 2020",
-          "winner": "Jack Miller",
-          "winner_manufacturer": "Ducati"
+          "winner": "Franco Morbidelli",
+          "winner_manufacturer": "Yamaha"
         },
         {
           "round": 12,
           "grand_prix": "European Grand Prix",
           "circuit": "Valencia",
           "date": "8 November 2020",
-          "winner": "Jack Miller",
-          "winner_manufacturer": "Ducati"
+          "winner": "Joan Mir",
+          "winner_manufacturer": "Suzuki"
         },
         {
           "round": 13,
           "grand_prix": "Valencian Community Grand Prix",
           "circuit": "Valencia",
           "date": "15 November 2020",
-          "winner": "Joan Mir",
-          "winner_manufacturer": "Suzuki"
+          "winner": "Franco Morbidelli",
+          "winner_manufacturer": "Yamaha"
         },
         {
           "round": 14,
           "grand_prix": "Portuguese Grand Prix",
           "circuit": "Autodromo Internacional do Algarve",
           "date": "22 November 2020",
-          "winner": "Andrea Dovizioso",
-          "winner_manufacturer": "Ducati"
+          "winner": "Miguel Oliveira",
+          "winner_manufacturer": "KTM"
         }
       ]
     },
@@ -45958,7 +45988,7 @@
           "name": "Ducati",
           "type": "factory",
           "championship_position": 1,
-          "wins": 9,
+          "wins": 7,
           "riders": [
             {
               "name": "Francesco Bagnaia",
@@ -45988,7 +46018,7 @@
               "name": "Jorge Martin",
               "nationality": "Spain",
               "championship_position": 9,
-              "wins": 2,
+              "wins": 1,
               "points": 111,
               "bike": "Desmosedici GP21"
             },
@@ -46126,13 +46156,13 @@
           "name": "Honda",
           "type": "factory",
           "championship_position": 4,
-          "wins": 1,
+          "wins": 3,
           "riders": [
             {
               "name": "Marc Marquez",
               "nationality": "Spain",
               "championship_position": 7,
-              "wins": 1,
+              "wins": 3,
               "points": 142,
               "bike": "RC213V"
             },
@@ -46266,8 +46296,8 @@
           "grand_prix": "Doha Grand Prix",
           "circuit": "Losail",
           "date": "4 April 2021",
-          "winner": "Francesco Bagnaia",
-          "winner_manufacturer": "Ducati"
+          "winner": "Fabio Quartararo",
+          "winner_manufacturer": "Yamaha"
         },
         {
           "round": 3,
@@ -46290,24 +46320,24 @@
           "grand_prix": "French Grand Prix",
           "circuit": "Le Mans",
           "date": "16 May 2021",
-          "winner": "Fabio Quartararo",
-          "winner_manufacturer": "Yamaha"
+          "winner": "Jack Miller",
+          "winner_manufacturer": "Ducati"
         },
         {
           "round": 6,
           "grand_prix": "Italian Grand Prix",
           "circuit": "Mugello",
           "date": "30 May 2021",
-          "winner": "Francesco Bagnaia",
-          "winner_manufacturer": "Ducati"
+          "winner": "Fabio Quartararo",
+          "winner_manufacturer": "Yamaha"
         },
         {
           "round": 7,
           "grand_prix": "Catalan Grand Prix",
           "circuit": "Catalunya",
           "date": "6 June 2021",
-          "winner": "Francesco Bagnaia",
-          "winner_manufacturer": "Ducati"
+          "winner": "Miguel Oliveira",
+          "winner_manufacturer": "KTM"
         },
         {
           "round": 8,
@@ -46330,7 +46360,7 @@
           "grand_prix": "Styrian Grand Prix",
           "circuit": "Red Bull Ring",
           "date": "8 August 2021",
-          "winner": "Francesco Bagnaia",
+          "winner": "Jorge Martin",
           "winner_manufacturer": "Ducati"
         },
         {
@@ -46346,15 +46376,15 @@
           "grand_prix": "British Grand Prix",
           "circuit": "Silverstone",
           "date": "29 August 2021",
-          "winner": "Jack Miller",
-          "winner_manufacturer": "Ducati"
+          "winner": "Fabio Quartararo",
+          "winner_manufacturer": "Yamaha"
         },
         {
           "round": 13,
           "grand_prix": "Aragon Grand Prix",
           "circuit": "MotorLand Aragon",
           "date": "12 September 2021",
-          "winner": "Jorge Martin",
+          "winner": "Francesco Bagnaia",
           "winner_manufacturer": "Ducati"
         },
         {
@@ -46362,8 +46392,8 @@
           "grand_prix": "San Marino Grand Prix",
           "circuit": "Misano",
           "date": "19 September 2021",
-          "winner": "Fabio Quartararo",
-          "winner_manufacturer": "Yamaha"
+          "winner": "Francesco Bagnaia",
+          "winner_manufacturer": "Ducati"
         },
         {
           "round": 15,
@@ -46378,16 +46408,16 @@
           "grand_prix": "Emilia Romagna Grand Prix",
           "circuit": "Misano",
           "date": "24 October 2021",
-          "winner": "Jorge Martin",
-          "winner_manufacturer": "Ducati"
+          "winner": "Marc Marquez",
+          "winner_manufacturer": "Honda"
         },
         {
           "round": 17,
           "grand_prix": "Algarve Grand Prix",
           "circuit": "Autodromo Internacional do Algarve",
           "date": "7 November 2021",
-          "winner": "Miguel Oliveira",
-          "winner_manufacturer": "KTM"
+          "winner": "Francesco Bagnaia",
+          "winner_manufacturer": "Ducati"
         },
         {
           "round": 18,
@@ -46408,7 +46438,7 @@
           "name": "Ducati",
           "type": "factory",
           "championship_position": 1,
-          "wins": 15,
+          "wins": 12,
           "riders": [
             {
               "name": "Francesco Bagnaia",
@@ -46446,7 +46476,7 @@
               "name": "Jorge Martin",
               "nationality": "Spain",
               "championship_position": 9,
-              "wins": 2,
+              "wins": 0,
               "points": 152,
               "bike": "Desmosedici GP22"
             },
@@ -46470,7 +46500,7 @@
               "name": "Fabio Di Giannantonio",
               "nationality": "Italy",
               "championship_position": 20,
-              "wins": 1,
+              "wins": 0,
               "points": 24,
               "bike": "Desmosedici GP21"
             },
@@ -46568,13 +46598,13 @@
           "name": "KTM",
           "type": "factory",
           "championship_position": 4,
-          "wins": 1,
+          "wins": 2,
           "riders": [
             {
               "name": "Brad Binder",
               "nationality": "South Africa",
               "championship_position": 6,
-              "wins": 1,
+              "wins": 0,
               "points": 188,
               "bike": "RC16"
             },
@@ -46582,7 +46612,7 @@
               "name": "Miguel Oliveira",
               "nationality": "Portugal",
               "championship_position": 10,
-              "wins": 0,
+              "wins": 2,
               "points": 149,
               "bike": "RC16"
             },
@@ -46608,13 +46638,13 @@
           "name": "Suzuki",
           "type": "factory",
           "championship_position": 5,
-          "wins": 0,
+          "wins": 2,
           "riders": [
             {
               "name": "Alex Rins",
               "nationality": "Spain",
               "championship_position": 7,
-              "wins": 0,
+              "wins": 2,
               "points": 173,
               "bike": "GSX-RR"
             },
@@ -46763,8 +46793,8 @@
           "grand_prix": "French Grand Prix",
           "circuit": "Le Mans",
           "date": "15 May 2022",
-          "winner": "Fabio Quartararo",
-          "winner_manufacturer": "Yamaha"
+          "winner": "Enea Bastianini",
+          "winner_manufacturer": "Ducati"
         },
         {
           "round": 8,
@@ -46787,8 +46817,8 @@
           "grand_prix": "German Grand Prix",
           "circuit": "Sachsenring",
           "date": "19 June 2022",
-          "winner": "Enea Bastianini",
-          "winner_manufacturer": "Ducati"
+          "winner": "Fabio Quartararo",
+          "winner_manufacturer": "Yamaha"
         },
         {
           "round": 11,
@@ -46811,8 +46841,8 @@
           "grand_prix": "Austrian Grand Prix",
           "circuit": "Red Bull Ring",
           "date": "21 August 2022",
-          "winner": "Brad Binder",
-          "winner_manufacturer": "KTM"
+          "winner": "Francesco Bagnaia",
+          "winner_manufacturer": "Ducati"
         },
         {
           "round": 14,
@@ -46827,7 +46857,7 @@
           "grand_prix": "Aragon Grand Prix",
           "circuit": "MotorLand Aragon",
           "date": "18 September 2022",
-          "winner": "Francesco Bagnaia",
+          "winner": "Enea Bastianini",
           "winner_manufacturer": "Ducati"
         },
         {
@@ -46835,7 +46865,7 @@
           "grand_prix": "Japanese Grand Prix",
           "circuit": "Motegi",
           "date": "25 September 2022",
-          "winner": "Francesco Bagnaia",
+          "winner": "Jack Miller",
           "winner_manufacturer": "Ducati"
         },
         {
@@ -46843,23 +46873,23 @@
           "grand_prix": "Thai Grand Prix",
           "circuit": "Chang International Circuit",
           "date": "2 October 2022",
-          "winner": "Jorge Martin",
-          "winner_manufacturer": "Ducati"
+          "winner": "Miguel Oliveira",
+          "winner_manufacturer": "KTM"
         },
         {
           "round": 18,
           "grand_prix": "Australian Grand Prix",
           "circuit": "Phillip Island",
           "date": "16 October 2022",
-          "winner": "Enea Bastianini",
-          "winner_manufacturer": "Ducati"
+          "winner": "Alex Rins",
+          "winner_manufacturer": "Suzuki"
         },
         {
           "round": 19,
           "grand_prix": "Malaysian Grand Prix",
           "circuit": "Sepang",
           "date": "23 October 2022",
-          "winner": "Jorge Martin",
+          "winner": "Francesco Bagnaia",
           "winner_manufacturer": "Ducati"
         },
         {
@@ -46867,8 +46897,8 @@
           "grand_prix": "Valencian Community Grand Prix",
           "circuit": "Valencia",
           "date": "6 November 2022",
-          "winner": "Fabio Di Giannantonio",
-          "winner_manufacturer": "Ducati"
+          "winner": "Alex Rins",
+          "winner_manufacturer": "Suzuki"
         }
       ]
     },
@@ -46881,7 +46911,7 @@
           "name": "Ducati",
           "type": "factory",
           "championship_position": 1,
-          "wins": 19,
+          "wins": 17,
           "riders": [
             {
               "name": "Francesco Bagnaia",
@@ -46895,7 +46925,7 @@
               "name": "Jorge Martin",
               "nationality": "Spain",
               "championship_position": 2,
-              "wins": 6,
+              "wins": 4,
               "points": 428,
               "bike": "Desmosedici GP23"
             },
@@ -46935,7 +46965,7 @@
               "name": "Fabio Di Giannantonio",
               "nationality": "Italy",
               "championship_position": 12,
-              "wins": 0,
+              "wins": 1,
               "points": 151,
               "bike": "Desmosedici GP23"
             },
@@ -46977,13 +47007,13 @@
           "name": "KTM",
           "type": "factory",
           "championship_position": 2,
-          "wins": 1,
+          "wins": 0,
           "riders": [
             {
               "name": "Brad Binder",
               "nationality": "South Africa",
               "championship_position": 4,
-              "wins": 1,
+              "wins": 0,
               "points": 293,
               "bike": "RC16"
             },
@@ -47033,13 +47063,13 @@
           "name": "Aprilia",
           "type": "factory",
           "championship_position": 3,
-          "wins": 0,
+          "wins": 2,
           "riders": [
             {
               "name": "Aleix Espargaro",
               "nationality": "Spain",
               "championship_position": 6,
-              "wins": 0,
+              "wins": 2,
               "points": 206,
               "bike": "RS-GP23"
             },
@@ -47113,7 +47143,7 @@
           "name": "Honda",
           "type": "factory",
           "championship_position": 5,
-          "wins": 0,
+          "wins": 1,
           "riders": [
             {
               "name": "Marc Marquez",
@@ -47135,7 +47165,7 @@
               "name": "Alex Rins",
               "nationality": "Spain",
               "championship_position": 19,
-              "wins": 0,
+              "wins": 1,
               "points": 54,
               "bike": "RC213V"
             },
@@ -47188,7 +47218,7 @@
           "grand_prix": "Argentine Grand Prix",
           "circuit": "Termas de Rio Hondo",
           "date": "2 April 2023",
-          "winner": "Jorge Martin",
+          "winner": "Marco Bezzecchi",
           "winner_manufacturer": "Ducati"
         },
         {
@@ -47228,7 +47258,7 @@
           "grand_prix": "German Grand Prix",
           "circuit": "Sachsenring",
           "date": "18 June 2023",
-          "winner": "Francesco Bagnaia",
+          "winner": "Jorge Martin",
           "winner_manufacturer": "Ducati"
         },
         {
@@ -47244,24 +47274,24 @@
           "grand_prix": "British Grand Prix",
           "circuit": "Silverstone",
           "date": "6 August 2023",
-          "winner": "Jorge Martin",
-          "winner_manufacturer": "Ducati"
+          "winner": "Aleix Espargaro",
+          "winner_manufacturer": "Aprilia"
         },
         {
           "round": 10,
           "grand_prix": "Austrian Grand Prix",
           "circuit": "Red Bull Ring",
           "date": "20 August 2023",
-          "winner": "Brad Binder",
-          "winner_manufacturer": "KTM"
+          "winner": "Francesco Bagnaia",
+          "winner_manufacturer": "Ducati"
         },
         {
           "round": 11,
           "grand_prix": "Catalan Grand Prix",
           "circuit": "Catalunya",
           "date": "3 September 2023",
-          "winner": "Marco Bezzecchi",
-          "winner_manufacturer": "Ducati"
+          "winner": "Aleix Espargaro",
+          "winner_manufacturer": "Aprilia"
         },
         {
           "round": 12,
@@ -47276,7 +47306,7 @@
           "grand_prix": "Indian Grand Prix",
           "circuit": "Buddh International Circuit",
           "date": "24 September 2023",
-          "winner": "Francesco Bagnaia",
+          "winner": "Marco Bezzecchi",
           "winner_manufacturer": "Ducati"
         },
         {
@@ -47292,15 +47322,15 @@
           "grand_prix": "Indonesian Grand Prix",
           "circuit": "Mandalika",
           "date": "15 October 2023",
-          "winner": "Jorge Martin",
+          "winner": "Francesco Bagnaia",
           "winner_manufacturer": "Ducati"
         },
         {
           "round": 16,
           "grand_prix": "Australian Grand Prix",
           "circuit": "Phillip Island",
-          "date": "22 October 2023",
-          "winner": "Jorge Martin",
+          "date": "21 October 2023",
+          "winner": "Johann Zarco",
           "winner_manufacturer": "Ducati"
         },
         {
@@ -47308,7 +47338,7 @@
           "grand_prix": "Thai Grand Prix",
           "circuit": "Chang International Circuit",
           "date": "29 October 2023",
-          "winner": "Francesco Bagnaia",
+          "winner": "Jorge Martin",
           "winner_manufacturer": "Ducati"
         },
         {
@@ -47316,7 +47346,7 @@
           "grand_prix": "Malaysian Grand Prix",
           "circuit": "Sepang",
           "date": "12 November 2023",
-          "winner": "Johann Zarco",
+          "winner": "Enea Bastianini",
           "winner_manufacturer": "Ducati"
         },
         {
@@ -47324,7 +47354,7 @@
           "grand_prix": "Qatar Grand Prix",
           "circuit": "Losail",
           "date": "19 November 2023",
-          "winner": "Jorge Martin",
+          "winner": "Fabio Di Giannantonio",
           "winner_manufacturer": "Ducati"
         },
         {
@@ -47347,13 +47377,13 @@
           "type": "factory",
           "championship_position": 1,
           "championship_points": 722,
-          "wins": 18,
+          "wins": 19,
           "riders": [
             {
               "name": "Jorge Martin",
               "nationality": "Spain",
               "championship_position": 1,
-              "wins": 8,
+              "wins": 3,
               "points": 508,
               "bike": "Desmosedici GP24",
               "team": "Prima Pramac Racing"
@@ -47362,7 +47392,7 @@
               "name": "Francesco Bagnaia",
               "nationality": "Italy",
               "championship_position": 2,
-              "wins": 7,
+              "wins": 11,
               "points": 498,
               "bike": "Desmosedici GP24",
               "team": "Ducati Lenovo Team"
@@ -47446,13 +47476,13 @@
           "type": "factory",
           "championship_position": 2,
           "championship_points": 327,
-          "wins": 1,
+          "wins": 0,
           "riders": [
             {
               "name": "Brad Binder",
               "nationality": "South Africa",
               "championship_position": 5,
-              "wins": 1,
+              "wins": 0,
               "points": 217,
               "bike": "RC16",
               "team": "Red Bull KTM Factory Racing"
@@ -47655,7 +47685,7 @@
           "grand_prix": "Qatar Grand Prix",
           "circuit": "Losail International Circuit",
           "date": "10 March 2024",
-          "winner": "Jorge Martin",
+          "winner": "Francesco Bagnaia",
           "winner_manufacturer": "Ducati"
         },
         {
@@ -47663,7 +47693,7 @@
           "grand_prix": "Portuguese Grand Prix",
           "circuit": "Autodromo Internacional do Algarve",
           "date": "24 March 2024",
-          "winner": "Francesco Bagnaia",
+          "winner": "Jorge Martin",
           "winner_manufacturer": "Ducati"
         },
         {
@@ -47671,15 +47701,15 @@
           "grand_prix": "Americas Grand Prix",
           "circuit": "Circuit of the Americas",
           "date": "14 April 2024",
-          "winner": "Pedro Acosta",
-          "winner_manufacturer": "KTM"
+          "winner": "Maverick Vinales",
+          "winner_manufacturer": "Aprilia"
         },
         {
           "round": 4,
           "grand_prix": "Spanish Grand Prix",
           "circuit": "Jerez-\u00c1ngel Nieto Circuit",
           "date": "28 April 2024",
-          "winner": "Jorge Martin",
+          "winner": "Francesco Bagnaia",
           "winner_manufacturer": "Ducati"
         },
         {
@@ -47719,7 +47749,7 @@
           "grand_prix": "German Grand Prix",
           "circuit": "Sachsenring",
           "date": "7 July 2024",
-          "winner": "Marc Marquez",
+          "winner": "Francesco Bagnaia",
           "winner_manufacturer": "Ducati"
         },
         {
@@ -47727,7 +47757,7 @@
           "grand_prix": "British Grand Prix",
           "circuit": "Silverstone Circuit",
           "date": "4 August 2024",
-          "winner": "Jorge Martin",
+          "winner": "Enea Bastianini",
           "winner_manufacturer": "Ducati"
         },
         {
@@ -47735,7 +47765,7 @@
           "grand_prix": "Austrian Grand Prix",
           "circuit": "Red Bull Ring",
           "date": "18 August 2024",
-          "winner": "Enea Bastianini",
+          "winner": "Francesco Bagnaia",
           "winner_manufacturer": "Ducati"
         },
         {
@@ -47743,7 +47773,7 @@
           "grand_prix": "Aragon Grand Prix",
           "circuit": "MotorLand Aragon",
           "date": "1 September 2024",
-          "winner": "Jorge Martin",
+          "winner": "Marc Marquez",
           "winner_manufacturer": "Ducati"
         },
         {
@@ -47751,7 +47781,7 @@
           "grand_prix": "San Marino Grand Prix",
           "circuit": "Misano World Circuit Marco Simoncelli",
           "date": "8 September 2024",
-          "winner": "Francesco Bagnaia",
+          "winner": "Marc Marquez",
           "winner_manufacturer": "Ducati"
         },
         {
@@ -47759,7 +47789,7 @@
           "grand_prix": "Emilia Romagna Grand Prix",
           "circuit": "Misano World Circuit Marco Simoncelli",
           "date": "22 September 2024",
-          "winner": "Francesco Bagnaia",
+          "winner": "Enea Bastianini",
           "winner_manufacturer": "Ducati"
         },
         {
@@ -47767,7 +47797,7 @@
           "grand_prix": "Indonesian Grand Prix",
           "circuit": "Mandalika Street Circuit",
           "date": "29 September 2024",
-          "winner": "Marc Marquez",
+          "winner": "Jorge Martin",
           "winner_manufacturer": "Ducati"
         },
         {
@@ -47783,7 +47813,7 @@
           "grand_prix": "Australian Grand Prix",
           "circuit": "Phillip Island Grand Prix Circuit",
           "date": "20 October 2024",
-          "winner": "Jorge Martin",
+          "winner": "Marc Marquez",
           "winner_manufacturer": "Ducati"
         },
         {
@@ -47791,7 +47821,7 @@
           "grand_prix": "Thai Grand Prix",
           "circuit": "Chang International Circuit",
           "date": "27 October 2024",
-          "winner": "Jorge Martin",
+          "winner": "Francesco Bagnaia",
           "winner_manufacturer": "Ducati"
         },
         {
@@ -47799,7 +47829,7 @@
           "grand_prix": "Malaysian Grand Prix",
           "circuit": "Sepang International Circuit",
           "date": "3 November 2024",
-          "winner": "Enea Bastianini",
+          "winner": "Francesco Bagnaia",
           "winner_manufacturer": "Ducati"
         },
         {
@@ -47807,7 +47837,7 @@
           "grand_prix": "Solidarity Grand Prix of Barcelona",
           "circuit": "Circuit de Barcelona-Catalunya",
           "date": "17 November 2024",
-          "winner": "Jorge Martin",
+          "winner": "Francesco Bagnaia",
           "winner_manufacturer": "Ducati"
         }
       ]
@@ -47822,13 +47852,13 @@
           "type": "factory",
           "championship_position": 1,
           "championship_points": 768,
-          "wins": 15,
+          "wins": 17,
           "riders": [
             {
               "name": "Marc Marquez",
               "nationality": "Spain",
               "championship_position": 1,
-              "wins": 10,
+              "wins": 11,
               "points": 545,
               "bike": "Desmosedici GP25",
               "team": "Ducati Lenovo Team"
@@ -47866,7 +47896,7 @@
               "championship_position": 7,
               "wins": 0,
               "points": 231,
-              "bike": "Desmosedici GP25",
+              "bike": "Desmosedici GP24",
               "team": "Pertamina Enduro VR46 Racing Team"
             },
             {
@@ -47903,13 +47933,13 @@
           "type": "factory",
           "championship_position": 2,
           "championship_points": 418,
-          "wins": 2,
+          "wins": 4,
           "riders": [
             {
               "name": "Marco Bezzecchi",
               "nationality": "Italy",
               "championship_position": 3,
-              "wins": 2,
+              "wins": 3,
               "points": 353,
               "bike": "RS-GP25",
               "team": "Aprilia Racing"
@@ -47918,7 +47948,7 @@
               "name": "Raul Fernandez",
               "nationality": "Spain",
               "championship_position": 10,
-              "wins": 0,
+              "wins": 1,
               "points": 172,
               "bike": "RS-GP25",
               "team": "Trackhouse MotoGP Team"
@@ -47957,13 +47987,13 @@
           "type": "factory",
           "championship_position": 3,
           "championship_points": 372,
-          "wins": 1,
+          "wins": 0,
           "riders": [
             {
               "name": "Pedro Acosta",
               "nationality": "Spain",
               "championship_position": 4,
-              "wins": 1,
+              "wins": 0,
               "points": 307,
               "bike": "RC16",
               "team": "Red Bull KTM Factory Racing"
@@ -48011,13 +48041,13 @@
           "type": "factory",
           "championship_position": 4,
           "championship_points": 285,
-          "wins": 0,
+          "wins": 1,
           "riders": [
             {
               "name": "Johann Zarco",
               "nationality": "France",
               "championship_position": 12,
-              "wins": 0,
+              "wins": 1,
               "points": 148,
               "bike": "RC213V",
               "team": "Castrol Honda LCR"
@@ -48129,7 +48159,7 @@
           "round": 1,
           "grand_prix": "Thai Grand Prix",
           "circuit": "Chang International Circuit",
-          "date": "28 February 2025",
+          "date": "2 March 2025",
           "winner": "Marc Marquez",
           "winner_manufacturer": "Ducati"
         },
@@ -48137,7 +48167,7 @@
           "round": 2,
           "grand_prix": "Argentine Grand Prix",
           "circuit": "Termas de Rio Hondo",
-          "date": "30 March 2025",
+          "date": "16 March 2025",
           "winner": "Marc Marquez",
           "winner_manufacturer": "Ducati"
         },
@@ -48145,15 +48175,15 @@
           "round": 3,
           "grand_prix": "Americas Grand Prix",
           "circuit": "Circuit of the Americas",
-          "date": "13 April 2025",
-          "winner": "Marc Marquez",
+          "date": "30 March 2025",
+          "winner": "Francesco Bagnaia",
           "winner_manufacturer": "Ducati"
         },
         {
           "round": 4,
           "grand_prix": "Qatar Grand Prix",
           "circuit": "Losail International Circuit",
-          "date": "4 May 2025",
+          "date": "13 April 2025",
           "winner": "Marc Marquez",
           "winner_manufacturer": "Ducati"
         },
@@ -48161,31 +48191,31 @@
           "round": 5,
           "grand_prix": "Spanish Grand Prix",
           "circuit": "Jerez-\u00c1ngel Nieto Circuit",
-          "date": "4 May 2025",
-          "winner": "Maverick Vinales",
-          "winner_manufacturer": "KTM"
+          "date": "27 April 2025",
+          "winner": "Alex Marquez",
+          "winner_manufacturer": "Ducati"
         },
         {
           "round": 6,
           "grand_prix": "French Grand Prix",
           "circuit": "Circuit Bugatti, Le Mans",
-          "date": "18 May 2025",
-          "winner": "Ducati",
-          "winner_manufacturer": "Ducati"
+          "date": "11 May 2025",
+          "winner": "Johann Zarco",
+          "winner_manufacturer": "Honda"
         },
         {
           "round": 7,
           "grand_prix": "British Grand Prix",
           "circuit": "Silverstone Circuit",
-          "date": "1 June 2025",
-          "winner": "Alex Marquez",
-          "winner_manufacturer": "Ducati"
+          "date": "25 May 2025",
+          "winner": "Marco Bezzecchi",
+          "winner_manufacturer": "Aprilia"
         },
         {
           "round": 8,
           "grand_prix": "Aragon Grand Prix",
           "circuit": "MotorLand Aragon",
-          "date": "15 June 2025",
+          "date": "8 June 2025",
           "winner": "Marc Marquez",
           "winner_manufacturer": "Ducati"
         },
@@ -48193,7 +48223,7 @@
           "round": 9,
           "grand_prix": "Italian Grand Prix",
           "circuit": "Autodromo Internazionale del Mugello",
-          "date": "29 June 2025",
+          "date": "22 June 2025",
           "winner": "Marc Marquez",
           "winner_manufacturer": "Ducati"
         },
@@ -48201,7 +48231,7 @@
           "round": 10,
           "grand_prix": "Dutch TT",
           "circuit": "TT Circuit Assen",
-          "date": "28 June 2025",
+          "date": "29 June 2025",
           "winner": "Marc Marquez",
           "winner_manufacturer": "Ducati"
         },
@@ -48217,9 +48247,9 @@
           "round": 12,
           "grand_prix": "Czech Republic Grand Prix",
           "circuit": "Automotodrom Brno",
-          "date": "3 August 2025",
-          "winner": "Marco Bezzecchi",
-          "winner_manufacturer": "Aprilia"
+          "date": "20 July 2025",
+          "winner": "Marc Marquez",
+          "winner_manufacturer": "Ducati"
         },
         {
           "round": 13,
@@ -48233,9 +48263,9 @@
           "round": 14,
           "grand_prix": "Hungarian Grand Prix",
           "circuit": "Balaton Park Circuit",
-          "date": "31 August 2025",
-          "winner": "Pedro Acosta",
-          "winner_manufacturer": "KTM"
+          "date": "24 August 2025",
+          "winner": "Marc Marquez",
+          "winner_manufacturer": "Ducati"
         },
         {
           "round": 15,
@@ -48249,7 +48279,7 @@
           "round": 16,
           "grand_prix": "San Marino Grand Prix",
           "circuit": "Misano World Circuit Marco Simoncelli",
-          "date": "21 September 2025",
+          "date": "14 September 2025",
           "winner": "Marc Marquez",
           "winner_manufacturer": "Ducati"
         },
@@ -48257,49 +48287,577 @@
           "round": 17,
           "grand_prix": "Japanese Grand Prix",
           "circuit": "Twin Ring Motegi",
-          "date": "5 October 2025",
-          "winner": "Fermin Aldeguer",
+          "date": "28 September 2025",
+          "winner": "Francesco Bagnaia",
           "winner_manufacturer": "Ducati"
         },
         {
           "round": 18,
           "grand_prix": "Indonesian Grand Prix",
           "circuit": "Mandalika Street Circuit",
-          "date": "12 October 2025",
-          "winner": "Marco Bezzecchi",
-          "winner_manufacturer": "Aprilia"
+          "date": "5 October 2025",
+          "winner": "Fermin Aldeguer",
+          "winner_manufacturer": "Ducati"
         },
         {
           "round": 19,
           "grand_prix": "Australian Grand Prix",
           "circuit": "Phillip Island Grand Prix Circuit",
           "date": "19 October 2025",
-          "winner": "Alex Marquez",
-          "winner_manufacturer": "Ducati"
+          "winner": "Raul Fernandez",
+          "winner_manufacturer": "Aprilia"
         },
         {
           "round": 20,
           "grand_prix": "Malaysian Grand Prix",
           "circuit": "Sepang International Circuit",
-          "date": "2 November 2025",
-          "winner": "Marc Marquez",
+          "date": "26 October 2025",
+          "winner": "Alex Marquez",
           "winner_manufacturer": "Ducati"
         },
         {
           "round": 21,
           "grand_prix": "Portuguese Grand Prix",
           "circuit": "Autodromo Internacional do Algarve",
-          "date": "16 November 2025",
-          "winner": "Francesco Bagnaia",
-          "winner_manufacturer": "Ducati"
+          "date": "9 November 2025",
+          "winner": "Marco Bezzecchi",
+          "winner_manufacturer": "Aprilia"
         },
         {
           "round": 22,
           "grand_prix": "Valencian Community Grand Prix",
           "circuit": "Circuit Ricardo Tormo",
-          "date": "30 November 2025",
+          "date": "16 November 2025",
+          "winner": "Marco Bezzecchi",
+          "winner_manufacturer": "Aprilia"
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "races": 21,
+      "source": "https://en.wikipedia.org/wiki/2026_MotoGP_World_Championship",
+      "constructors": [
+        {
+          "name": "Aprilia",
+          "type": "factory",
+          "championship_position": 1,
+          "championship_points": 635,
+          "wins": 11,
+          "riders": [
+            {
+              "name": "Marco Bezzecchi",
+              "nationality": "Italy",
+              "championship_position": 2,
+              "wins": 7,
+              "points": 419,
+              "bike": "RS-GP26",
+              "team": "Aprilia Racing"
+            },
+            {
+              "name": "Jorge Martin",
+              "nationality": "Spain",
+              "championship_position": 3,
+              "wins": 1,
+              "points": 416,
+              "bike": "RS-GP26",
+              "team": "Aprilia Racing"
+            },
+            {
+              "name": "Ai Ogura",
+              "nationality": "Japan",
+              "championship_position": 5,
+              "wins": 1,
+              "points": 325,
+              "bike": "RS-GP26",
+              "team": "SuperFile Trackhouse MotoGP Team"
+            },
+            {
+              "name": "Raul Fernandez",
+              "nationality": "Spain",
+              "championship_position": 7,
+              "wins": 2,
+              "points": 308,
+              "bike": "RS-GP26",
+              "team": "SuperFile Trackhouse MotoGP Team"
+            },
+            {
+              "name": "Lorenzo Savadori",
+              "nationality": "Italy",
+              "championship_position": 31,
+              "wins": 0,
+              "points": 0,
+              "bike": "RS-GP26",
+              "team": "Aprilia Racing / SuperFile Trackhouse MotoGP Team"
+            }
+          ]
+        },
+        {
+          "name": "Ducati",
+          "type": "factory",
+          "championship_position": 2,
+          "championship_points": 614,
+          "wins": 9,
+          "riders": [
+            {
+              "name": "Marc Marquez",
+              "nationality": "Spain",
+              "championship_position": 1,
+              "wins": 7,
+              "points": 459,
+              "bike": "Desmosedici GP26",
+              "team": "Ducati Lenovo Team"
+            },
+            {
+              "name": "Fabio Di Giannantonio",
+              "nationality": "Italy",
+              "championship_position": 6,
+              "wins": 1,
+              "points": 310,
+              "bike": "Desmosedici GP26",
+              "team": "Pertamina Enduro VR46 Racing Team"
+            },
+            {
+              "name": "Alex Marquez",
+              "nationality": "Spain",
+              "championship_position": 8,
+              "wins": 1,
+              "points": 208,
+              "bike": "Desmosedici GP26",
+              "team": "BK8 Gresini Racing MotoGP"
+            },
+            {
+              "name": "Francesco Bagnaia",
+              "nationality": "Italy",
+              "championship_position": 9,
+              "wins": 0,
+              "points": 173,
+              "bike": "Desmosedici GP26",
+              "team": "Ducati Lenovo Team"
+            },
+            {
+              "name": "Fermin Aldeguer",
+              "nationality": "Spain",
+              "championship_position": 11,
+              "wins": 0,
+              "points": 148,
+              "bike": "Desmosedici GP25",
+              "team": "BK8 Gresini Racing MotoGP"
+            },
+            {
+              "name": "Franco Morbidelli",
+              "nationality": "Italy",
+              "championship_position": 16,
+              "wins": 0,
+              "points": 71,
+              "bike": "Desmosedici GP25",
+              "team": "Pertamina Enduro VR46 Racing Team"
+            },
+            {
+              "name": "Iker Lecuona",
+              "nationality": "Spain",
+              "championship_position": 21,
+              "wins": 0,
+              "points": 25,
+              "bike": "Desmosedici GP26 / Desmosedici GP25",
+              "team": "BK8 Gresini Racing MotoGP / Ducati Lenovo Team"
+            },
+            {
+              "name": "Michele Pirro",
+              "nationality": "Italy",
+              "championship_position": 32,
+              "wins": 0,
+              "points": 0,
+              "bike": "Desmosedici GP25 / Desmosedici GP26",
+              "team": "BK8 Gresini Racing MotoGP"
+            }
+          ]
+        },
+        {
+          "name": "KTM",
+          "type": "factory",
+          "championship_position": 3,
+          "championship_points": 401,
+          "wins": 1,
+          "riders": [
+            {
+              "name": "Pedro Acosta",
+              "nationality": "Spain",
+              "championship_position": 4,
+              "wins": 1,
+              "points": 334,
+              "bike": "RC16",
+              "team": "Red Bull KTM Factory Racing"
+            },
+            {
+              "name": "Enea Bastianini",
+              "nationality": "Italy",
+              "championship_position": 10,
+              "wins": 0,
+              "points": 167,
+              "bike": "RC16",
+              "team": "Red Bull KTM Tech3"
+            },
+            {
+              "name": "Brad Binder",
+              "nationality": "South Africa",
+              "championship_position": 12,
+              "wins": 0,
+              "points": 129,
+              "bike": "RC16",
+              "team": "Red Bull KTM Factory Racing"
+            },
+            {
+              "name": "Maverick Vinales",
+              "nationality": "Spain",
+              "championship_position": 23,
+              "wins": 0,
+              "points": 17,
+              "bike": "RC16",
+              "team": "Red Bull KTM Tech3"
+            },
+            {
+              "name": "Pol Espargaro",
+              "nationality": "Spain",
+              "championship_position": 24,
+              "wins": 0,
+              "points": 11,
+              "bike": "RC16",
+              "team": "Red Bull KTM Tech3"
+            },
+            {
+              "name": "Jonas Folger",
+              "nationality": "Germany",
+              "championship_position": 30,
+              "wins": 0,
+              "points": 0,
+              "bike": "RC16",
+              "team": "Red Bull KTM Tech3"
+            }
+          ]
+        },
+        {
+          "name": "Honda",
+          "type": "factory",
+          "championship_position": 4,
+          "championship_points": 203,
+          "wins": 0,
+          "riders": [
+            {
+              "name": "Luca Marini",
+              "nationality": "Italy",
+              "championship_position": 13,
+              "wins": 0,
+              "points": 125,
+              "bike": "RC213V",
+              "team": "Honda HRC Castrol"
+            },
+            {
+              "name": "Diogo Moreira",
+              "nationality": "Brazil",
+              "championship_position": 15,
+              "wins": 0,
+              "points": 82,
+              "bike": "RC213V",
+              "team": "Pro Honda LCR"
+            },
+            {
+              "name": "Johann Zarco",
+              "nationality": "France",
+              "championship_position": 17,
+              "wins": 0,
+              "points": 66,
+              "bike": "RC213V",
+              "team": "Castrol Honda LCR"
+            },
+            {
+              "name": "Joan Mir",
+              "nationality": "Spain",
+              "championship_position": 18,
+              "wins": 0,
+              "points": 39,
+              "bike": "RC213V",
+              "team": "Honda HRC Castrol"
+            },
+            {
+              "name": "Somkiat Chantra",
+              "nationality": "Thailand",
+              "championship_position": 26,
+              "wins": 0,
+              "points": 3,
+              "bike": "RC213V",
+              "team": "Honda HRC Castrol"
+            },
+            {
+              "name": "Takaaki Nakagami",
+              "nationality": "Japan",
+              "championship_position": 27,
+              "wins": 0,
+              "points": 3,
+              "bike": "RC213V",
+              "team": "Honda HRC Castrol / Honda HRC"
+            },
+            {
+              "name": "Jake Dixon",
+              "nationality": "United Kingdom",
+              "championship_position": 28,
+              "wins": 0,
+              "points": 2,
+              "bike": "RC213V",
+              "team": "Honda HRC Castrol"
+            },
+            {
+              "name": "Cal Crutchlow",
+              "nationality": "United Kingdom",
+              "championship_position": 29,
+              "wins": 0,
+              "points": 0,
+              "bike": "RC213V",
+              "team": "Castrol Honda LCR"
+            },
+            {
+              "name": "Aleix Espargaro",
+              "nationality": "Spain",
+              "championship_position": 33,
+              "wins": 0,
+              "points": 0,
+              "bike": "RC213V",
+              "team": "Honda HRC Castrol"
+            }
+          ]
+        },
+        {
+          "name": "Yamaha",
+          "type": "factory",
+          "championship_position": 5,
+          "championship_points": 113,
+          "wins": 0,
+          "riders": [
+            {
+              "name": "Fabio Quartararo",
+              "nationality": "France",
+              "championship_position": 14,
+              "wins": 0,
+              "points": 87,
+              "bike": "YZR-M1",
+              "team": "Monster Energy Yamaha MotoGP Team"
+            },
+            {
+              "name": "Jack Miller",
+              "nationality": "Australia",
+              "championship_position": 19,
+              "wins": 0,
+              "points": 34,
+              "bike": "YZR-M1",
+              "team": "Prima Pramac Yamaha MotoGP"
+            },
+            {
+              "name": "Alex Rins",
+              "nationality": "Spain",
+              "championship_position": 20,
+              "wins": 0,
+              "points": 31,
+              "bike": "YZR-M1",
+              "team": "Monster Energy Yamaha MotoGP Team"
+            },
+            {
+              "name": "Toprak Razgatlioglu",
+              "nationality": "Turkey",
+              "championship_position": 22,
+              "wins": 0,
+              "points": 18,
+              "bike": "YZR-M1",
+              "team": "Prima Pramac Yamaha MotoGP"
+            },
+            {
+              "name": "Augusto Fernandez",
+              "nationality": "Spain",
+              "championship_position": 25,
+              "wins": 0,
+              "points": 6,
+              "bike": "YZR-M1",
+              "team": "Yamaha Factory Racing / Prima Pramac Yamaha MotoGP"
+            }
+          ]
+        }
+      ],
+      "race_results": [
+        {
+          "round": 1,
+          "grand_prix": "Thailand Grand Prix",
+          "circuit": "Buriram International Circuit",
+          "date": "1 March 2026",
+          "winner": "Marco Bezzecchi",
+          "winner_manufacturer": "Aprilia"
+        },
+        {
+          "round": 2,
+          "grand_prix": "Brazilian Grand Prix",
+          "circuit": "Aut\u00f3dromo Internacional Ayrton Senna",
+          "date": "22 March 2026",
+          "winner": "Marco Bezzecchi",
+          "winner_manufacturer": "Aprilia"
+        },
+        {
+          "round": 3,
+          "grand_prix": "United States Grand Prix",
+          "circuit": "Circuit of the Americas",
+          "date": "29 March 2026",
+          "winner": "Marco Bezzecchi",
+          "winner_manufacturer": "Aprilia"
+        },
+        {
+          "round": 4,
+          "grand_prix": "Spanish Grand Prix",
+          "circuit": "Circuito de Jerez",
+          "date": "26 April 2026",
+          "winner": "Alex Marquez",
+          "winner_manufacturer": "Ducati"
+        },
+        {
+          "round": 5,
+          "grand_prix": "French Grand Prix",
+          "circuit": "Bugatti Circuit",
+          "date": "10 May 2026",
+          "winner": "Jorge Martin",
+          "winner_manufacturer": "Aprilia"
+        },
+        {
+          "round": 6,
+          "grand_prix": "Catalan Grand Prix",
+          "circuit": "Circuit de Barcelona-Catalunya",
+          "date": "17 May 2026",
+          "winner": "Fabio Di Giannantonio",
+          "winner_manufacturer": "Ducati"
+        },
+        {
+          "round": 7,
+          "grand_prix": "Italian Grand Prix",
+          "circuit": "Mugello Circuit",
+          "date": "31 May 2026",
+          "winner": "Marco Bezzecchi",
+          "winner_manufacturer": "Aprilia"
+        },
+        {
+          "round": 8,
+          "grand_prix": "Hungarian Grand Prix",
+          "circuit": "Balaton Park Circuit",
+          "date": "7 June 2026",
           "winner": "Marc Marquez",
           "winner_manufacturer": "Ducati"
+        },
+        {
+          "round": 9,
+          "grand_prix": "Czech Grand Prix",
+          "circuit": "Brno Circuit",
+          "date": "21 June 2026",
+          "winner": "Marc Marquez",
+          "winner_manufacturer": "Ducati"
+        },
+        {
+          "round": 10,
+          "grand_prix": "Dutch TT",
+          "circuit": "TT Circuit Assen",
+          "date": "28 June 2026",
+          "winner": "Ai Ogura",
+          "winner_manufacturer": "Aprilia"
+        },
+        {
+          "round": 11,
+          "grand_prix": "German Grand Prix",
+          "circuit": "Sachsenring",
+          "date": "12 July 2026",
+          "winner": "Marc Marquez",
+          "winner_manufacturer": "Ducati"
+        },
+        {
+          "round": 12,
+          "grand_prix": "British Grand Prix",
+          "circuit": "Silverstone Circuit",
+          "date": "9 August 2026",
+          "winner": "Raul Fernandez",
+          "winner_manufacturer": "Aprilia"
+        },
+        {
+          "round": 13,
+          "grand_prix": "Aragon Grand Prix",
+          "circuit": "MotorLand Arag\u00f3n",
+          "date": "30 August 2026",
+          "winner": "Marc Marquez",
+          "winner_manufacturer": "Ducati"
+        },
+        {
+          "round": 14,
+          "grand_prix": "San Marino and Rimini Riviera Grand Prix",
+          "circuit": "Misano World Circuit",
+          "date": "13 September 2026",
+          "winner": "Marc Marquez",
+          "winner_manufacturer": "Ducati"
+        },
+        {
+          "round": 15,
+          "grand_prix": "Austrian Grand Prix",
+          "circuit": "Red Bull Ring",
+          "date": "20 September 2026",
+          "winner": "Pedro Acosta",
+          "winner_manufacturer": "KTM"
+        },
+        {
+          "round": 16,
+          "grand_prix": "Japanese Grand Prix",
+          "circuit": "Motegi Circuit",
+          "date": "4 October 2026",
+          "winner": "Marc Marquez",
+          "winner_manufacturer": "Ducati"
+        },
+        {
+          "round": 17,
+          "grand_prix": "Indonesian Grand Prix",
+          "circuit": "Mandalika International Street Circuit",
+          "date": "11 October 2026",
+          "winner": "Marco Bezzecchi",
+          "winner_manufacturer": "Aprilia"
+        },
+        {
+          "round": 18,
+          "grand_prix": "Australian Grand Prix",
+          "circuit": "Phillip Island Grand Prix Circuit",
+          "date": "25 October 2026",
+          "winner": null,
+          "winner_manufacturer": null,
+          "note": "Race cancelled due to weather (low visibility grounded the medical helicopter); sprint held"
+        },
+        {
+          "round": 19,
+          "grand_prix": "Malaysian Grand Prix",
+          "circuit": "Sepang International Circuit",
+          "date": "1 November 2026",
+          "winner": "Marc Marquez",
+          "winner_manufacturer": "Ducati"
+        },
+        {
+          "round": 20,
+          "grand_prix": "Qatar Grand Prix",
+          "circuit": "Lusail International Circuit",
+          "date": "8 November 2026",
+          "winner": "Marco Bezzecchi",
+          "winner_manufacturer": "Aprilia"
+        },
+        {
+          "round": 21,
+          "grand_prix": "Portuguese Grand Prix",
+          "circuit": "Algarve International Circuit",
+          "date": "{{nowrap|22 November 2026",
+          "winner": "Marco Bezzecchi",
+          "winner_manufacturer": "Aprilia"
+        },
+        {
+          "round": 22,
+          "grand_prix": "Valencian Grand Prix",
+          "circuit": "Circuit Ricardo Tormo",
+          "date": "29 November 2026",
+          "winner": "Raul Fernandez",
+          "winner_manufacturer": "Aprilia"
         }
       ]
     }

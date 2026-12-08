@@ -132,7 +132,11 @@ export function getWinsByNation1949_1957() {
       if (nat in buckets) buckets[nat] += w
       else buckets.Other += w
     }
-    return { year: s.year, ...buckets }
+    // Constructors' champion and the bucket it falls in (for the "Title winner" view).
+    const champion = (s.constructors || []).find((c) => c.championship_position === 1)?.name ?? null
+    const champNat = champion ? getNationality(champion) : null
+    const championKey = champion ? (champNat in buckets ? champNat : 'Other') : null
+    return { year: s.year, ...buckets, champion, championKey }
   })
 }
 
@@ -169,6 +173,8 @@ export function getAllConstructorWinsPerSeason1958_1973() {
         row[c.name] = w
       }
     }
+    // Constructors' champion (not a constructor-name key, so it never joins the stack).
+    row.champion = (s.constructors || []).find((c) => c.championship_position === 1)?.name ?? null
     return row
   })
   return { data: rows, constructorNames: Array.from(names) }
@@ -194,10 +200,14 @@ export function getMVvsOthers1958_1967() {
 const JAPANESE_NAMES = ['Honda', 'Yamaha', 'Suzuki', 'Kawasaki']
 
 /**
- * 500cc two-stroke in premier class: Japanese factories from 1974. Four-stroke: everyone else + pre-1974.
+ * Premier-class engine type by constructor. Yamaha, Suzuki, Kawasaki and König won only on two-strokes
+ * (first two-stroke 500cc win: Suzuki, 1971 Ulster GP). Honda raced four-strokes (RC181 1966–67, NR500
+ * 1979–81) until the NS500 two-stroke in 1982. Everyone else (MV Agusta, Norton, Linto…) is four-stroke.
  */
+const TWO_STROKE_MAKERS = ['Yamaha', 'Suzuki', 'Kawasaki', 'König']
 function isTwoStroke(constructorName, year) {
-  if (year >= 1974 && JAPANESE_NAMES.includes(constructorName)) return true
+  if (TWO_STROKE_MAKERS.includes(constructorName)) return true
+  if (constructorName === 'Honda') return year >= 1982 && year <= 2001
   return false
 }
 
@@ -230,6 +240,8 @@ export function getJapaneseConstructorWinsPerSeason1974_2001() {
       const w = c.wins || 0
       if (w > 0 && JAPANESE_NAMES.includes(c.name)) row[c.name] = w
     }
+    // Constructors' champion (kept off the stack keys; used for the "Title winner" view).
+    row.champion = (s.constructors || []).find((c) => c.championship_position === 1)?.name ?? null
     return row
   })
   return { data, names: JAPANESE_NAMES }
@@ -252,7 +264,8 @@ export function getMotoGPConstructorWinsPerSeason2002() {
         constructorNames.add(c.name)
       }
     }
-    return { year: s.year, constructors }
+    const champion = (s.constructors || []).find((c) => c.championship_position === 1)?.name ?? null
+    return { year: s.year, constructors, champion }
   })
   return { data, constructorNames: Array.from(constructorNames) }
 }
@@ -276,7 +289,9 @@ export function getConstructorWinsSharePerSeason2015() {
     for (const [name, w] of Object.entries(wins)) {
       shares[name] = total > 0 ? w / total : 0
     }
-    return { year: s.year, shares, total }
+    // Constructors' champion (not necessarily the most race wins, e.g. 2020).
+    const champion = (s.constructors || []).find((c) => c.championship_position === 1)?.name ?? null
+    return { year: s.year, shares, total, champion }
   })
   return data
 }

@@ -1,13 +1,32 @@
 <script>
+  /**
+   * The explorer's season timeline: the story's title ribbon with a brush over it. One cell per
+   * season in two rows: the top row is the constructors' champion, the bottom row the bike the
+   * riders' champion rode. Where the two differ the titles split, and a mark under the cell
+   * says so. The brush snaps to whole seasons, so a single season can be selected; a click on
+   * a cell selects that season alone.
+   */
   import { onMount, onDestroy } from 'svelte'
   import * as d3 from 'd3'
-  import textures from 'textures'
-  import { yearMin, yearMax, timelinePlay, timeRangeResetTrigger } from '../stores/ui.js'
+  import { yearMin, yearMax, timelinePlay, timelineDragging, timeRangeResetTrigger, explorerFocus, explorerPreset, showTooltip, hideTooltip } from '../stores/ui.js'
+  import { getRiderPath } from '../../data/riderPaths.js'
   import { MIN_YEAR, CURRENT_YEAR } from '../../data/index.js'
+  import { CHAPTER_MARKERS } from '../../data/storyChapters.js'
+  import { championSeasons, championSeasonByYear, splitSeasons } from '../../data/championSeasons.js'
+  import { presetById } from '../../data/explorerPresets.js'
+  import { OTHER_COLOR } from '../../data/constructorColors.js'
 
-  const MIN_SPAN = 2
-  const margin = { top: 8, right: 8, bottom: 8, left: 8 }
-  const height = 40
+  const MIN_SPAN = 1
+  const margin = { top: 6, right: 8, bottom: 4, left: 8 }
+  const ROW_H = 9
+  const ROW_GAP = 3
+  const ROWS_H = ROW_H * 2 + ROW_GAP
+  const MARK_Y = ROWS_H + 3
+  const LABEL_Y = ROWS_H + 18
+  const height = margin.top + LABEL_Y + margin.bottom
+  /** Year labels on the axis: every decade. */
+  const DECADES = d3.range(Math.ceil(MIN_YEAR / 10) * 10, CURRENT_YEAR + 1, 10)
+  const SEASON_COUNT = CURRENT_YEAR - MIN_YEAR + 1
 
   let container
   let svg
@@ -17,63 +36,130 @@
   let isBrushing = false
   let syncingFromDomain = false
   let lastSyncedDomain = null
+  /** Below this width the chapter markers show only their year, and the key shortens. */
+  const MARKER_LABEL_MIN_WIDTH = 500
+  let compactMarkers = $state(false)
 
-  const extentX = $derived([MIN_YEAR, CURRENT_YEAR])
+  /** Left edge of a season's cell (the scale runs to the end of the last season). */
+  const scaleFor = (innerWidth) => d3.scaleLinear().domain([MIN_YEAR, CURRENT_YEAR + 1]).range([0, innerWidth])
+
+  /** Marker label position: same x as the brush scale, as CSS (the row spans the brush's width). */
+  function markerLeft(m) {
+    const frac = (m.edge - MIN_YEAR) / (CURRENT_YEAR + 1 - MIN_YEAR)
+    return `calc(${margin.left}px + ${frac} * (100% - ${margin.left + margin.right}px))`
+  }
 
   const yMin = $derived($yearMin ?? MIN_YEAR)
   const yMax = $derived($yearMax ?? CURRENT_YEAR)
+
+  /**
+   * Dragging: the brush, its grips, the dimming and the year boxes follow the pointer every frame,
+   * but the seasons reach the stores (and so the graph, which rebuilds its network for each range)
+   * at most this often. Committing every frame made a wide range stutter: each season crossed
+   * cost a rebuild. The release always commits the final range.
+   */
+  const COMMIT_EVERY_MS = 90
+  let dragYears = $state(null)
+  let lastCommitAt = 0
+  let commitTimer = null
+  let pendingYears = null
+  function commitYears(years) {
+    pendingYears = null
+    if (commitTimer != null) clearTimeout(commitTimer)
+    commitTimer = null
+    lastCommitAt = performance.now()
+    yearMin.set(years[0])
+    yearMax.set(years[1])
+  }
+  function queueCommit(years) {
+    pendingYears = years
+    const wait = COMMIT_EVERY_MS - (performance.now() - lastCommitAt)
+    if (wait <= 0) commitYears(years)
+    else if (commitTimer == null) {
+      commitTimer = setTimeout(() => {
+        commitTimer = null
+        if (pendingYears) commitYears(pendingYears)
+      }, wait)
+    }
+  }
+  function cancelCommit() {
+    pendingYears = null
+    if (commitTimer != null) clearTimeout(commitTimer)
+    commitTimer = null
+  }
+  /** The year boxes show the range being dragged, ahead of the graph. */
+  const shownMin = $derived(dragYears ? dragYears[0] : yMin)
+  const shownMax = $derived(dragYears ? dragYears[1] : yMax)
   const currentDomain = $derived([yMin, yMax])
   const isFullRange = $derived(yMin === MIN_YEAR && yMax === CURRENT_YEAR)
+  /** The champion's-bike question marks the split seasons more strongly. */
+  const markSplits = $derived(!!($explorerPreset && presetById.get($explorerPreset)?.markSplits))
 
   // Playback: step through selected range year by year
   let isPlaying = $state(false)
   let playbackIntervalId = null
-  const playbackSpeedMs = 600
+  /** Play steps one season at a time; a short range plays slower so it still reads (ms per season). */
+  const PLAY_STEP_MIN_MS = 550
+  const PLAY_STEP_MAX_MS = 1400
+  const PLAY_TARGET_MS = 9000
+  /** A selected rider's career plays as a story: slower, so each season can be read. */
+  const PLAY_STORY_STEP_MS = 1600
 
   function getWidth() {
     return container?.clientWidth ?? 0
   }
+  /**
+   * Width the cells were last drawn at. The brush, grips and play head always use this, never a
+   * fresh measurement, so a selection can't drift off its cells if the container's width moves
+   * between redraws (a page scrollbar coming and going did exactly that: 2026 alone sat a third
+   * of a cell to the left of its cell).
+   */
+  let drawnWidth = 0
+  function innerW() {
+    return Math.max(0, (drawnWidth || getWidth()) - margin.left - margin.right)
+  }
 
-  /** Snap pixel selection to integer years; ensure min span. Returns [minYear, maxYear]. */
+  const clampYear = (y) => Math.max(MIN_YEAR, Math.min(CURRENT_YEAR, y))
+
+  /** Pixel selection -> whole seasons [minYear, maxYear]; at least MIN_SPAN seasons. */
   function snapPixelsToYears(xScale, x0, x1) {
-    const yr0 = Math.round(xScale.invert(Math.min(x0, x1)))
-    const yr1 = Math.round(xScale.invert(Math.max(x0, x1)))
-    let minY = Math.max(MIN_YEAR, Math.min(yr0, yr1))
-    let maxY = Math.min(CURRENT_YEAR, Math.max(yr0, yr1))
-    if (minY > maxY) [minY, maxY] = [maxY, minY]
-    const span = maxY - minY + 1
-    if (span < MIN_SPAN) {
-      if (minY === MIN_YEAR) maxY = Math.min(CURRENT_YEAR, minY + MIN_SPAN - 1)
-      else if (maxY === CURRENT_YEAR) minY = Math.max(MIN_YEAR, maxY - MIN_SPAN + 1)
-      else maxY = minY + MIN_SPAN - 1
+    let minY = clampYear(Math.round(xScale.invert(Math.min(x0, x1))))
+    let maxY = clampYear(Math.round(xScale.invert(Math.max(x0, x1))) - 1)
+    if (maxY - minY + 1 < MIN_SPAN) {
+      if (minY + MIN_SPAN - 1 <= CURRENT_YEAR) maxY = minY + MIN_SPAN - 1
+      else minY = maxY - MIN_SPAN + 1
     }
     return [minY, maxY]
   }
 
-  /** Snap pixel selection to year boundaries; returns [xMin, xMax] in pixel space. */
-  function snapSelectionToYearPixels(xScale, x0, x1) {
-    const [minY, maxY] = snapPixelsToYears(xScale, x0, x1)
-    return [xScale(minY), xScale(maxY)]
+  /** Seasons -> pixel selection covering their cells. */
+  const yearsToPixels = (xScale, [minY, maxY]) => [xScale(minY), xScale(maxY + 1)]
+
+  function tooltipHtml(s) {
+    const r = s.rider
+    const rider = r ? `<br/>Riders' champion: ${r.name}, ${r.constructorName}` : ''
+    const split = s.split ? "<br/>The champion's bike did not win the constructors' title" : ''
+    return `<strong>${s.year}</strong><br/>Constructors' title: ${s.name}${rider}${split}`
   }
 
-  function emitBrushUpdate(xScale, selection) {
-    if (selection == null || typeof selection[0] !== 'number' || typeof selection[1] !== 'number') return
-    const [x0, x1] = selection
-    if (x0 === x1) return
-    const [minY, maxY] = snapPixelsToYears(xScale, x0, x1)
-    lastSyncedDomain = [minY, maxY]
-    yearMin.set(minY)
-    yearMax.set(maxY)
+  /** Cells outside the selected seasons dim, as in the story's ribbon. */
+  function dimOutside(minY, maxY) {
+    if (!svg) return
+    svg.selectAll('.season').classed('out', (d) => d.year < minY || d.year > maxY)
+    // One season picked: it stays bright even where the split seasons are picked out.
+    svg.classed('solo', minY === maxY)
   }
 
-  function initChart() {
+  function drawChart() {
     if (!container) return
     const width = getWidth()
-    const innerWidth = Math.max(0, width - margin.left - margin.right)
-    const innerHeight = Math.max(0, height - margin.top - margin.bottom)
-    const midY = innerHeight / 2
-
-    const xScale = d3.scaleLinear().domain(extentX).range([0, innerWidth])
+    if (!width) return
+    svg?.remove()
+    drawnWidth = width
+    const innerWidth = innerW()
+    const xScale = scaleFor(innerWidth)
+    const cellW = innerWidth / SEASON_COUNT
+    const gap = cellW > 6 ? 1.5 : cellW > 3.5 ? 1 : 0.5
 
     const svgSel = d3
       .select(container)
@@ -82,173 +168,225 @@
       .attr('height', height)
       .attr('viewBox', [0, 0, width, height])
       .attr('class', 'brush-svg')
+      .classed('mark-splits', markSplits)
+      .attr('role', 'img')
+      .attr(
+        'aria-label',
+        `Every season, ${MIN_YEAR}–${CURRENT_YEAR}: top row the constructors' champion, bottom row the riders' champion's bike. They split in ${splitSeasons.length} seasons.`
+      )
 
     const g = svgSel.append('g').attr('transform', `translate(${margin.left},${margin.top})`)
 
-    g.append('rect')
-      .attr('class', 'overview-bg')
-      .attr('width', innerWidth)
-      .attr('height', innerHeight)
-      .attr('x', 0)
-      .attr('y', 0)
-
-    const defs = svgSel.append('defs')
-    defs
-      .append('clipPath')
-      .attr('id', 'brush-selection-clip')
+    // Season cells: two rows, then the split marks under them.
+    const seasons = g
+      .append('g')
+      .attr('class', 'seasons')
+      .selectAll('g.season')
+      .data(championSeasons, (d) => d.year)
+      .join('g')
+      .attr('class', 'season')
+      .classed('split', (d) => d.split)
+      .attr('transform', (d) => `translate(${xScale(d.year) + gap / 2},0)`)
+    const w = Math.max(0.5, cellW - gap)
+    seasons.append('rect').attr('class', 'cell cell-title').attr('y', 0).attr('width', w).attr('height', ROW_H).attr('rx', 1).attr('fill', (d) => d.color)
+    seasons
       .append('rect')
-      .attr('class', 'selection-clip-rect')
-      .attr('x', 0)
-      .attr('y', -10)
-      .attr('width', 0)
-      .attr('height', innerHeight + 20)
-    const brushSelectionTexture = textures
-      .lines()
-      .size(4)
-      .strokeWidth(1)
-      .background('rgba(255,255,255,0.4)')
-      .stroke('rgba(255,255,255,0.5)')
-      .id('brush-selection-texture')
-    defs.call(brushSelectionTexture)
+      .attr('class', 'cell cell-rider')
+      .attr('y', ROW_H + ROW_GAP)
+      .attr('width', w)
+      .attr('height', ROW_H)
+      .attr('rx', 1)
+      .attr('fill', (d) => d.rider?.color ?? OTHER_COLOR)
+    seasons
+      .filter((d) => d.split)
+      .append('rect')
+      .attr('class', 'split-mark')
+      .attr('x', Math.max(0, w / 2 - 1.5))
+      .attr('y', MARK_Y)
+      .attr('width', Math.min(3, w))
+      .attr('height', 3)
+    // The champion's-bike question: a bar under the whole cell instead of the dot.
+    seasons
+      .filter((d) => d.split)
+      .append('rect')
+      .attr('class', 'split-bar')
+      .attr('y', MARK_Y - 0.5)
+      .attr('width', w)
+      .attr('height', 3)
+      .attr('rx', 1)
 
-    // X-axis in the middle of the chart
-    const xAxisG = g.append('g')
-      .attr('class', 'x-axis')
-      .attr('transform', `translate(0,${midY})`)
-    xAxisG.call(
-      d3.axisBottom(xScale)
-        .ticks(Math.min(10, CURRENT_YEAR - MIN_YEAR + 1))
-        .tickSize(0)
-        .tickSizeOuter(0)
-        .tickFormat(d3.format('d'))
-    )
-    xAxisG.selectAll('.tick text').attr('y', -3)
-    xAxisG.selectAll('.tick').each(function () {
-      const text = d3.select(this).select('text')
-      if (text.empty()) return
-      const bbox = text.node().getBBox()
-      d3.select(this).insert('rect', 'text')
-        .attr('class', 'tick-text-bg')
-        .attr('x', bbox.x - 1)
-        .attr('y', bbox.y)
-        .attr('width', bbox.width + 2)
-        .attr('height', bbox.height)
-    })
+    // Decade labels under the cells, centred on their season.
+    g.append('g')
+      .attr('class', 'year-labels')
+      .selectAll('text')
+      .data(DECADES)
+      .join('text')
+      .attr('x', (y) => xScale(y + 0.5))
+      .attr('y', LABEL_Y)
+      .attr('text-anchor', 'middle')
+      .text((y) => y)
+
+    // Chapter turning points: a dashed line on the edge between two seasons.
+    g.append('g')
+      .attr('class', 'chapter-marker-lines')
+      .attr('pointer-events', 'none')
+      .selectAll('line')
+      .data(CHAPTER_MARKERS, (d) => d.year)
+      .join('line')
+      .attr('x1', (d) => xScale(d.edge))
+      .attr('x2', (d) => xScale(d.edge))
+      .attr('y1', -4)
+      .attr('y2', ROWS_H + 4)
 
     const brushG = g.append('g').attr('class', 'brush')
+    const brushExtent = [[0, -4], [innerWidth, ROWS_H + 6]]
+    /** Pointer x within the brush, for mouse and touch events alike (NaN if unknown). */
+    const pointerX = (e) => {
+      const p = e?.changedTouches?.[0] ?? e
+      return p && Number.isFinite(p.clientX) ? d3.pointer(p, brushG.node())[0] : NaN
+    }
+    // Where a gesture started: a press and release in the same place (not on a handle) is a
+    // click, which selects that season alone, inside the selection as well as outside it.
+    let pressX = NaN
+    let pressOnHandle = false
 
+    /** Season the hover card shows; it is only rebuilt when the pointer reaches another season. */
+    let tipYear = null
     brush = d3
       .brushX()
-      .extent([
-        [0, 0],
-        [innerWidth, innerHeight]
-      ])
+      .extent(brushExtent)
       .handleSize(14)
-      .on('start', () => { isBrushing = true })
+      .on('start', (event) => {
+        if (event.sourceEvent) {
+          isBrushing = true
+          timelineDragging.set(true)
+          hideTooltip()
+          tipYear = null
+          pressX = pointerX(event.sourceEvent)
+          pressOnHandle = !!event.sourceEvent.target?.classList?.contains('handle')
+        }
+      })
       .on('brush', (event) => {
-        if (syncingFromDomain) return
+        if (syncingFromDomain || !event.sourceEvent) return
         const sel = event.selection
         if (rafId != null) cancelAnimationFrame(rafId)
         rafId = requestAnimationFrame(() => {
           rafId = null
-          const w = getWidth()
-          const innerW = Math.max(0, w - margin.left - margin.right)
-          const xScaleLocal = d3.scaleLinear().domain(extentX).range([0, innerW])
-          if (sel != null && typeof sel[0] === 'number' && typeof sel[1] === 'number') {
-            const snapped = snapSelectionToYearPixels(xScaleLocal, sel[0], sel[1])
-            const snapX0 = snapped[0]
-            const snapX1 = snapped[1]
-            if (Math.abs(snapX0 - sel[0]) > 0.5 || Math.abs(snapX1 - sel[1]) > 0.5) {
-              brushG.call(brush.move, [snapX0, snapX1])
-            }
-            defs.select('.selection-clip-rect').attr('x', Math.min(snapX0, snapX1)).attr('width', Math.abs(snapX1 - snapX0))
-            updateHandleGrips(snapX0, snapX1)
-            emitBrushUpdate(xScaleLocal, [snapX0, snapX1])
-          } else {
-            updateHandleGrips(null, null)
-            emitBrushUpdate(xScaleLocal, sel)
-          }
+          if (!sel) return
+          const years = snapPixelsToYears(xScale, sel[0], sel[1])
+          // Within the same seasons, nothing to redo.
+          if (dragYears && dragYears[0] === years[0] && dragYears[1] === years[1]) return
+          const [sx0, sx1] = yearsToPixels(xScale, years)
+          updateHandleGrips(sx0, sx1)
+          dimOutside(years[0], years[1])
+          lastSyncedDomain = years
+          dragYears = years
+          queueCommit(years)
         })
       })
       .on('end', (event) => {
+        // A gesture's end always clears the dragging flag, even one this handler then ignores.
+        if (event.sourceEvent) timelineDragging.set(false)
+        if (syncingFromDomain || !event.sourceEvent) return
         isBrushing = false
-        if (syncingFromDomain) return
-        const selection = event.selection
-        const w = getWidth()
-        const innerW = Math.max(0, w - margin.left - margin.right)
-        const xScaleLocal = d3.scaleLinear().domain(extentX).range([0, innerW])
-        if (selection != null && typeof selection[0] === 'number' && typeof selection[1] === 'number') {
-          const snapped = snapSelectionToYearPixels(xScaleLocal, selection[0], selection[1])
-          const snapX0 = snapped[0]
-          const snapX1 = snapped[1]
-          if (Math.abs(snapX0 - selection[0]) > 0.5 || Math.abs(snapX1 - selection[1]) > 0.5) {
-            brushG.call(brush.move, [snapX0, snapX1])
+        if (rafId != null) cancelAnimationFrame(rafId)
+        rafId = null
+        cancelCommit()
+        dragYears = null
+        const releaseX = pointerX(event.sourceEvent)
+        const isClick = !pressOnHandle && Number.isFinite(releaseX) && Number.isFinite(pressX) && Math.abs(releaseX - pressX) < 3
+        let years
+        if (isClick || !event.selection) {
+          // A click selects the season under it (a d3 brush would clear, or not move at all).
+          const x = Number.isFinite(releaseX) ? releaseX : pressX
+          if (!Number.isFinite(x)) {
+            lastSyncedDomain = null
+            setBrushSelection(currentDomain)
+            return
           }
-          defs.select('.selection-clip-rect').attr('x', Math.min(snapX0, snapX1)).attr('width', Math.abs(snapX1 - snapX0))
-          const [minY, maxY] = snapPixelsToYears(xScaleLocal, selection[0], selection[1])
-          lastSyncedDomain = [minY, maxY]
-          yearMin.set(minY)
-          yearMax.set(maxY)
-          updateHandleGrips(snapX0, snapX1)
+          const y = clampYear(Math.floor(xScale.invert(x)))
+          years = [y, y]
+        } else {
+          years = snapPixelsToYears(xScale, event.selection[0], event.selection[1])
         }
+        lastSyncedDomain = null
+        commitYears(years)
+        setBrushSelection(years)
       })
 
     brushG.call(brush)
 
-    const handleSize = 14
+    // Handle grips: a short accent bar on each edge of the selection.
     const gripGroup = g.append('g').attr('class', 'handle-grips').attr('pointer-events', 'none')
-    gripGroup.append('g').attr('class', 'grip-w')
-    gripGroup.append('g').attr('class', 'grip-e')
-    ;['grip-w', 'grip-e'].forEach((cls) => {
-      const grip = gripGroup.select(`.${cls}`)
-      grip.append('line').attr('class', 'grip-line').attr('y1', 2).attr('y2', innerHeight - 2).attr('stroke-width', 1)
-      grip.append('line').attr('class', 'grip-line').attr('y1', 2).attr('y2', innerHeight - 2).attr('stroke-width', 1)
-    })
-    gripGroup.select('.grip-w line').each(function (_, i) {
-      d3.select(this).attr('x1', i === 0 ? 3 : 11).attr('x2', i === 0 ? 3 : 11)
-    })
-    gripGroup.select('.grip-e line').each(function (_, i) {
-      d3.select(this).attr('x1', i === 0 ? 3 : 11).attr('x2', i === 0 ? 3 : 11)
-    })
+    for (const cls of ['grip-w', 'grip-e']) {
+      gripGroup.append('rect').attr('class', `grip ${cls}`).attr('y', -5).attr('width', 3).attr('height', ROWS_H + 10).attr('rx', 1)
+    }
 
-    // Play mode: vertical tick for current year in view (updated in $effect and resize)
-    const playHeadG = g.append('g').attr('class', 'play-head').attr('pointer-events', 'none').attr('visibility', 'hidden')
-    playHeadG.append('line').attr('class', 'play-head-line').attr('y1', 0).attr('y2', innerHeight)
+    // Play mode: the season in view gets an outline.
+    g.append('rect')
+      .attr('class', 'play-head')
+      .attr('pointer-events', 'none')
+      .attr('visibility', 'hidden')
+      .attr('y', -3)
+      .attr('height', ROWS_H + 6)
+      .attr('width', cellW)
+
+    // Hover: name both titles of the season under the pointer. The card sits centred on that
+    // season, above the whole timeline panel: following the pointer put it beside the brush's
+    // edges, over the handle being reached for and over the year boxes.
+    svgSel
+      .on('mousemove.tip', (event) => {
+        if (isBrushing) return
+        const [mx, my] = d3.pointer(event, g.node())
+        const s = my >= -4 && my <= MARK_Y + 4 ? championSeasonByYear.get(Math.floor(xScale.invert(mx))) : null
+        if (!s) {
+          tipYear = null
+          hideTooltip()
+          return
+        }
+        if (s.year === tipYear) return
+        tipYear = s.year
+        const svgBox = svgSel.node().getBoundingClientRect()
+        const panel = container.closest('.timeline-brush-wrap') ?? container
+        showTooltip(tooltipHtml(s), event, {
+          kind: 'season',
+          badge: s.split ? 'Titles split' : '',
+          anchorX: svgBox.left + margin.left + xScale(s.year + 0.5),
+          anchorY: panel.getBoundingClientRect().top,
+        })
+      })
+      .on('mouseleave.tip', () => {
+        tipYear = null
+        hideTooltip()
+      })
 
     svg = svgSel
+    compactMarkers = width < MARKER_LABEL_MIN_WIDTH
+    lastSyncedDomain = null
+    setBrushSelection(currentDomain)
+    updatePlayHead()
   }
 
   function updatePlayHead() {
     if (!svg) return
-    const width = getWidth()
-    const innerWidth = Math.max(0, width - margin.left - margin.right)
-    const innerHeight = Math.max(0, height - margin.top - margin.bottom)
-    const xScale = d3.scaleLinear().domain(extentX).range([0, innerWidth])
-    const g = svg.select('g')
-    const playHeadG = g.select('.play-head')
-    if (playHeadG.empty()) return
+    const xScale = scaleFor(innerW())
+    const head = svg.select('.play-head')
     const p = $timelinePlay
-    if (p?.active && p?.year != null) {
-      const x = xScale(p.year)
-      playHeadG.attr('transform', `translate(${x}, 0)`).attr('visibility', 'visible')
-      playHeadG.select('.play-head-line').attr('y2', innerHeight)
-    } else {
-      playHeadG.attr('visibility', 'hidden')
-    }
+    if (p?.active && p?.year != null) head.attr('x', xScale(p.year)).attr('visibility', 'visible')
+    else head.attr('visibility', 'hidden')
   }
 
-  const handleSize = 14
+  const GRIP_W = 3
   function updateHandleGrips(x0, x1) {
     if (!svg) return
-    const gripGroup = svg.select('.handle-grips')
-    if (gripGroup.empty()) return
+    const grips = svg.select('.handle-grips')
     if (x0 == null || x1 == null) {
-      gripGroup.attr('visibility', 'hidden')
+      grips.attr('visibility', 'hidden')
       return
     }
-    gripGroup.attr('visibility', 'visible')
-    gripGroup.select('.grip-w').attr('transform', `translate(${Math.min(x0, x1) - handleSize / 2},0)`)
-    gripGroup.select('.grip-e').attr('transform', `translate(${Math.max(x0, x1) - handleSize / 2},0)`)
+    grips.attr('visibility', 'visible')
+    grips.select('.grip-w').attr('x', Math.min(x0, x1) - GRIP_W / 2)
+    grips.select('.grip-e').attr('x', Math.max(x0, x1) - GRIP_W / 2)
   }
 
   function setBrushSelection(domain) {
@@ -262,34 +400,28 @@
     lastSyncedDomain = key
 
     syncingFromDomain = true
-    const width = getWidth()
-    const innerWidth = Math.max(0, width - margin.left - margin.right)
-    const xScale = d3.scaleLinear().domain(extentX).range([0, innerWidth])
+    const xScale = scaleFor(innerW())
     const brushG = svg.select('.brush')
-    const defs = svg.select('defs')
-    if (domain && domain[0] != null && domain[1] != null) {
-      const minY = Math.max(MIN_YEAR, Math.min(domain[0], domain[1]))
-      let maxY = Math.min(CURRENT_YEAR, Math.max(domain[0], domain[1]))
-      // Single-year range: show one-year-wide selection so the brush highlight is visible (e.g. during play).
-      if (minY === maxY) maxY = Math.min(CURRENT_YEAR, minY + 1)
-      const sel = [
-        Math.max(0, Math.min(innerWidth, xScale(minY))),
-        Math.max(0, Math.min(innerWidth, xScale(maxY)))
-      ]
+    if (key && key[0] != null && key[1] != null) {
+      const years = [clampYear(Math.min(key[0], key[1])), clampYear(Math.max(key[0], key[1]))]
+      const sel = yearsToPixels(xScale, years)
       brushG.call(brush.move, sel)
-      defs.select('.selection-clip-rect').attr('x', Math.min(sel[0], sel[1])).attr('width', Math.abs(sel[1] - sel[0]))
       updateHandleGrips(sel[0], sel[1])
+      dimOutside(years[0], years[1])
     } else {
       brushG.call(brush.move, null)
-      defs.select('.selection-clip-rect').attr('x', 0).attr('width', 0)
       updateHandleGrips(null, null)
+      dimOutside(MIN_YEAR, CURRENT_YEAR)
     }
     setTimeout(() => { syncingFromDomain = false }, 0)
   }
 
+  // Read the domain first: container/svg are plain variables, unset on the first run, and an
+  // early exit before reading it would leave the effect with no dependency to re-run on.
   $effect(() => {
+    const domain = currentDomain
     if (!isBrushing && container && svg) {
-      setBrushSelection(currentDomain)
+      setBrushSelection(domain)
     }
   })
 
@@ -299,61 +431,34 @@
     updatePlayHead()
   })
 
-  function resize() {
-    if (!container || !svg) return
-    const width = getWidth()
-    const innerWidth = Math.max(0, width - margin.left - margin.right)
-    const innerHeight = Math.max(0, height - margin.top - margin.bottom)
-    const midY = innerHeight / 2
-    const xScale = d3.scaleLinear().domain(extentX).range([0, innerWidth])
+  $effect(() => {
+    const mark = markSplits
+    svg?.classed('mark-splits', mark)
+  })
 
-    svg.attr('width', width).attr('viewBox', [0, 0, width, height])
-    const xAxisG = svg.select('.x-axis')
-      .attr('transform', `translate(0,${midY})`)
-    xAxisG.call(
-      d3.axisBottom(xScale)
-        .ticks(Math.min(10, CURRENT_YEAR - MIN_YEAR + 1))
-        .tickSize(0)
-        .tickSizeOuter(0)
-        .tickFormat(d3.format('d'))
-    )
-    xAxisG.selectAll('.tick text').attr('y', -2)
-    xAxisG.selectAll('.tick .tick-text-bg').remove()
-    xAxisG.selectAll('.tick').each(function () {
-      const text = d3.select(this).select('text')
-      if (text.empty()) return
-      const bbox = text.node().getBBox()
-      d3.select(this).insert('rect', 'text')
-        .attr('class', 'tick-text-bg')
-        .attr('x', bbox.x - 1)
-        .attr('y', bbox.y)
-        .attr('width', bbox.width + 2)
-        .attr('height', bbox.height)
-    })
-    brush.extent([
-      [0, 0],
-      [innerWidth, innerHeight]
-    ])
-    svg.select('.brush').call(brush)
-    lastSyncedDomain = null
-    setBrushSelection(currentDomain)
-    updatePlayHead()
+  function resize() {
+    const w = getWidth()
+    if (!w || Math.abs(w - drawnWidth) < 0.5) return
+    drawChart()
   }
 
   onMount(() => {
-    initChart()
+    drawChart()
     resizeObserver = new ResizeObserver(() => resize())
     if (container) resizeObserver.observe(container)
   })
 
   onDestroy(() => {
     if (rafId != null) cancelAnimationFrame(rafId)
-    if (playbackIntervalId != null) clearInterval(playbackIntervalId)
+    cancelCommit()
+    timelineDragging.set(false)
+    if (playbackIntervalId != null) clearTimeout(playbackIntervalId)
     playbackIntervalId = null
     isPlaying = false
+    hideTooltip()
     timelinePlay.set({ active: false, year: null, rangeStart: null, rangeEnd: null })
     resizeObserver?.disconnect()
-    if (container && svg) svg.remove()
+    svg?.remove()
   })
 
   function setFullRange() {
@@ -371,32 +476,58 @@
     else yearMax.set(Math.min(CURRENT_YEAR, Math.max(v, yMin + MIN_SPAN - 1)))
   }
 
+  function stopPlayback() {
+    if (playbackIntervalId != null) clearTimeout(playbackIntervalId)
+    playbackIntervalId = null
+    isPlaying = false
+    timelinePlay.set({ active: false, year: null, rangeStart: null, rangeEnd: null })
+  }
+
+  /** Play through the selected seasons, one at a time (cumulative), then rest on the last one. */
   function togglePlayback() {
     if (isPlaying) {
-      if (playbackIntervalId != null) clearInterval(playbackIntervalId)
-      playbackIntervalId = null
-      isPlaying = false
-      timelinePlay.set({ active: false, year: null, rangeStart: null, rangeEnd: null })
+      stopPlayback()
       return
     }
-    // Play uses full timeline so all data is visible (cumulative, no brush filter)
-    const start = MIN_YEAR
-    const end = CURRENT_YEAR
+    let start = yMin
+    let end = yMax
+    const steps = end - start + 1
+    let stepMs = Math.round(Math.max(PLAY_STEP_MIN_MS, Math.min(PLAY_STEP_MAX_MS, PLAY_TARGET_MS / steps)))
+    // With a rider selected, play their career (the part inside the selected seasons) as a story.
+    const focus = $explorerFocus
+    const rider = typeof focus === 'string' && focus.startsWith('r_') ? getRiderPath(focus) : null
+    if (rider) {
+      const a = Math.max(start, rider.from)
+      const b = Math.min(end, rider.to)
+      if (a <= b) {
+        start = a
+        end = b
+      }
+      stepMs = PLAY_STORY_STEP_MS
+    }
     isPlaying = true
-    timelinePlay.set({ active: true, year: start, rangeStart: start, rangeEnd: end })
+    timelinePlay.set({ active: true, year: start, rangeStart: start, rangeEnd: end, stepMs, brushStart: yMin, brushEnd: yMax })
     let current = start
-    playbackIntervalId = setInterval(() => {
+    const step = () => {
       current += 1
       if (current > end) {
-        if (playbackIntervalId != null) clearInterval(playbackIntervalId)
-        playbackIntervalId = null
-        isPlaying = false
-        timelinePlay.set({ active: false, year: null, rangeStart: null, rangeEnd: null })
+        stopPlayback()
         return
       }
       timelinePlay.update((p) => ({ ...p, year: current }))
-    }, playbackSpeedMs)
+      // Hold the last season a little longer before handing back to the normal view.
+      playbackIntervalId = setTimeout(step, current === end ? stepMs * 2 : stepMs)
+    }
+    playbackIntervalId = setTimeout(step, stepMs)
   }
+
+  // Changing the seasons while playing stops the playback.
+  $effect(() => {
+    const lo = yMin
+    const hi = yMax
+    const p = $timelinePlay
+    if (isPlaying && p?.active && (lo !== (p.brushStart ?? p.rangeStart) || hi !== (p.brushEnd ?? p.rangeEnd))) stopPlayback()
+  })
 </script>
 
 <div class="timeline-brush-wrap">
@@ -407,7 +538,7 @@
         type="number"
         min={MIN_YEAR}
         max={CURRENT_YEAR}
-        value={yMin}
+        value={shownMin}
         onchange={(e) => setYearFromInput('min', e)}
         class="brush-input"
         aria-label="From year"
@@ -418,7 +549,7 @@
         type="number"
         min={MIN_YEAR}
         max={CURRENT_YEAR}
-        value={yMax}
+        value={shownMax}
         onchange={(e) => setYearFromInput('max', e)}
         class="brush-input"
         aria-label="To year"
@@ -432,17 +563,39 @@
       class="brush-playback"
       class:playing={isPlaying}
       onclick={togglePlayback}
-      title={isPlaying ? 'Pause playback' : 'Play through full timeline (cumulative)'}
-      aria-label={isPlaying ? 'Pause' : 'Play'}
+      title={isPlaying ? 'Stop playback' : 'Play through the selected seasons'}
+      aria-label={isPlaying ? 'Stop' : 'Play'}
     >
       {#if isPlaying}
-        <span class="playback-icon icon-player-pause" aria-hidden="true"></span> Pause
+        <span class="playback-icon icon-player-pause" aria-hidden="true"></span> Stop
       {:else}
         <span class="playback-icon icon-player-play" aria-hidden="true"></span> Play
       {/if}
     </button>
+    <p class="ribbon-key" class:marked={markSplits}>
+      <span class="key-rows" aria-hidden="true"><i class="key-top"></i><i class="key-bottom"></i></span>
+      {#if compactMarkers}
+        <span>Top: title · Bottom: champion's bike</span>
+      {:else}
+        <span>Top: constructors' title · Bottom: riders' champion's bike</span>
+      {/if}
+      <span class="key-split"><i class="key-split-mark" aria-hidden="true"></i>{compactMarkers ? 'split' : 'titles split'}</span>
+    </p>
   </div>
-  <div class="brush-container" bind:this={container} role="group" aria-label="Seasons brush"></div>
+  <div
+    class="brush-container"
+    style:height="{height}px"
+    bind:this={container}
+    role="group"
+    aria-label="Seasons: drag to select a range, or click a season to select it alone"
+  ></div>
+  <ul class="chapter-markers" aria-label="Story chapter markers">
+    {#each CHAPTER_MARKERS as m (m.year)}
+      <li class="chapter-marker" style="left: {markerLeft(m)}" title={m.title}>
+        <span class="chapter-marker-year">{m.year}</span>{#if !compactMarkers}<span class="chapter-marker-label">{m.label}</span>{/if}
+      </li>
+    {/each}
+  </ul>
 </div>
 
 <style>
@@ -452,7 +605,7 @@
     border-top: 1px solid var(--border);
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 0.45rem;
   }
 
   .brush-label {
@@ -461,7 +614,7 @@
     flex-wrap: wrap;
     gap: 0.75rem;
     font-family: var(--font-mono);
-    font-size: 0.6rem;
+    font-size: 0.75rem;
     letter-spacing: 0.1em;
     color: var(--muted2);
   }
@@ -478,7 +631,7 @@
     border: 1px solid var(--border);
     color: var(--muted2);
     font-family: inherit;
-    font-size: 0.55rem;
+    font-size: 0.75rem;
     letter-spacing: 0.08em;
     cursor: pointer;
     transition: all 0.2s;
@@ -529,7 +682,7 @@
     border: 1px solid var(--border);
     color: var(--accent);
     font-family: var(--font-mono);
-    font-size: 0.6rem;
+    font-size: 0.75rem;
     text-align: right;
   }
   .brush-input:focus {
@@ -537,53 +690,169 @@
     border-color: var(--accent);
   }
 
+  /* Key for the two rows, on the right of the controls. */
+  .ribbon-key {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.75rem;
+    margin: 0 0 0 auto;
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+  .ribbon-key > span:not(.key-rows) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .key-rows {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-right: -0.35rem;
+  }
+  .key-rows i {
+    display: block;
+    width: 12px;
+    height: 4px;
+    border-radius: 1px;
+    background: var(--muted2);
+  }
+  .key-rows .key-bottom {
+    opacity: 0.55;
+  }
+  .key-split-mark {
+    display: inline-block;
+    width: 3px;
+    height: 3px;
+    background: var(--muted2);
+  }
+  .ribbon-key.marked .key-split {
+    color: var(--accent);
+  }
+  .ribbon-key.marked .key-split-mark {
+    width: 10px;
+    height: 3px;
+    border-radius: 1px;
+    background: var(--accent);
+  }
+
+  /* Fixed height, and the drawing taken out of the flow: drawing or removing it never changes
+     the page's layout (or its scrollbar), so the width it was drawn at stays the real one. */
   .brush-container {
+    position: relative;
     width: 100%;
     overflow: visible;
   }
 
   .brush-container :global(.brush-svg) {
+    position: absolute;
+    left: 0;
+    top: 0;
     display: block;
-    border-radius: 2px;
     overflow: visible;
   }
 
-  .brush-container :global(.overview-bg) {
-    fill: var(--bg2);
+  .brush-container :global(.season .cell) {
+    transition: opacity 0.15s ease;
+  }
+  .brush-container :global(.season.out .cell) {
+    opacity: 0.22;
+  }
+  .brush-container :global(.split-mark) {
+    fill: var(--muted2);
+    opacity: 0.7;
+  }
+  .brush-container :global(.season.out .split-mark) {
+    opacity: 0.3;
+  }
+  /* The champion's-bike question: the split seasons stand out, with a bar under each, and the
+     other seasons step back (a single picked season stays bright). */
+  .brush-container :global(.split-bar) {
+    display: none;
+    fill: var(--accent);
+  }
+  .brush-container :global(.brush-svg.mark-splits .split-bar) {
+    display: inline;
+  }
+  .brush-container :global(.brush-svg.mark-splits .split-mark) {
+    display: none;
+  }
+  .brush-container :global(.brush-svg.mark-splits .season:not(.split) .cell) {
+    opacity: 0.28;
+  }
+  .brush-container :global(.brush-svg.mark-splits .season:not(.split).out .cell) {
+    opacity: 0.14;
+  }
+  .brush-container :global(.brush-svg.mark-splits .season.split.out .cell) {
+    opacity: 0.5;
+  }
+  .brush-container :global(.brush-svg.mark-splits .season.split.out .split-bar) {
+    opacity: 0.6;
+  }
+  .brush-container :global(.brush-svg.mark-splits.solo .season:not(.out) .cell) {
+    opacity: 1;
   }
 
-  .brush-container :global(.x-axis path) {
-    stroke: var(--border);
-  }
-  .brush-container :global(.x-axis .tick-text-bg) {
-    fill: var(--bg2);
-  }
-  .brush-container :global(.x-axis .tick text) {
+  .brush-container :global(.year-labels text) {
     fill: var(--muted);
-    font-size: 9px;
+    font-size: 11px;
     font-family: var(--font-mono);
   }
 
   .brush-container :global(.brush .selection) {
-    fill: url(#brush-selection-texture);
-    stroke: var(--border);
+    fill: rgba(255, 255, 255, 0.04);
+    stroke: var(--muted2);
     stroke-width: 1;
+    shape-rendering: crispEdges;
   }
-
   .brush-container :global(.brush .handle) {
-    fill: var(--panel);
+    fill: transparent;
+  }
+  .brush-container :global(.handle-grips .grip) {
+    fill: var(--accent);
+  }
+
+  .brush-container :global(.play-head) {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1.5;
+  }
+
+  .brush-container :global(.chapter-marker-lines line) {
     stroke: var(--accent);
     stroke-width: 1;
+    stroke-dasharray: 2 2;
+    opacity: 0.6;
   }
 
-  .brush-container :global(.play-head-line) {
-    stroke: var(--accent);
-    stroke-width: 2;
-    opacity: 0.95;
+  .chapter-markers {
+    position: relative;
+    list-style: none;
+    margin: -0.2rem 0 0;
+    padding: 0;
+    height: 0.9rem;
   }
 
-  .brush-container :global(.handle-grips .grip-line) {
-    stroke: var(--accent);
+  .chapter-marker {
+    position: absolute;
+    top: 0;
+    display: flex;
+    gap: 0.3rem;
+    padding-left: 0.25rem;
+    border-left: 1px dashed var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 0.9rem;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    color: var(--muted2);
+    cursor: default;
+  }
+
+  .chapter-marker-year {
+    color: var(--accent);
   }
 
   @media (max-width: 768px) {
@@ -595,11 +864,16 @@
       gap: 0.5rem;
     }
 
+    .ribbon-key {
+      margin-left: 0;
+      width: 100%;
+    }
+
     .brush-reset,
     .brush-playback {
       min-height: 44px;
       padding: 0.5rem 0.75rem;
-      font-size: 0.6rem;
+      font-size: 0.75rem;
     }
 
     .brush-input-wrap {
@@ -609,7 +883,7 @@
     .brush-input {
       min-height: 44px;
       padding: 0.4rem 0.5rem;
-      font-size: 0.65rem;
+      font-size: 0.75rem;
     }
   }
 </style>

@@ -1,0 +1,39 @@
+# Machines That Conquered: served from /projects/machines-that-conquered/ on Apache.
+# Every block is wrapped in <IfModule> so a missing module is skipped, never a 500.
+
+# Explorer links copied from the address bar (?view=explorer&constructor=honda …) get the matching
+# share page's HTML, so link previews show that constructor's, rider's or question's card. The page
+# boots the same app on the same URL. Without mod_rewrite (or if a page is missing) they get the
+# home page, as before.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Pick the page: later rules win, so the order is explorer < question < focus < rider < profile.
+  RewriteCond %{QUERY_STRING} (?:^|&)view=explorer(?:&|$)
+  RewriteRule ^(index\.html)?$ - [E=MTC_SHARE:explorer]
+  RewriteCond %{QUERY_STRING} (?:^|&)preset=([a-z0-9-]+)(?:&|$)
+  RewriteRule ^(index\.html)?$ - [E=MTC_SHARE:question/%1]
+  RewriteCond %{QUERY_STRING} (?:^|&)focus=([a-z0-9-]+)(?:&|$)
+  RewriteRule ^(index\.html)?$ - [E=MTC_SHARE:constructor/%1]
+  RewriteCond %{QUERY_STRING} (?:^|&)rider=([a-z0-9-]+)(?:&|$)
+  RewriteRule ^(index\.html)?$ - [E=MTC_SHARE:rider/%1]
+  RewriteCond %{QUERY_STRING} (?:^|&)constructor=([a-z0-9-]+)(?:&|$)
+  RewriteRule ^(index\.html)?$ - [E=MTC_SHARE:constructor/%1]
+
+  # Serve it only if it was built (a rider without a page keeps the home page).
+  RewriteCond %{ENV:MTC_SHARE} .
+  RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI}%{ENV:MTC_SHARE}/index.html -f
+  RewriteRule ^$ %{ENV:MTC_SHARE}/index.html [L]
+</IfModule>
+
+# Built scripts, styles and fonts carry a content hash in their names: cache them for a year.
+<IfModule mod_headers.c>
+  <FilesMatch "-[A-Za-z0-9_-]{8}\.(js|css|woff2?)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_mime.c>
+  AddType font/woff2 .woff2
+  AddType font/woff .woff
+</IfModule>

@@ -3,11 +3,13 @@
   import { getJapaneseConstructorWinsPerSeason1974_2001 } from '../../../data/torchStoryData.js'
   import { showTooltip, hideTooltip } from '../../stores/ui.js'
   import { ensureBarTextures } from '../../storyChartTextures.js'
+  import { drawChampionRibbon } from '../../storyChampionRibbon.js'
+  import { brandColor } from '../../../data/constructorColors.js'
 
   let { chartAriaLabelledby } = $props()
 
   const { data, names } = $derived(getJapaneseConstructorWinsPerSeason1974_2001())
-  const colors = ['#E63946', '#2563EB', '#F59E0B', '#10B981']
+  const colors = $derived(names.map((n) => brandColor(n)))
   let containerEl = $state(null)
   let svgEl = $state(null)
   const MARGIN = { top: 20, right: 20, bottom: 32, left: 52 }
@@ -15,14 +17,18 @@
 
   let width = $state(520)
   let height = $state(240)
-  let selectedKey = $state('Honda')
+  /** Pseudo-key: highlight each season's constructors' champion instead of one manufacturer. */
+  const WINNER_KEY = '__winner__'
+  const championNames = $derived(new Set(data.map((r) => r.champion).filter(Boolean)))
+  let selectedKey = $state(WINNER_KEY)
   let hoveredKey = $state(null)
   const activeKey = $derived(hoveredKey ?? selectedKey)
+  const isHighlighted = (key, row) =>
+    !activeKey || (activeKey === WINNER_KEY ? row.champion === key : key === activeKey)
 
   $effect(() => {
     if (!svgEl || !data.length) return
-    const seriesColors = names.map((n, i) => colors[i] || 'rgba(255,255,255,0.4)')
-    ensureBarTextures(svgEl, 's3-japanese', names.length, seriesColors, true)
+    ensureBarTextures(svgEl, 's3-japanese', names.length, colors, true)
     const innerWidth = width - MARGIN.left - MARGIN.right
     const innerHeight = height - MARGIN.top - MARGIN.bottom
     const stack = d3.stack().keys(names).order(d3.stackOrderNone).offset(d3.stackOffsetNone)
@@ -58,13 +64,16 @@
       })
       .attr('fill', (d, i, nodes) => `url(#story-s3-japanese-${names.indexOf(d3.select(nodes[i].parentNode).datum().key)})`)
       .attr('rx', 1)
+      .attr('opacity', (d, i, nodes) => (isHighlighted(d3.select(nodes[i].parentNode).datum().key, d.data) ? 1 : 0.35))
       .on('mouseenter', function (event, d) {
         const key = d3.select(this.parentNode).datum().key
         const v = d[1] - d[0]
-        if (v > 0) showTooltip(`<strong>${d.data.year}</strong><br/>${key}: ${v} win${v !== 1 ? 's' : ''}`, event)
+        const champ = d.data.champion === key ? "<br/>Constructors' champion" : ''
+        if (v > 0) showTooltip(`<strong>${d.data.year}</strong><br/>${key}: ${v} win${v !== 1 ? 's' : ''}${champ}`, event)
       })
       .on('mouseleave', hideTooltip)
-    g.selectAll('g.bar-group').attr('opacity', (d) => (!activeKey ? 1 : d.key === activeKey ? 1 : 0.35))
+
+    drawChampionRibbon(g, data, xScale, activeKey === WINNER_KEY)
 
     let axisX = g.select('g.axis-x')
     if (axisX.empty()) axisX = g.append('g').attr('class', 'axis-x')
@@ -96,12 +105,25 @@
     <svg bind:this={svgEl} class="torch-chart" role="img" aria-labelledby={chartAriaLabelledby}></svg>
     <div class="legend" role="group" aria-label="Filter by manufacturer">
       <span class="legend-hint">Click to filter</span>
+      <button
+        type="button"
+        class="legend-item"
+        class:selected={activeKey === WINNER_KEY}
+        class:dimmed={activeKey !== null && activeKey !== WINNER_KEY}
+        aria-pressed={activeKey === WINNER_KEY}
+        title="Highlight each season's constructors' champion"
+        onmouseenter={() => (hoveredKey = WINNER_KEY)}
+        onmouseleave={() => (hoveredKey = null)}
+        onclick={() => (selectedKey = selectedKey === WINNER_KEY ? null : WINNER_KEY)}
+      >
+        <span class="legend-swatch winner" aria-hidden="true"></span> Title winner
+      </button>
       {#each names as name, i}
         <button
           type="button"
           class="legend-item"
           class:selected={activeKey === name}
-          class:dimmed={activeKey !== null && activeKey !== name}
+          class:dimmed={activeKey !== null && activeKey !== name && !(activeKey === WINNER_KEY && championNames.has(name))}
           aria-pressed={activeKey === name}
           onmouseenter={() => (hoveredKey = name)}
           onmouseleave={() => (hoveredKey = null)}
@@ -124,10 +146,11 @@
   .torch-chart :global(.y-axis-title) { fill: var(--muted); font-size: 10px; font-family: var(--font-mono); }
   .legend { display: flex; align-items: center; gap: 0rem; margin-top: 0; font-size: 0.55rem; color: var(--muted2); font-family: var(--font-mono); flex-wrap: wrap; }
   .legend-hint { font-size: 0.5rem; color: var(--muted); margin-right: 0.5rem; }
-  .legend-item { display: inline-flex; align-items: center; gap: 0.35rem; background: none; border: 1px solid transparent; border-radius: 2px; padding: 0.2rem 0.4rem; cursor: pointer; color: inherit; font: inherit; }
+  .legend-item { display: inline-flex; min-height: 24px; align-items: center; gap: 0.35rem; background: none; border: 1px solid transparent; border-radius: 2px; padding: 0.2rem 0.4rem; cursor: pointer; color: inherit; font: inherit; }
   .legend-item:hover { border-color: var(--muted); }
   .legend-item.selected { border-color: var(--muted2); opacity: 1; }
-  .legend-item.dimmed { opacity: 0.4; }
+  .legend-item.dimmed { opacity: 0.55; } /* keeps the label above 4.5:1 on the page background */
   .legend-swatch { display: inline-block; width: 10px; height: 10px; border-radius: 1px; flex-shrink: 0; }
+  .legend-swatch.winner { background: none; border: 1px solid var(--muted2); }
   .no-data { font-size: 0.75rem; color: var(--muted); padding: 0.5rem 0; }
 </style>

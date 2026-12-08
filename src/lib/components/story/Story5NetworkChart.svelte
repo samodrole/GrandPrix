@@ -9,7 +9,7 @@
   import { showTooltip, hideTooltip } from '../../stores/ui.js'
 
   // Random season from fixed set; show all factory constructors in that year
-  const STORY5_SEASONS = [1957, 1966, 1989, 2002, 2019, 2025]
+  const STORY5_SEASONS = [1957, 1966, 1989, 2002, 2019, 2026]
   const season = STORY5_SEASONS[Math.floor(Math.random() * STORY5_SEASONS.length)]
   const factoryIds = new Set(getFactoryConstructorsForSeason(season).map((c) => c.id))
 

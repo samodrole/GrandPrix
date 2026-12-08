@@ -3,6 +3,8 @@
   import { getConstructorWinsPerSeason1953_1957 } from '../../../data/torchStoryData.js'
   import { showTooltip, hideTooltip } from '../../stores/ui.js'
   import { ensureBarTextures } from '../../storyChartTextures.js'
+  import { brandColor } from '../../../data/constructorColors.js'
+  import { drawBarAnnotation, ANNOTATION_MARGIN_TOP } from '../../storyAnnotations.js'
 
   let { chartAriaLabelledby } = $props()
 
@@ -17,18 +19,18 @@
       return r
     })
   )
-  const colors = $derived(
-    ['#C41E3A', '#1A5FB4', '#D4A017', 'rgba(255,255,255,0.55)'].slice(0, Math.max(names.length, 1))
-  )
+  const colors = $derived(names.map((n) => brandColor(n)))
+  /** Gilera's last title season, before it and Moto Guzzi left Grand Prix racing. */
+  const ANNOTATION = { year: 1957, key: 'Gilera', note: 'then Gilera and Guzzi quit' }
   let containerEl = $state(null)
   let svgEl = $state(null)
-  const MARGIN = { top: 20, right: 20, bottom: 32, left: 52 }
+  const MARGIN = { top: ANNOTATION_MARGIN_TOP, right: 20, bottom: 32, left: 52 }
   const Y_AXIS_TITLE = 'Wins'
   const barGapPx = 2
   const segmentGapPx = 4
 
   let width = $state(520)
-  let height = $state(200)
+  let height = $state(244)
   let selectedKey = $state('Gilera')
   let hoveredKey = $state(null)
   const activeKey = $derived(hoveredKey ?? selectedKey)
@@ -83,6 +85,17 @@
       .on('mouseleave', hideTooltip)
     merge.attr('opacity', (d) => (!activeKey ? 1 : d.key === activeKey ? 1 : 0.35))
 
+    const annRow = data.find((r) => r.year === ANNOTATION.year)
+    const annTotal = annRow ? keys.reduce((s, k) => s + (annRow[k] || 0), 0) : 0
+    drawBarAnnotation(g, annRow ? {
+      x: (xScale(String(annRow.year)) ?? 0) + xScale.bandwidth() / 2,
+      yEnd: yScale(annTotal) - 3,
+      head: `${annRow.year} · ${ANNOTATION.key} ${annRow[ANNOTATION.key]} of ${annTotal}`,
+      note: ANNOTATION.note,
+      innerWidth,
+      compact: innerWidth < 260,
+    } : null)
+
     let axisX = g.select('g.axis-x')
     if (axisX.empty()) axisX = g.append('g').attr('class', 'axis-x')
     axisX.attr('transform', `translate(0,${innerHeight})`).call(d3.axisBottom(xScale).tickFormat((d) => d))
@@ -124,7 +137,7 @@
           onmouseleave={() => (hoveredKey = null)}
           onclick={() => (selectedKey = selectedKey === name ? null : name)}
         >
-          <span class="legend-swatch" style="background-color: {colors[i % colors.length]}" aria-hidden="true"></span> {name}
+          <span class="legend-swatch" style="background-color: {colors[i]}" aria-hidden="true"></span> {name}
         </button>
       {/each}
     </div>
@@ -141,10 +154,10 @@
   .torch-chart :global(.y-axis-title) { fill: var(--muted); font-size: 10px; font-family: var(--font-mono); }
   .legend { display: flex; align-items: center; gap: 0rem; margin-top: 0; font-size: 0.55rem; color: var(--muted2); font-family: var(--font-mono); flex-wrap: wrap; }
   .legend-hint { font-size: 0.5rem; color: var(--muted); margin-right: 0.5rem; }
-  .legend-item { display: inline-flex; align-items: center; gap: 0.35rem; background: none; border: 1px solid transparent; border-radius: 2px; padding: 0.2rem 0.4rem; cursor: pointer; color: inherit; font: inherit; }
+  .legend-item { display: inline-flex; min-height: 24px; align-items: center; gap: 0.35rem; background: none; border: 1px solid transparent; border-radius: 2px; padding: 0.2rem 0.4rem; cursor: pointer; color: inherit; font: inherit; }
   .legend-item:hover { border-color: var(--muted); }
   .legend-item.selected { border-color: var(--muted2); opacity: 1; }
-  .legend-item.dimmed { opacity: 0.4; }
+  .legend-item.dimmed { opacity: 0.55; } /* keeps the label above 4.5:1 on the page background */
   .legend-swatch { display: inline-block; width: 10px; height: 10px; border-radius: 1px; flex-shrink: 0; }
   .no-data { font-size: 0.75rem; color: var(--muted); padding: 0.5rem 0; }
 </style>
