@@ -49,6 +49,7 @@ function buildNetwork (dataset = mainDataset, constructorList = constructors) {
   const riderRodePrivateerByConstructor = new Map() // riderId -> Map constructorId -> true if constructor had type 'privateer' in any shared season
   const riderRodeSemiFactoryByConstructor = new Map() // riderId -> Map constructorId -> true if constructor had type 'semi-factory' in any shared season
   const riderEverFinished = new Map() // riderId -> true if ever had championship_position !== null
+  const riderTitleYears = new Map() // riderId -> Set of seasons they won the riders' title
   const constructorIds = new Set(constructorList.map(c => c.id))
   const racesPerSeason = (season) => season.races || 0
 
@@ -83,6 +84,8 @@ function buildNetwork (dataset = mainDataset, constructorList = constructors) {
         if (constructorType === 'privateer') riderRodePrivateerByConstructor.get(rid).set(cid, true)
         if (constructorType === 'semi-factory') riderRodeSemiFactoryByConstructor.get(rid).set(cid, true)
         if (r.championship_position === 1) {
+          if (!riderTitleYears.has(rid)) riderTitleYears.set(rid, new Set())
+          riderTitleYears.get(rid).add(season.year)
           riderChamps.set(rid, riderChamps.get(rid) + 1)
           const champsByCon = riderChampsByConstructor.get(rid)
           champsByCon.set(cid, (champsByCon.get(cid) || 0) + 1)
@@ -134,7 +137,8 @@ function buildNetwork (dataset = mainDataset, constructorList = constructors) {
     const rodeForChampionConstructorByConstructor = rodeForChampCon ? Object.fromEntries(rodeForChampCon) : {}
     const totalRaces = byCon ? [...byCon.values()].reduce((s, n) => s + n, 0) : 0
     const everFinished = riderEverFinished.has(rid)
-    riders.push({ id: rid, label, champs, wins, totalRaces, racesByConstructor, winsByConstructor, champsByConstructor, constructorTitleWith, rodeForChampionConstructorByConstructor, everFinished })
+    const titleYears = riderTitleYears.has(rid) ? [...riderTitleYears.get(rid)].sort((a, b) => a - b) : []
+    riders.push({ id: rid, label, champs, wins, totalRaces, racesByConstructor, winsByConstructor, champsByConstructor, constructorTitleWith, rodeForChampionConstructorByConstructor, everFinished, titleYears })
     const podiumsByCon = riderPodiumsByConstructor.get(rid)
     const rodeFactory = riderRodeFactoryByConstructor.get(rid)
     const rodePrivateer = riderRodePrivateerByConstructor.get(rid)
