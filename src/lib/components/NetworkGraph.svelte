@@ -736,7 +736,7 @@
     dataRangeMax
     if (!simulation) return
     const constructorNodes = constructors.map(c => ({
-      id: c.id, label: c.name, wins: c.wins, races: c.races, champion: c.champion, champs: c.champs ?? 0, color: c.color, colorDark: c.colorDark, strokeColor: c.strokeColor, type: 'constructor',
+      id: c.id, label: c.name, wins: c.wins, races: c.races, champion: c.champion, champs: c.champs ?? 0, champsInRange: c.champsInRange ?? 0, color: c.color, colorDark: c.colorDark, strokeColor: c.strokeColor, type: 'constructor',
     }))
     const riderNodes = riders.map(r => ({ ...r, type: 'rider' }))
     const allNodes = [...constructorNodes, ...riderNodes]
@@ -932,6 +932,8 @@
   let playAppear = new Map() // node id -> time it first showed in this playback
   let playLinkAppear = new Map() // link key -> time it first showed
   let playStats = new Map() // constructor id -> { from, to, t0, dur } (wins, races, champs)
+  /** Constructors' titles won before the played range starts: the count drawn covers the range only. */
+  let playTitlesBefore = new Map()
   let playStepStart = 0
   let playRaf = null
 
@@ -958,7 +960,35 @@
       champs: st.to.champs,
       // Eased title count, for sizing only (the count drawn stays a whole number).
       titles: fromTitles + (st.to.champs - fromTitles) * t,
+      // Titles within the played range so far: the count drawn on the node.
+      champsInRange: st.to.champs - (playTitlesBefore.get(id) ?? 0),
     }
+  }
+
+  /**
+   * The count on a riders' champion's medal: their riders' titles in the selected seasons (in
+   * play, from the range start to the season playing). The medal and its size stay all-time.
+   */
+  function riderRangeTitles(d) {
+    const play = $timelinePlay
+    if (play?.active && play.year != null && play.rangeStart != null) {
+      let n = 0
+      for (const y of d.titleYears || []) if (y >= play.rangeStart && y <= play.year) n++
+      return n
+    }
+    return d.champsInRange ?? 0
+  }
+
+  /**
+   * The count on a constructor: its constructors' titles in the selected seasons (in play, from
+   * the range start to the season playing). Its size stays all-time, up to the last season.
+   */
+  function shownRangeTitles(d) {
+    if (playStats.size) {
+      const v = playStatNow(d.id, performance.now())
+      if (v) return v.champsInRange
+    }
+    return d.champsInRange ?? 0
   }
 
   /** A constructor's wins/races/champs as drawn: animated during play, else its own. */
@@ -1366,6 +1396,7 @@
         playAppear = new Map()
         playLinkAppear = new Map()
         playStats = new Map()
+        playTitlesBefore = new Map()
         storyArrowAppear = new Map()
         scheduleDraw()
         return
@@ -1381,6 +1412,7 @@
         if (l.years && l.years.some((y) => y >= play.rangeStart && y <= play.year)) playLinkAppear.set(key, now)
       }
       const before = first ? statsUpTo(play.rangeStart - 1) : null
+      if (first) playTitlesBefore = new Map([...before].map(([id, st]) => [id, st.champs]))
       const target = statsUpTo(play.year)
       const dur = (play.stepMs ?? 600) * 0.9
       const zero = { wins: 0, races: 0, champs: 0 }
@@ -2806,7 +2838,7 @@
           ctx.stroke()
         }
         // Championship count in center (constructor only: fixed screen size from 1.1 down to 0.6, then scales)
-        const conChamps = shownStat(d, 'champs')
+        const conChamps = shownRangeTitles(d)
         // Title count: sized to the wins hexagon, so it grows and shrinks with it as you zoom.
         // A count may spill from a small wins hexagon onto the races one behind it.
         const countPx = conChamps > 0 ? nodeCountPx(r * k, 0.62, 32, conChamps > 9 ? 11 : 8.5, Math.max(r, rRaces) * k) : null
@@ -2842,16 +2874,19 @@
             ctx.arc(x, y, rm - 2.2 / k - lw, 0, Math.PI * 2)
             ctx.stroke()
           }
-          // Count: sized to the medal, so it zooms with it (never under 12px); left off a medal
-          // too small on screen to hold it.
-          const countPx = nodeCountPx(rm * k, champs > 9 ? 0.8 : 1, 24, 8.5)
+          // Count: riders' titles in the selected seasons (the medal itself is all-time), sized
+          // to the medal so it zooms with it (never under 12px); left off when there are none in
+          // these seasons or the medal is too small on screen to hold it.
+          // The story rider keeps counting their career titles as the story plays.
+          const inRange = storyBeat && d.id === story.id ? storyBeat.titlesSoFar : riderRangeTitles(d)
+          const countPx = inRange > 0 ? nodeCountPx(rm * k, inRange > 9 ? 0.8 : 1, 24, 8.5) : null
           if (countPx) {
             const fontGraph = countPx / k
             ctx.fillStyle = CHAMP_INK
             ctx.font = `700 ${fontGraph}px 'Space Mono', monospace`
             ctx.textAlign = 'center'
             ctx.textBaseline = 'middle'
-            ctx.fillText(String(champs), x, y + fontGraph * 0.04)
+            ctx.fillText(String(inRange), x, y + fontGraph * 0.04)
           }
         } else {
           // Other riders: dark fill, white border.
@@ -3728,7 +3763,7 @@
     canvasEl.style.display = 'block'
 
     const constructorNodes = constructors.map(c => ({
-      id: c.id, label: c.name, wins: c.wins, races: c.races, champion: c.champion, champs: c.champs ?? 0, color: c.color, colorDark: c.colorDark, strokeColor: c.strokeColor, type: 'constructor',
+      id: c.id, label: c.name, wins: c.wins, races: c.races, champion: c.champion, champs: c.champs ?? 0, champsInRange: c.champsInRange ?? 0, color: c.color, colorDark: c.colorDark, strokeColor: c.strokeColor, type: 'constructor',
     }))
     const riderNodes = riders.map(r => ({ ...r, type: 'rider' }))
     const allNodes = [...constructorNodes, ...riderNodes]
@@ -4353,9 +4388,9 @@
                 <text x="40" y="40" text-anchor="middle" dominant-baseline="central" fill="#ffffff" font-size="13" font-weight="700" font-family="var(--font-mono), monospace">5</text>
               </svg>
               <ul class="net-legend-constructor-list">
-                <li><strong>Outer hex</strong> — total races for this constructor</li>
-                <li><strong>Inner hex</strong> — race wins and constructors’ titles: the more of both, the bigger</li>
-                <li><strong>Number</strong> — constructor championships won</li>
+                <li><strong>Outer hex</strong> — all its races, up to the last season in view</li>
+                <li><strong>Inner hex</strong> — its race wins and constructors’ titles up to then: the more of both, the bigger</li>
+                <li><strong>Number</strong> — constructors’ titles won in the selected seasons</li>
                 <li><strong>Color</strong> — brand / constructor</li>
               </ul>
             </div>
@@ -4367,7 +4402,7 @@
               </svg>
               <div class="net-legend-text">
                 <span class="net-legend-label">Riders’ champion (gold medal)</span>
-                <span class="net-legend-desc">Number = riders’ titles; the medal grows with them; name in gold</span>
+                <span class="net-legend-desc">Number = riders’ titles in the selected seasons; the medal’s size counts all their titles up to the last season in view; name in gold</span>
               </div>
             </div>
             <div class="net-legend-row">
