@@ -4,14 +4,15 @@
    * season in two rows: the top row is the constructors' champion, the bottom row the bike the
    * riders' champion rode. Where the two differ the titles split, and a mark under the cell
    * says so. The brush snaps to whole seasons, so a single season can be selected; a click on
-   * a cell selects that season alone.
+   * a cell selects that season alone. Under the seasons, the story's chapters are buttons that
+   * select their seasons in one click (the build lays those out ahead, so they open settled).
    */
   import { onMount, onDestroy } from 'svelte'
   import * as d3 from 'd3'
   import { yearMin, yearMax, timelinePlay, timelineDragging, timeRangeResetTrigger, explorerFocus, explorerPreset, showTooltip, hideTooltip } from '../stores/ui.js'
   import { getRiderPath } from '../../data/riderPaths.js'
   import { MIN_YEAR, CURRENT_YEAR } from '../../data/index.js'
-  import { CHAPTER_MARKERS } from '../../data/storyChapters.js'
+  import { CHAPTER_MARKERS, STORY_CHAPTERS } from '../../data/storyChapters.js'
   import { championSeasons, championSeasonByYear, splitSeasons } from '../../data/championSeasons.js'
   import { presetById } from '../../data/explorerPresets.js'
   import { OTHER_COLOR } from '../../data/constructorColors.js'
@@ -48,6 +49,37 @@
     const frac = (m.edge - MIN_YEAR) / (CURRENT_YEAR + 1 - MIN_YEAR)
     return `calc(${margin.left}px + ${frac} * (100% - ${margin.left + margin.right}px))`
   }
+
+  /** Left edge and width of a run of seasons, as CSS, on the brush's scale. */
+  const spanLeft = (from) => markerLeft({ edge: from })
+  const spanWidth = (from, to) => `calc(${(to - from + 1) / SEASON_COUNT} * (100% - ${margin.left + margin.right}px))`
+
+  /** The story's chapters as one-click season ranges, each under its seasons (2px apart). */
+  const ERAS = STORY_CHAPTERS.map((c) => ({
+    ...c,
+    years: `${c.from}–${String(c.to).slice(-2)}`,
+    left: `calc(${spanLeft(c.from)} + 2px)`,
+    width: `calc(${spanWidth(c.from, c.to)} - 4px)`,
+  }))
+
+  /**
+   * What each chapter's label shows in the width it has: numeral, title and years; else numeral and
+   * title; else numeral and years; else the numeral. The font is monospaced, so a measured run of
+   * ten characters gives every label's width. The button's name always has all of it.
+   */
+  let eraWidths = $state([])
+  let tenCharsPx = $state(0)
+  const ERA_GAP_PX = 6
+  const eraParts = $derived(
+    ERAS.map((era, i) => {
+      const room = eraWidths[i] ?? 0
+      const ch = tenCharsPx / 10
+      const fits = (...parts) => ch > 0 && parts.reduce((w, p) => w + p.length * ch, 0) + ERA_GAP_PX * (parts.length - 1) <= room
+      if (fits(era.numeral, era.title, era.years)) return { title: true, years: true }
+      if (fits(era.numeral, era.title)) return { title: true, years: false }
+      return { title: false, years: fits(era.numeral, era.years) }
+    })
+  )
 
   const yMin = $derived($yearMin ?? MIN_YEAR)
   const yMax = $derived($yearMax ?? CURRENT_YEAR)
@@ -469,6 +501,14 @@
     timeRangeResetTrigger.update((n) => n + 1)
   }
 
+  /** Show a chapter's seasons; the chapter already shown goes back to all seasons. */
+  function selectEra(era) {
+    lastSyncedDomain = null
+    const showing = yMin === era.from && yMax === era.to
+    yearMin.set(showing ? MIN_YEAR : era.from)
+    yearMax.set(showing ? CURRENT_YEAR : era.to)
+  }
+
   function setYearFromInput(which, e) {
     const v = parseInt(e.currentTarget?.value, 10)
     if (!Number.isFinite(v)) return
@@ -596,6 +636,28 @@
       </li>
     {/each}
   </ul>
+  <div class="eras" role="group" aria-label="Story chapters: show one chapter's seasons">
+    <span class="era-measure" aria-hidden="true" bind:clientWidth={tenCharsPx}>0000000000</span>
+    {#each ERAS as era, i (era.id)}
+      {@const active = yMin === era.from && yMax === era.to}
+      <button
+        type="button"
+        class="era"
+        class:active
+        style:left={era.left}
+        style:width={era.width}
+        aria-pressed={active}
+        aria-label="Chapter {era.numeral}, {era.title}: {era.from}–{era.to}"
+        title={active ? 'Back to all seasons' : `Show ${era.from}–${era.to}: Chapter ${era.numeral}, ${era.title}`}
+        onclick={() => selectEra(era)}
+        bind:clientWidth={eraWidths[i]}
+      >
+        <span class="era-numeral">{era.numeral}</span>
+        {#if eraParts[i].title}<span class="era-title">{era.title}</span>{/if}
+        {#if eraParts[i].years}<span class="era-years">{era.years}</span>{/if}
+      </button>
+    {/each}
+  </div>
 </div>
 
 <style>
@@ -720,7 +782,7 @@
     background: var(--muted2);
   }
   .key-rows .key-bottom {
-    opacity: 0.55;
+    opacity: 0.3;
   }
   .key-split-mark {
     display: inline-block;
@@ -757,10 +819,15 @@
   .brush-container :global(.season .cell) {
     transition: opacity 0.15s ease;
   }
-  /* The riders' champion's bike a step behind the constructors' title above it. fill-opacity
-     multiplies with the dimming below, so every state keeps the same contrast between rows. */
+  /* The riders' champion's bike sits back behind the constructors' title above it, at the resting
+     opacity of the story's title ribbon. fill-opacity multiplies with the dimming below, so every
+     state keeps the same contrast between rows. */
   .brush-container :global(.season .cell-rider) {
-    fill-opacity: 0.85;
+    fill-opacity: 0.3;
+  }
+  /* The champion's-bike question is about this row: there the split seasons show it in full. */
+  .brush-container :global(.brush-svg.mark-splits .season.split .cell-rider) {
+    fill-opacity: 1;
   }
   .brush-container :global(.season.out .cell) {
     opacity: 0.22;
@@ -858,6 +925,76 @@
 
   .chapter-marker-year {
     color: var(--accent);
+  }
+
+  /* The story's chapters, each a button under its seasons (as in the story's title ribbon). */
+  .eras {
+    position: relative;
+    /* 24px: the minimum touch target, even for the narrowest chapter on a phone. */
+    height: 1.5rem;
+    margin-top: -0.1rem;
+  }
+  .era,
+  .era-measure {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .era-measure {
+    position: absolute;
+    visibility: hidden;
+    white-space: pre;
+    pointer-events: none;
+  }
+  .era {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    min-width: 0;
+    margin: 0;
+    padding: 0.25rem 0 0;
+    border: none;
+    border-top: 1px solid var(--muted);
+    background: none;
+    color: var(--muted2);
+    line-height: 1;
+    text-align: left;
+    cursor: pointer;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+  .era:hover,
+  .era:focus-visible {
+    color: var(--text);
+    border-top-color: var(--text);
+    outline: none;
+  }
+  .era.active {
+    color: var(--accent);
+    border-top: 2px solid var(--accent);
+  }
+  .era-numeral {
+    color: var(--text);
+  }
+  .era.active .era-numeral {
+    color: var(--accent);
+  }
+  .era-title,
+  .era-years {
+    white-space: nowrap;
+  }
+  .era-years {
+    margin-left: auto;
+    color: var(--muted);
+  }
+  .era-numeral + .era-years {
+    margin-left: 0;
+  }
+  .era.active .era-years {
+    color: inherit;
   }
 
   @media (max-width: 768px) {

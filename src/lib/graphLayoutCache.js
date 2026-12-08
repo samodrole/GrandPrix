@@ -4,14 +4,18 @@
  * force layout again. Positions are kept relative to the layout centre, so a different chart
  * size only shifts them.
  *
- * The full history comes laid out from the build (scripts/build-network-layout.js), so it opens
- * settled even on a first visit.
+ * The full history and each story chapter's seasons come laid out from the build
+ * (scripts/build-network-layout.js), so they open settled even on a first visit.
  */
-import fullHistory from '../data/networkLayoutFull.json'
+import built from '../data/networkLayouts.json'
 import { idsHash } from './networkLayout.js'
 
 const cache = new Map()
 const MAX_ENTRIES = 16
+const builtByKey = new Map(built.layouts.map((l) => [l.key, l]))
+
+/** True for a range the build laid out (the full history, a story chapter). */
+export const hasBuiltLayout = (from, to) => built.layouts.some((l) => l.from === from && l.to === to)
 
 export function saveLayout(key, nodes, cx, cy) {
   const pos = new Map()
@@ -24,10 +28,11 @@ export function saveLayout(key, nodes, cx, cy) {
   if (cache.size > MAX_ENTRIES) cache.delete(cache.keys().next().value)
 }
 
-/** The build's full-history layout, if it was made for exactly these nodes, in this order. */
+/** The build's layout for this key, if it was made for exactly these nodes, in this order. */
 function placeFromBuild(key, nodes, cx, cy) {
-  const { xy } = fullHistory
-  if (key !== fullHistory.key || xy.length !== nodes.length * 2 || idsHash(nodes) !== fullHistory.ids) return false
+  const b = builtByKey.get(key)
+  if (!b || b.xy.length !== nodes.length * 2 || idsHash(nodes) !== b.ids) return false
+  const { xy } = b
   nodes.forEach((n, i) => {
     n.x = xy[i * 2] + cx
     n.y = xy[i * 2 + 1] + cy
